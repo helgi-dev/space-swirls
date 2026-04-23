@@ -10,6 +10,11 @@
 
 #define WHITE 0xFFFF
 
+#ifdef __APPLE__
+    /* Na macOS neexistuje clock_nanosleep -> standardni nanosleep */
+    #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
+#endif
+
 typedef enum {
     PAUSE_MENU,
     MAIN_MENU,
