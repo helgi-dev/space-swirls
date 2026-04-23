@@ -47,6 +47,7 @@ typedef struct {
     bool activated_power_up;
     bool has_power_up;
     float power_up_timer;
+    float projectile_cooldown;
 } player;
 
 typedef struct {
@@ -60,3 +61,15 @@ typedef struct {
     bool is_visible;
     power_up_type type;
 } power_up;
+
+typedef struct {
+    knob_state blue_knob;
+    knob_state green_knob;
+    knob_state red_knob; 
+} hardware_input;
+
+typedef struct {
+    int delta_rotation;
+    bool one_click;
+    bool double_click;
+} knob_state;
