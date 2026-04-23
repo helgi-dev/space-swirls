@@ -86,6 +86,7 @@ typedef struct
     int lives;
     bool activated_power_up;
     bool has_power_up;
+    power_up_type active_power_up_type;
     float power_up_timer;
     float projectile_cooldown;
     player_color_type color;
