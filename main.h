@@ -1,45 +1,85 @@
+/*
+
+int main(void) {
+    // Initialize hardware (LCD, LED, Knobs, Serial)
+    init_hardware();
+
+    game_context context = {
+        .state = MAIN_MENU,
+        // (CHANGE) no... initialize players and structures to default state
+    };
+
+    while (context.state != GAME_OVER) {
+        float dt = get_delta_time();
+
+        // 1. Process inputs and update game state
+        game_update(&context, dt);
+
+        // 2. Render to hardware (LCD + LEDs)
+        game_render(&context);
+    }
+
+    return 0;
+}
+
+*/
+
 #include <stdbool.h>
 
 #define HEIGHT 320
 #define WIDTH 480
 
 #define NUM_OF_LEDS 32
+
+#define PLAYER_MAX_LIVES 8
 #define PLAYER_SPEED_STRAIGHT 5
 #define PLAYER_SPEED_ROTATING 5
+
 #define PROJECTILE_SPEED 5
+#define PROJECTILE_COOLDOWN 0.5
 
 #define WHITE 0xFFFF
 
+#define MAX_PROJECTILES 20
+#define MAX_POWER_UPS 3
+
 #ifdef __APPLE__
-    /* Na macOS neexistuje clock_nanosleep -> standardni nanosleep */
-    #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
+/* Na macOS neexistuje clock_nanosleep -> standardni nanosleep */
+#define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
 #endif
 
-typedef enum {
+typedef enum
+{
     PAUSE_MENU,
     MAIN_MENU,
     PLAYING,
+    GAME_OVER
 } gamestate;
 
-typedef enum {
+typedef enum
+{
+    NONE,
     QUICKER_SHOOTING,
     FASTER_MOVEMENT,
     SCATTER_SHOT,
     ADD_LIVES,
-    SHIELD,
+    SHIELD
 } power_up_type;
 
-typedef enum {
+typedef enum
+{
     BLUE,
     RED
 } player_color_type;
 
-typedef struct {
+typedef struct
+{
     float x;
     float y;
 } vector2D;
 
-typedef struct {
+typedef struct
+{
     vector2D position;
     vector2D velocity;
     float angle;
@@ -48,28 +88,83 @@ typedef struct {
     bool has_power_up;
     float power_up_timer;
     float projectile_cooldown;
+    player_color_type color;
 } player;
 
-typedef struct {
+typedef struct
+{
     vector2D position;
-    vector2D velocity;  
+    vector2D velocity;
     player_color_type aggressor;
     bool is_visible;
 } projectile;
 
-typedef struct {
+typedef struct
+{
+    vector2D position;
     bool is_visible;
     power_up_type type;
 } power_up;
 
-typedef struct {
-    knob_state blue_knob;
-    knob_state green_knob;
-    knob_state red_knob; 
-} hardware_input;
-
-typedef struct {
+typedef struct
+{
     int delta_rotation;
     bool one_click;
     bool double_click;
 } knob_state;
+
+typedef struct
+{
+    knob_state blue_knob;
+    knob_state green_knob;
+    knob_state red_knob;
+} hardware_input;
+
+typedef struct
+{
+    gamestate state;
+    player players[2];
+    power_up power_ups[10]; // TODO: figure out ideal number for power_up pool
+    projectile blue_projectiles[MAX_PROJECTILES];
+    projectile red_projectiles[MAX_PROJECTILES];
+    hardware_input inputs;
+} game_context;
+
+player red_player =
+{
+    .color = RED
+};
+player blue_player =
+{
+    .position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 },    
+    .velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 },
+    .angle = 0,
+    .lives = PLAYER_MAX_LIVES,
+    .activated_power_up = NONE,
+    .has_power_up = NONE,
+    .power_up_timer = 0,
+    .projectile_cooldown = PROJECTILE_COOLDOWN,
+    .color = BLUE
+};
+
+game_context gctx = {
+    .state = MAIN_MENU,
+    .players[0] = red_player,
+    .players[1] = blue_player,
+    
+};
+
+void reser_player(player *p, player_color_type color);
+
+void reser_player(player *p, player_color_type color)
+{
+    p->position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 };  
+    p->velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 };
+    p->angle = 0;
+    p->lives = PLAYER_MAX_LIVES;
+    p->activated_power_up = NONE;
+    p->has_power_up = NONE;
+    p->power_up_timer = 0;
+    p->projectile_cooldown = PROJECTILE_COOLDOWN;
+    p->color = color;
+}
