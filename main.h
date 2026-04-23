@@ -10,10 +10,14 @@
 
 #define WHITE 0xFFFF
 
+#define MAX_PROJECTILES 20
+#define MAX_POWER_UPS 3
+
 typedef enum {
     PAUSE_MENU,
     MAIN_MENU,
     PLAYING,
+    GAME_OVER
 } gamestate;
 
 typedef enum {
@@ -21,7 +25,7 @@ typedef enum {
     FASTER_MOVEMENT,
     SCATTER_SHOT,
     ADD_LIVES,
-    SHIELD,
+    SHIELD
 } power_up_type;
 
 typedef enum {
@@ -53,9 +57,16 @@ typedef struct {
 } projectile;
 
 typedef struct {
+    vector2D position;
     bool is_visible;
     power_up_type type;
 } power_up;
+
+typedef struct {
+    int delta_rotation;
+    bool one_click;
+    bool double_click;
+} knob_state;
 
 typedef struct {
     knob_state blue_knob;
@@ -64,7 +75,9 @@ typedef struct {
 } hardware_input;
 
 typedef struct {
-    int delta_rotation;
-    bool one_click;
-    bool double_click;
-} knob_state;
+    gamestate state;
+    player players[2];
+    projectile projectiles[MAX_PROJECTILES];
+    power_up power_ups[MAX_POWER_UPS];
+    hardware_input inputs;
+} game_context;
