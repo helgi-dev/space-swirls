@@ -11,12 +11,23 @@
 #define WHITE 0xFFFF
 
 typedef enum {
+    PAUSE_MENU,
+    MAIN_MENU,
+    PLAYING,
+} gamestate;
+
+typedef enum {
     QUICKER_SHOOTING,
     FASTER_MOVEMENT,
     SCATTER_SHOT,
     ADD_LIVES,
     SHIELD,
 } power_up_type;
+
+typedef enum {
+    BLUE,
+    RED
+} player_color_type;
 
 typedef struct {
     float x;
@@ -26,6 +37,7 @@ typedef struct {
 typedef struct {
     vector2D position;
     vector2D velocity;
+    float angle;
     int lives;
     bool activated_power_up;
     bool has_power_up;
@@ -34,8 +46,12 @@ typedef struct {
 
 typedef struct {
     vector2D position;
-    int aggressor;
-    power_up_type type;
-    bool visible;
+    vector2D velocity;  
+    player_color_type aggressor;
+    bool is_visible;
 } projectile;
 
+typedef struct {
+    bool is_visible;
+    power_up_type type;
+} power_up;
