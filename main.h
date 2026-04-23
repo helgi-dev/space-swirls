@@ -131,36 +131,36 @@ typedef struct
     hardware_input inputs;
 } game_context;
 
-player red_player =
-{
-    .color = RED
-};
-player blue_player =
-{
-    .position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 },    
-    .velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 },
-    .angle = 0,
-    .lives = PLAYER_MAX_LIVES,
-    .activated_power_up = NONE,
-    .has_power_up = NONE,
-    .power_up_timer = 0,
-    .projectile_cooldown = PROJECTILE_COOLDOWN,
-    .color = BLUE
-};
+void reset_player(player *p, player_color_type color);
+void reset_projectiles(projectile *p, player_color_type color);
 
-game_context gctx = {
-    .state = MAIN_MENU,
-    .players[0] = red_player,
-    .players[1] = blue_player,
-    
-};
 
-void reser_player(player *p, player_color_type color);
 
-void reser_player(player *p, player_color_type color)
+
+
+int main(int argc, char const *argv[])
 {
-    p->position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 };  
-    p->velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 };
+    game_context gctx = {.state = MAIN_MENU};
+    reset_player(&(gctx.players[0]), RED);
+    reset_player(&(gctx.players[1]), BLUE);
+    reset_projectiles(gctx.blue_projectiles, BLUE);
+    reset_projectiles(gctx.red_projectiles, RED);
+}
+
+
+
+void reset_player(player *p, player_color_type color)
+{
+    if (color = RED)
+    {
+        p->position = {.x = WIDTH * 1 / 3, .y = HEIGHT * 1 / 2};
+        p->velocity = {.x = -PLAYER_SPEED_STRAIGHT, .y = 0};
+    }
+    else
+    {
+        p->position = {.x = WIDTH * 2 / 3, .y = HEIGHT * 1 / 2};
+        p->velocity = {.x = PLAYER_SPEED_STRAIGHT, .y = 0};
+    }
     p->angle = 0;
     p->lives = PLAYER_MAX_LIVES;
     p->activated_power_up = NONE;
@@ -168,4 +168,16 @@ void reser_player(player *p, player_color_type color)
     p->power_up_timer = 0;
     p->projectile_cooldown = PROJECTILE_COOLDOWN;
     p->color = color;
+}
+
+void reset_projectiles(projectile *p, player_color_type color)
+{
+    for (int i = 0; i < MAX_PROJECTILES; i++)
+    {
+        p[i].aggressor = color;
+        p[i].is_visible = false;
+        p[i].position = {.x = 0., .y = 0};
+        p[i].velocity = {.x = 0., .y = 0};
+    }
+    
 }
