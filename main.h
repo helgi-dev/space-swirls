@@ -1,3 +1,6 @@
+#ifndef MAIN_H
+#define MAIN_H
+
 #include <stdbool.h>
 
 #define HEIGHT 320
@@ -7,14 +10,18 @@
 
 #define PLAYER_MAX_LIVES 8
 #define PLAYER_SPEED 5
+#define PLAYER_SPRITE_SIZE 16
+
 
 #define PROJECTILE_SPEED 5
 #define PROJECTILE_COOLDOWN 0.5
+#define PROJECTILE_SPRITE_SIZE 4
 
 #define WHITE 0xFFFF
 
 #define MAX_PROJECTILES 20
 #define MAX_POWER_UPS 3
+#define POWER_UP_SPRITE_SIZE 8
 
 #ifdef __APPLE__
 /* Na macOS neexistuje clock_nanosleep -> standardni nanosleep */
@@ -58,6 +65,7 @@ typedef struct
     vector2D velocity;
     player_color_type aggressor;
     bool is_visible;
+    int sprite_size;
 } projectile;
 
 typedef struct
@@ -73,6 +81,7 @@ typedef struct
     float projectile_cooldown;
     player_color_type color;
     projectile shot_projectile;
+    int sprite_size;
 } player;
 
 typedef struct
@@ -80,6 +89,7 @@ typedef struct
     vector2D position;
     bool is_visible;
     power_up_type type;
+    int sprite_size;
 } power_up;
 
 typedef struct
@@ -108,3 +118,5 @@ typedef struct
 
 void reset_player(player *p, player_color_type color);
 void reset_projectiles(projectile *p, player_color_type color);
+
+#endif //MAIN_H

@@ -25,6 +25,7 @@ int main(void) {
 */
 
 #include "main.h"
+#include "main_visuals.h"
 
 int main(int argc, char const *argv[])
 {
@@ -33,11 +34,18 @@ int main(int argc, char const *argv[])
     reset_player(&(gctx.players[1]), BLUE);
     reset_projectiles(gctx.blue_projectiles, BLUE);
     reset_projectiles(gctx.red_projectiles, RED);
+    init_hardware();
+    assign_game_context(&(gctx));
+
+
+    gctx.state = PLAYING;
+    render_all();
+    
 }
 
 void reset_player(player *p, player_color_type color)
 {
-    if (color = RED)
+    if (color == RED)
     {
         p->position = (vector2D){.x = WIDTH * 1 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x = -PLAYER_SPEED, .y = 0};
@@ -54,6 +62,7 @@ void reset_player(player *p, player_color_type color)
     p->power_up_timer = 0;
     p->projectile_cooldown = PROJECTILE_COOLDOWN;
     p->color = color;
+    p->sprite_size = PLAYER_SPRITE_SIZE;
 }
 
 void reset_projectiles(projectile *p, player_color_type color)
@@ -64,5 +73,6 @@ void reset_projectiles(projectile *p, player_color_type color)
         p[i].is_visible = false;
         p[i].position = (vector2D){.x = 0., .y = 0};
         p[i].velocity = (vector2D){.x = 0., .y = 0};
+        p[i].sprite_size = PROJECTILE_SPRITE_SIZE;
     }
 }

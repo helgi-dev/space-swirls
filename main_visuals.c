@@ -12,7 +12,7 @@ unsigned char *mem_base;
 unsigned char *parlcd_mem_base;
 game_context *gctx;
 
-void init_hardware(game_context *gctx)
+void init_hardware()
 {
 
     mem_base = map_phys_address(SPILED_REG_BASE_PHYS, SPILED_REG_SIZE, 0);
@@ -35,7 +35,12 @@ void init_hardware(game_context *gctx)
     }
 }
 
-void render_all(game_context *gctx)
+void assign_game_context(game_context *new_gctx)
+{
+    gctx = new_gctx;
+}
+
+void render_all()
 {
     if (gctx->state == MAIN_MENU)
     {
@@ -45,9 +50,17 @@ void render_all(game_context *gctx)
     {
         render_pause_menu();
     }
-    else
+    else if (gctx->state == PLAYING)
     {
         render_game();
+    }
+    else if (gctx->state == GAME_OVER)
+    {
+
+    }
+    else
+    {
+        
     }
 }
 
