@@ -6,7 +6,7 @@ CFLAGS =-g -std=gnu99 -O1 -Wall
 CXXFLAGS = -g -std=gnu++11 -O1 -Wall
 
 #LDLIBS += -lrt -lpthread
-#LDLIBS += -lm
+LDLIBS += -lm
 
 SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c 
 #serialize_lock.c font_prop14x16.c change_me
