@@ -32,10 +32,6 @@ const float sin_table[36] = {
 float calculate_vx(player *p, float current_thrust);
 float calculate_vy(player *p, float current_thrust);
 
-int main(int argv, char *argc) {
-    return 0;
-}
-
 void update_player_physics(player *p) {
     float curr_thrust = THRUST;
 

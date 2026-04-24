@@ -1,28 +1,3 @@
-/*
-
-int main(void) {
-    // Initialize hardware (LCD, LED, Knobs, Serial)
-    init_hardware();
-
-    game_context context = {
-        .state = MAIN_MENU,
-        // (CHANGE) no... initialize players and structures to default state
-    };
-
-    while (context.state != GAME_OVER) {
-        float dt = get_delta_time();
-
-        // 1. Process inputs and update game state
-        game_update(&context, dt);
-
-        // 2. Render to hardware (LCD + LEDs)
-        game_render(&context);
-    }
-
-    return 0;
-}
-
-*/
 
 #include "main.h"
 #include "main_visuals.h"
