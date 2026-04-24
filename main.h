@@ -56,6 +56,14 @@ typedef struct
 {
     vector2D position;
     vector2D velocity;
+    player_color_type aggressor;
+    bool is_visible;
+} projectile;
+
+typedef struct
+{
+    vector2D position;
+    vector2D velocity;
     int angle_index;
     int lives;
     bool activated_power_up;
@@ -64,15 +72,8 @@ typedef struct
     float power_up_timer;
     float projectile_cooldown;
     player_color_type color;
+    projectile shot_projectile;
 } player;
-
-typedef struct
-{
-    vector2D position;
-    vector2D velocity;
-    player_color_type aggressor;
-    bool is_visible;
-} projectile;
 
 typedef struct
 {
