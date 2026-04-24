@@ -9,6 +9,23 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+const float cos_table[36] = {
+     1.0000f,  0.9848f,  0.9397f,  0.8660f,  0.7660f,  0.6428f,  //   0° -  50°
+     0.5000f,  0.3420f,  0.1736f,  0.0000f, -0.1736f, -0.3420f,  //  60° - 110°
+    -0.5000f, -0.6428f, -0.7660f, -0.8660f, -0.9397f, -0.9848f,  // 120° - 170°
+    -1.0000f, -0.9848f, -0.9397f, -0.8660f, -0.7660f, -0.6428f,  // 180° - 230°
+    -0.5000f, -0.3420f, -0.1736f,  0.0000f,  0.1736f,  0.3420f,  // 240° - 290°
+     0.5000f,  0.6428f,  0.7660f,  0.8660f,  0.9397f,  0.9848f   // 300° - 350°
+};
+
+const float sin_table[36] = {
+     0.0000f,  0.1736f,  0.3420f,  0.5000f,  0.6428f,  0.7660f,  //   0° -  50°
+     0.8660f,  0.9397f,  0.9848f,  1.0000f,  0.9848f,  0.9397f,  //  60° - 110°
+     0.8660f,  0.7660f,  0.6428f,  0.5000f,  0.3420f,  0.1736f,  // 120° - 170°
+     0.0000f, -0.1736f, -0.3420f, -0.5000f, -0.6428f, -0.7660f,  // 180° - 230°
+    -0.8660f, -0.9397f, -0.9848f, -1.0000f, -0.9848f, -0.9397f,  // 240° - 290°
+    -0.8660f, -0.7660f, -0.6428f, -0.5000f, -0.3420f, -0.1736f   // 300° - 350°
+};
 #define THRUST 0.5;
 #define FRICTION 0.95;
 
@@ -21,6 +38,7 @@ int main(int argv, char *argc) {
 
 void update_player_physics(player *p) {
     float curr_thrust = THRUST;
+    p->angle_index += 1;
 
     if (p->activated_power_up && p->has_power_up && p->active_power_up_type == FASTER_MOVEMENT) {
         curr_thrust *= 2.0f;
@@ -44,9 +62,9 @@ void shoot_projectile(player *p) {
 }
 
 float calculate_vx(player *p, float speed) {
-    return speed * cos(p->angle * (M_PI / 180.0f));
+    return speed * cos_table[p->angle_index];
 }
 
 float calculate_vy(player *p, float speed) {
-    return speed * sin(p->angle * (M_PI / 180.0f));
+    return speed * sin_table[p->angle_index];
 }
