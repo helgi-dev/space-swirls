@@ -35,10 +35,18 @@ void update_player_physics(player *p) {
     p->position.y += p->velocity.y;
 }
 
-float calculate_vx(player *p, float current_thrust) {
-    return current_thrust * cos(p->angle * (M_PI / 180.0f));
+void shoot_projectile(player *p) {
+    for (size_t i = 0; i < MAX_PROJECTILES; i++) {
+        if (p. {
+            
+        }
+    }
 }
 
-float calculate_vy(player *p, float current_thrust) {
-    return current_thrust * sin(p->angle * (M_PI / 180.0f));
+float calculate_vx(player *p, float speed) {
+    return speed * cos(p->angle * (M_PI / 180.0f));
+}
+
+float calculate_vy(player *p, float speed) {
+    return speed * sin(p->angle * (M_PI / 180.0f));
 }

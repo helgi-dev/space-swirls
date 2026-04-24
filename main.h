@@ -155,16 +155,16 @@ game_context gctx = {
     
 };
 
-void reser_player(player *p, player_color_type color);
+void reset_player(player *p, player_color_type color);
 
-void reser_player(player *p, player_color_type color)
+void reset_player(player *p, player_color_type color)
 {
     p->position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 };  
     p->velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 };
     p->angle = 0;
     p->lives = PLAYER_MAX_LIVES;
-    p->activated_power_up = NONE;
-    p->has_power_up = NONE;
+    p->activated_power_up = false;
+    p->has_power_up = false;
     p->power_up_timer = 0;
     p->projectile_cooldown = PROJECTILE_COOLDOWN;
     p->color = color;
