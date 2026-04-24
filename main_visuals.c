@@ -10,9 +10,11 @@
 // actually defining the global variables here
 unsigned char *mem_base;
 unsigned char *parlcd_mem_base;
+game_context *gctx;
 
-void init_hardware(void)
+void init_hardware(game_context *gctx)
 {
+
     mem_base = map_phys_address(SPILED_REG_BASE_PHYS, SPILED_REG_SIZE, 0);
 
     if (mem_base == NULL)
@@ -25,7 +27,7 @@ void init_hardware(void)
     struct timespec px_delay = {.tv_sec = 0, .tv_nsec = 1 * 1000};
 
     parlcd_mem_base = map_phys_address(PARLCD_REG_BASE_PHYS, PARLCD_REG_SIZE, 0);
-    rgfdsß
+
     if (parlcd_mem_base == NULL)
     {
         // (ERROR) Failed to initialize PARLCD memory base
@@ -39,31 +41,25 @@ void render_all(game_context *gctx)
     {
         render_main_menu();
     }
+    else if (gctx->state == PAUSE_MENU)
+    {
+        render_pause_menu();
+    }
     else
     {
-        render_background();
-        render_power_ups(gctx->power_ups);
-        render_projectiles(gctx->red_projectiles, gctx->blue_projectiles);
-        render_players(gctx->players);
-        
-        if (gctx->state == PAUSE_MENU)
-        {
-            render_pause_menu();
-        }
+        render_game();
     }
 }
 
-void render_background()
+void render_game()
 {
-      parlcd_write_cmd(parlcd_mem_base, 0x2c);
+    parlcd_write_cmd(parlcd_mem_base, 0x2c);
 
     for (int i = 0; i < WIDTH; i++)
     {
         for (int j = 0; j < HEIGHT; j++)
         {
-                  parlcd_write_data(parlcd_mem_base, 0b000000011100000);
-
+            parlcd_write_data(parlcd_mem_base, BACKGROUND_COLOR);
         }
     }
 }
-
