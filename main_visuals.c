@@ -55,10 +55,14 @@ void render_all(game_context *gctx)
 
 void render_background()
 {
+      parlcd_write_cmd(parlcd_mem_base, 0x2c);
+
     for (int i = 0; i < WIDTH; i++)
     {
         for (int j = 0; j < HEIGHT; j++)
         {
+                  parlcd_write_data(parlcd_mem_base, 0b000000011100000);
+
         }
     }
 }
