@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <time.h>
+#include <stdio.h>
 
 #include "main.h"
 #include "main_visuals.h"
@@ -19,7 +20,7 @@ void init_hardware()
 
     if (mem_base == NULL)
     {
-        // (ERROR) Failed to initialize SPILED memory base
+        fprintf(stderr, "(ERROR) Failed to initialize SPILED memory base\n");
         exit(1);
     }
 
@@ -30,7 +31,7 @@ void init_hardware()
 
     if (parlcd_mem_base == NULL)
     {
-        // (ERROR) Failed to initialize PARLCD memory base
+        fprintf(stderr, "(ERROR) Failed to initialize PARLCD memory base\n");
         exit(1);
     }
 }
@@ -60,7 +61,7 @@ void render_all()
     }
     else
     {
-        
+
     }
 }
 

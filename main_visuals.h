@@ -1,6 +1,16 @@
 #ifndef MAIN_VISUALS_H
 #define MAIN_VISUALS_H
 
+#include <stdlib.h>
+#include <time.h>
+#include <stdio.h>
+
+#include "main.h"
+#include "main_visuals.h"
+#include "mzapo_parlcd.h"
+#include "mzapo_phys.h"
+#include "mzapo_regs.h"
+
 #define TRANSPAREN_COLOR 0xF81F
 #define BACKGROUND_COLOR  0xE0
 
@@ -9,9 +19,10 @@
 
 #include "main.h"
 
-//exter to make it "global"
+//extern to make it "global"
 extern unsigned char *mem_base;
 extern unsigned char *parlcd_mem_base;
+extern game_context *gctx;
 
 void init_hardware();
 void render_all();
