@@ -51,7 +51,7 @@ float calculate_vx(player *p, float speed) {
 }
 
 float calculate_vy(player *p, float speed) {
-    check_angle_bounds(p);
+    check_angle_index(p);
     return speed * sin_table[p->angle_index];
 }
 

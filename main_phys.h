@@ -36,6 +36,6 @@ float calculate_vy(player *p, float speed);
 void check_angle_index(player *p);
 void check_bounds_player(player *p);
 int check_bounds_projectile(projectile *p);
-bool check_circle_collision(player *player, projectile *projectile)
+bool check_circle_collision(player *player, projectile *projectile);
 
 #endif

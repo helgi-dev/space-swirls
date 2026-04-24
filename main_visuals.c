@@ -77,3 +77,10 @@ void render_game()
         }
     }
 }
+
+void render_pause_menu()
+{}
+
+
+void render_main_menu()
+{}

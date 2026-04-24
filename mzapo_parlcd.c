@@ -22,6 +22,7 @@
 
 #include "mzapo_parlcd.h"
 #include "mzapo_regs.h"
+#include "main.h"
 
 void parlcd_write_cr(unsigned char *parlcd_mem_base, uint16_t data)
 {
