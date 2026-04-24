@@ -25,7 +25,7 @@ void init_hardware(void)
     struct timespec px_delay = {.tv_sec = 0, .tv_nsec = 1 * 1000};
 
     parlcd_mem_base = map_phys_address(PARLCD_REG_BASE_PHYS, PARLCD_REG_SIZE, 0);
-    
+    rgfdsß
     if (parlcd_mem_base == NULL)
     {
         // (ERROR) Failed to initialize PARLCD memory base
