@@ -1,29 +1,3 @@
-/*
-
-int main(void) {
-    // Initialize hardware (LCD, LED, Knobs, Serial)
-    init_hardware();
-
-    game_context context = {
-        .state = MAIN_MENU,
-        // (CHANGE) no... initialize players and structures to default state
-    };
-
-    while (context.state != GAME_OVER) {
-        float dt = get_delta_time();
-
-        // 1. Process inputs and update game state
-        game_update(&context, dt);
-
-        // 2. Render to hardware (LCD + LEDs)
-        game_render(&context);
-    }
-
-    return 0;
-}
-
-*/
-
 #include <stdbool.h>
 
 #define HEIGHT 320
@@ -49,6 +23,7 @@ int main(void) {
 #endif
 
 typedef enum
+
 {
     PAUSE_MENU,
     MAIN_MENU,
@@ -131,41 +106,5 @@ typedef struct
     hardware_input inputs;
 } game_context;
 
-player red_player =
-{
-    .color = RED
-};
-player blue_player =
-{
-    .position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 },    
-    .velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 },
-    .angle = 0,
-    .lives = PLAYER_MAX_LIVES,
-    .activated_power_up = NONE,
-    .has_power_up = NONE,
-    .power_up_timer = 0,
-    .projectile_cooldown = PROJECTILE_COOLDOWN,
-    .color = BLUE
-};
-
-game_context gctx = {
-    .state = MAIN_MENU,
-    .players[0] = red_player,
-    .players[1] = blue_player,
-    
-};
-
 void reset_player(player *p, player_color_type color);
-
-void reset_player(player *p, player_color_type color)
-{
-    p->position = { .x = WIDTH*2/3, .y = HEIGHT*1/2 };  
-    p->velocity = { .x = PLAYER_SPEED_STRAIGHT, .y = 0 };
-    p->angle = 0;
-    p->lives = PLAYER_MAX_LIVES;
-    p->activated_power_up = false;
-    p->has_power_up = false;
-    p->power_up_timer = 0;
-    p->projectile_cooldown = PROJECTILE_COOLDOWN;
-    p->color = color;
-}
+void reset_projectiles(projectile *p, player_color_type color);
