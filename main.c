@@ -47,7 +47,7 @@ void reset_player(player *p, player_color_type color)
         p->position = (vector2D){.x = WIDTH * 2 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x = PLAYER_SPEED_STRAIGHT, .y = 0};
     }
-    p->angle = 0;
+    p->angle_index = 0;
     p->lives = PLAYER_MAX_LIVES;
     p->activated_power_up = NONE;
     p->has_power_up = NONE;
