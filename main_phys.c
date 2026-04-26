@@ -35,7 +35,7 @@ void update_shot_projectile_physics(player *p) {
 }
 
 void shoot_projectile(player *p) {
-    if (!p->shot_projectile.is_visible) {
+    if (p->shot_projectile.is_visible) {
         return;
     }
     p->shot_projectile.is_visible = true;
@@ -102,4 +102,29 @@ bool check_circle_collision(player *player, projectile *projectile) {
     } else {
         return false;
     }
+}
+
+void generate_power_ups(power_up *power_up, player *player) {
+    if (power_up->is_visible) {
+        return;
+    }
+    
+    float safe_distance = 50f;
+    vector2D generated_position;
+    generated_position.x = rand() % WIDTH;
+    generated_position.y = rand() % HEIGHT;
+
+    power_up->type = rand() % (NUM_OF_POWER_UPS - 1) + 1;
+
+    while (!safe_distance) {
+            //TODO: After adding obstacles/walls etc., edit while
+            generated_position.x = rand() % WIDTH;
+            generated_position.y = rand() % HEIGHT;
+    }
+
+    power_up->position.x = generated_position.x;
+    power_up->position.y = generated_position.y;
+
+    power_up->is_visible = true;
+    
 }
