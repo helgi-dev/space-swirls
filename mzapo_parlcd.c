@@ -3,6 +3,9 @@
   based MZ_APO board designed by Petr Porazil at PiKRON
 
   mzapo_parlcd.c      - parallel connected LCD low level access
+  
+  Updated for emulator by Jirka Bittner on 22.04.2025.
+  Updated for emulator by Petr Stepan 2026  
 
   (C) Copyright 2017 by Pavel Pisa
       e-mail:   pisa@cmp.felk.cvut.cz
@@ -22,26 +25,82 @@
 
 #include "mzapo_parlcd.h"
 #include "mzapo_regs.h"
-#include "main.h"
+#include "mzapo_phys.h"
 
-void parlcd_write_cr(unsigned char *parlcd_mem_base, uint16_t data)
+#ifdef __APPLE__
+    /* Na macOS neexistuje clock_nanosleep, proto ji predefinujeme na standardni nanosleep */
+    #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
+#endif
+
+
+#ifdef EMULATOR
+
+static int emulator_offset = 0;
+
+void write_data_to_lcd(uint16_t* lcd_mem, const uint16_t data) {
+    //save the data
+    lcd_mem[emulator_offset++] = data;
+    if (emulator_offset >= SCREEN_WIDTH * SCREEN_HEIGHT) {
+        emulator_offset = 0;
+    }
+}
+
+/**
+ * write data to the lcd screen
+ * @param parlcd_mem_base
+ * @param data
+ */
+void parlcd_write_data_emul(unsigned char *parlcd_mem_base, uint16_t data)
 {
+  write_data_to_lcd((uint16_t*)parlcd_mem_base, data);
+}
+
+void parlcd_write_data2x_emul(unsigned char *parlcd_mem_base, uint32_t data)
+{
+  uint16_t* data_p = (uint16_t*)&data;
+  write_data_to_lcd((uint16_t*)parlcd_mem_base, data_p[0]);
+  write_data_to_lcd((uint16_t*)parlcd_mem_base, data_p[1]);
+}
+void parlcd_hx8357_init_emul(unsigned char *parlcd_mem_base) {
+  if (lcd_shared == NULL) {
+    fprintf(stderr, "ERROR parlcd_hx8357_init: emulator is not initialized\n");
+  }
+}
+
+#endif
+
+
+void parlcd_write_cr(unsigned char *parlcd_mem_base, uint16_t data) {
+#ifdef EMULATOR
+  emulator_offset = 0;  
+#else
   *(volatile uint16_t*)(parlcd_mem_base + PARLCD_REG_CR_o) = data;
+#endif
 }
 
-void parlcd_write_cmd(unsigned char *parlcd_mem_base, uint16_t cmd)
-{
+void parlcd_write_cmd(unsigned char *parlcd_mem_base, uint16_t cmd) {
+#ifdef EMULATOR
+  emulator_offset = 0;  
+#else
   *(volatile uint16_t*)(parlcd_mem_base + PARLCD_REG_CMD_o) = cmd;
+#endif
 }
 
-void parlcd_write_data(unsigned char *parlcd_mem_base, uint16_t data)
-{
+void parlcd_write_data(unsigned char *parlcd_mem_base, uint16_t data) {
+#ifdef EMULATOR
+  parlcd_write_data_emul(parlcd_mem_base, data);
+#else
   *(volatile uint16_t*)(parlcd_mem_base + PARLCD_REG_DATA_o) = data;
+#endif
 }
 
 void parlcd_write_data2x(unsigned char *parlcd_mem_base, uint32_t data)
 {
+#ifdef EMULATOR
+  parlcd_write_data2x_emul(parlcd_mem_base, data);
+#else
   *(volatile uint32_t*)(parlcd_mem_base + PARLCD_REG_DATA_o) = data;
+#endif
 }
 
 void parlcd_delay(int msec)
@@ -49,10 +108,14 @@ void parlcd_delay(int msec)
   struct timespec wait_delay = {.tv_sec = msec / 1000,
                                 .tv_nsec = (msec % 1000) * 1000 * 1000};
   clock_nanosleep(CLOCK_MONOTONIC, 0, &wait_delay, NULL);
+  
 }
 
 void parlcd_hx8357_init(unsigned char *parlcd_mem_base)
 {
+#ifdef EMULATOR
+  parlcd_hx8357_init_emul(parlcd_mem_base);
+#else    
   // toggle RST low to reset
 /*
     digitalWrite(_rst, HIGH);
@@ -306,4 +369,6 @@ void parlcd_hx8357_init(unsigned char *parlcd_mem_base)
 
     parlcd_delay(120);
 #endif
+#endif
+
 }

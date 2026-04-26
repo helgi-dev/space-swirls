@@ -17,11 +17,46 @@
 
 #include <sys/types.h>
 
+#ifdef EMULATOR
+#include <stdio.h>
+
+#include "mzapo_regs.h"
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 void *map_phys_address(off_t region_base, size_t region_size, int opt_cached);
+
+
+#ifdef EMULATOR
+
+#define LCD_SHARED_NAME ".lcd_shared_mem"
+#define SPILED_SHARED_NAME ".spiled_shared_mem"
+
+#define SCREEN_WIDTH 480
+#define SCREEN_HEIGHT 320
+
+extern void* spiled_mem;
+extern void* lcd_mem;
+
+typedef struct {
+    unsigned char data[480*320*sizeof(uint16_t)];
+} lcd_shared_mem;
+
+typedef struct {
+    unsigned char data[SPILED_REG_SIZE];
+} spiled_reg_mem;
+
+//pointers to the shared mem
+extern lcd_shared_mem* lcd_shared;
+extern spiled_reg_mem* spiled_shared;
+//file descriptors
+extern int lcd_fd;
+extern int spiled_fd;
+#endif
+
 
 #ifdef __cplusplus
 } /* extern "C"*/

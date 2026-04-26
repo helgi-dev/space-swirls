@@ -20,13 +20,89 @@
 #include <fcntl.h>
 #include <stdio.h>
 #include <unistd.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 #include "mzapo_phys.h"
 
 const char *map_phys_memdev="/dev/mem";
 
+#ifdef EMULATOR
+
+void* spiled_mem = NULL;
+void* lcd_mem = NULL;
+
+//pointers to the shared mem
+lcd_shared_mem* lcd_shared = NULL;
+spiled_reg_mem* spiled_shared = NULL;
+//file descriptors
+int lcd_fd = -1;
+int spiled_fd = -1;
+
+void close_shared_file() {
+  if (lcd_fd>=0) { 
+    close(lcd_fd);
+  }
+  if (spiled_fd>=0) {
+    close(spiled_fd);
+  }
+}
+
+/**
+ * returns pointer to the shared memory between processes
+ * @param region_base
+ * @param region_size
+ * @param opt_cached
+ * @return
+ */
+void *map_phys_address_emul(off_t region_base, size_t region_size, int opt_cached) {
+    //parlcd_mem_base = map_phys_address(PARLCD_REG_BASE_PHYS, PARLCD_REG_SIZE, 0);
+    if (region_base == PARLCD_REG_BASE_PHYS) {
+        //open shared file
+        while(1){
+            //try until it opens
+            lcd_fd = shm_open(LCD_SHARED_NAME, O_RDWR, 0666);
+            if (lcd_fd >= 0) {
+                break;
+            }
+            sleep(1);
+        }
+        fprintf(stderr, "mapped lcd\n");
+        //set the file size
+        //map the file to the memory
+        lcd_shared = mmap(NULL, sizeof(lcd_shared_mem),
+                                  PROT_READ | PROT_WRITE, MAP_SHARED, lcd_fd, 0);
+        //when closing the program close the file
+        atexit(close_shared_file);
+        return lcd_shared->data;
+    }
+    if (region_base == SPILED_REG_BASE_PHYS) {
+        while(1){
+            spiled_fd = shm_open(SPILED_SHARED_NAME, O_RDWR, 0666);
+            if (spiled_fd >= 0) {
+                break;
+            }
+            sleep(1);
+        }
+        fprintf(stderr, "mapped led\n");
+        spiled_shared = mmap(NULL, sizeof(spiled_reg_mem),
+                                PROT_READ | PROT_WRITE, MAP_SHARED, spiled_fd, 0);
+        //when closing the program close the file
+        atexit(close_shared_file);
+        return spiled_shared->data;
+    }
+    //default case
+    fprintf(stderr, "mapping unknown phys addres\n");
+    return malloc(region_size);
+}
+#endif
+
+
 void *map_phys_address(off_t region_base, size_t region_size, int opt_cached)
 {
+#ifdef EMULATOR
+  return (void*)map_phys_address_emul(region_base, region_size, opt_cached);
+#else
   unsigned long mem_window_size;
   unsigned long pagesize;
   unsigned char *mm;
@@ -53,4 +129,5 @@ void *map_phys_address(off_t region_base, size_t region_size, int opt_cached)
   }
 
   return (void *)mem;
+#endif
 }
