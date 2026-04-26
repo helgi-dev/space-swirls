@@ -41,8 +41,8 @@ void shoot_projectile(player *p) {
     p->shot_projectile.is_visible = true;
     p->shot_projectile.velocity.x = calculate_vx(p, PROJECTILE_SPEED);
     p->shot_projectile.velocity.y = calculate_vy(p, PROJECTILE_SPEED);
-    p->shot_projectile.position.x = p->shot_projectile.velocity.x;
-    p->shot_projectile.position.y = p->shot_projectile.velocity.y;
+    p->shot_projectile.position.x = p->position.x + 0.5;
+    p->shot_projectile.position.y = p->position.y + 0.5;
 }
 
 float calculate_vx(player *p, float speed) {
@@ -73,7 +73,7 @@ void check_bounds_player(player *p) {
         p->position.x = 0;
     }
     if (p->position.y >= HEIGHT) {
-        p->position.x = HEIGHT;
+        p->position.y = HEIGHT;
     }
     if (p->position.y < 0) {
         p->position.y = 0;
@@ -92,8 +92,9 @@ int check_bounds_projectile(projectile *p) {
 
 bool check_circle_collision(vector2D pos1, float rad1,
     vector2D pos2, float rad2) {
-    if ((pow(pos1.x - pos2.x, 2) + pow(pos1.y - pos1.y, 2))
-        < (pow(rad1 + rad2, 2))
+    if (((pos1.x - pos2.x) * (pos1.x - pos2.x) +
+    (pos1.y - pos2.y) * (pos1.y - pos2.y))
+        < ((rad1 + rad2) * (rad1 + rad2))
     ) {
         return true;
     } else {
