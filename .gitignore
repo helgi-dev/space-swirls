@@ -1,0 +1,5 @@
+*.o
+*.a
+depend
+game
+.DS_Store

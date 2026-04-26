@@ -24,8 +24,8 @@ void init_hardware()
         exit(1);
     }
 
-    struct timespec loop_delay = {.tv_sec = 0, .tv_nsec = 20 * 1000 * 1000};
-    struct timespec px_delay = {.tv_sec = 0, .tv_nsec = 1 * 1000};
+    //struct timespec loop_delay = {.tv_sec = 0, .tv_nsec = 20 * 1000 * 1000};
+    //struct timespec px_delay = {.tv_sec = 0, .tv_nsec = 1 * 1000};
 
     parlcd_mem_base = map_phys_address(PARLCD_REG_BASE_PHYS, PARLCD_REG_SIZE, 0);
 
@@ -73,7 +73,7 @@ void render_game()
     {
         for (int j = 0; j < HEIGHT; j++)
         {
-            parlcd_write_data(parlcd_mem_base, BACKGROUND_COLOR);
+            parlcd_write_data(parlcd_mem_base, 0x1b34);
         }
     }
 }
