@@ -90,13 +90,10 @@ int check_bounds_projectile(projectile *p) {
     return EXIT_SUCCESS;
 }
 
-bool check_circle_collision(player *player, projectile *projectile) {
-    if ((pow(player->position.x - projectile->position.x,
-            player->position.x - projectile->position.x)
-        + pow(player->position.y - projectile->position.y,
-            player->position.y - projectile->position.y))
-        < (pow(PLAYER_SPRITE_SIZE / 2 + PROJECTILE_SPRITE_SIZE / 2,
-            PLAYER_SPRITE_SIZE / 2 + PROJECTILE_SPRITE_SIZE / 2))
+bool check_circle_collision(vector2D pos1, float rad1,
+    vector2D pos2, float rad2) {
+    if ((pow(pos1.x - pos2.x, 2) + pow(pos1.y - pos1.y, 2))
+        < (pow(rad1 + rad2, 2))
     ) {
         return true;
     } else {
@@ -104,27 +101,31 @@ bool check_circle_collision(player *player, projectile *projectile) {
     }
 }
 
-void generate_power_ups(power_up *power_up, player *player) {
+void generate_power_ups(power_up *power_up, player *player1, player *player2) {
     if (power_up->is_visible) {
         return;
     }
     
-    float safe_distance = 50f;
+    float safe_distance = 50.0;
     vector2D generated_position;
-    generated_position.x = rand() % WIDTH;
-    generated_position.y = rand() % HEIGHT;
-
+    bool safe_position = false;
     power_up->type = rand() % (NUM_OF_POWER_UPS - 1) + 1;
 
-    while (!safe_distance) {
-            //TODO: After adding obstacles/walls etc., edit while
-            generated_position.x = rand() % WIDTH;
-            generated_position.y = rand() % HEIGHT;
+    while (!safe_position) {
+        //TODO: After adding obstacles/walls etc., edit while
+        generated_position.x = (float)(rand() % WIDTH);
+        generated_position.y = (float)(rand() % HEIGHT);
+
+        if (!check_circle_collision(generated_position, POWER_UP_SPRITE_SIZE / 2,
+            player1->position, safe_distance) &&
+            !check_circle_collision(generated_position, POWER_UP_SPRITE_SIZE / 2,
+            player2->position, safe_distance)) {
+                safe_position = true;
+        }
     }
 
     power_up->position.x = generated_position.x;
     power_up->position.y = generated_position.y;
 
-    power_up->is_visible = true;
-    
+    power_up->is_visible = true;   
 }
