@@ -2,43 +2,41 @@
 #define MAIN_H
 
 #include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdio.h>
 
 #define HEIGHT 320
-#define WIDTH 480
+#define WIDTH  480
 
 #define NUM_OF_LEDS 32
 
-#define PLAYER_MAX_LIVES 8
-#define PLAYER_SPEED 5
-#define PLAYER_SPRITE_SIZE 16
+#define PLAYER_MAX_LIVES    8
+#define PLAYER_SPEED        5
+#define PLAYER_SPRITE_SIZE  32
 
+#define PROJECTILE_SPEED        5
+#define PROJECTILE_COOLDOWN     0.5
+#define PROJECTILE_SPRITE_SIZE  8
 
-#define PROJECTILE_SPEED 5
-#define PROJECTILE_COOLDOWN 0.5
-#define PROJECTILE_SPRITE_SIZE 4
+#define MAX_PROJECTILES    20
+#define MAX_POWER_UPS       3
+#define POWER_UP_SPRITE_SIZE 16
 
 #define WHITE 0xFFFF
 
-#define MAX_PROJECTILES 20
-#define MAX_POWER_UPS 3
-#define POWER_UP_SPRITE_SIZE 8
-
 #ifdef __APPLE__
-/* Na macOS neexistuje clock_nanosleep -> standardni nanosleep */
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
 #endif
 
-typedef enum
-
-{
+typedef enum {
     PAUSE_MENU,
     MAIN_MENU,
     PLAYING,
     GAME_OVER
 } gamestate;
 
-typedef enum
-{
+typedef enum {
     NONE,
     QUICKER_SHOOTING,
     FASTER_MOVEMENT,
@@ -47,33 +45,39 @@ typedef enum
     SHIELD
 } power_up_type;
 
-typedef enum
-{
+typedef enum {
     BLUE,
     RED
 } player_color_type;
 
-typedef struct
-{
+typedef struct {
     float x;
     float y;
 } vector2D;
 
-typedef struct
-{
+typedef struct {
+    uint16_t *red_player;    int red_player_count;
+    uint16_t *blue_player;   int blue_player_count;
+    uint16_t *red_proj;      int red_proj_count;
+    uint16_t *blue_proj;     int blue_proj_count;
+    uint16_t *power_up;      int power_up_count;
+} sprite_store;
+
+typedef struct {
     vector2D position;
     vector2D velocity;
     player_color_type aggressor;
     bool is_visible;
     int sprite_size;
+    int sprite_count;
+    uint16_t *sprites;
 } projectile;
 
-typedef struct
-{
+typedef struct {
     vector2D position;
     vector2D velocity;
-    int angle_index;
-    int lives;
+    int  angle_index;
+    int  lives;
     bool activated_power_up;
     bool has_power_up;
     power_up_type active_power_up_type;
@@ -82,41 +86,45 @@ typedef struct
     player_color_type color;
     projectile shot_projectile;
     int sprite_size;
+    int sprite_count;
+    uint16_t *sprites; 
 } player;
 
-typedef struct
-{
+typedef struct {
     vector2D position;
     bool is_visible;
     power_up_type type;
     int sprite_size;
+    int sprite_count;
+    uint16_t *sprites; 
 } power_up;
 
-typedef struct
-{
-    int delta_rotation;
+typedef struct {
+    int  delta_rotation;
     bool one_click;
     bool double_click;
 } knob_state;
 
-typedef struct
-{
+typedef struct {
     knob_state blue_knob;
     knob_state green_knob;
     knob_state red_knob;
 } hardware_input;
 
-typedef struct
-{
-    gamestate state;
-    player players[2];
-    power_up power_ups[10]; // TODO: figure out ideal number for power_up pool
+typedef struct {
+    gamestate  state;
+    player     players[2];
+    power_up   power_ups[MAX_POWER_UPS];
     projectile blue_projectiles[MAX_PROJECTILES];
     projectile red_projectiles[MAX_PROJECTILES];
     hardware_input inputs;
+    uint16_t  *display;
+    sprite_store sprites;   // owns all sprite memory
 } game_context;
 
+void reset_game_context(game_context *gctx);
 void reset_player(player *p, player_color_type color);
 void reset_projectiles(projectile *p, player_color_type color);
+void reset_power_ups(power_up *p);
 
-#endif //MAIN_H
+#endif // MAIN_H
