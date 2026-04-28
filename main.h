@@ -25,6 +25,12 @@
 
 #define WHITE 0xFFFF
 
+
+#define MAX_PROJECTILES 20
+#define MAX_POWER_UPS 3
+#define POWER_UP_SPRITE_SIZE 16
+#define NUM_OF_POWER_UPS 6 //edit if power up types change
+
 #ifdef __APPLE__
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
 #endif

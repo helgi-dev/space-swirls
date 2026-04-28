@@ -35,14 +35,14 @@ void update_shot_projectile_physics(player *p) {
 }
 
 void shoot_projectile(player *p) {
-    if (!p->shot_projectile.is_visible) {
+    if (p->shot_projectile.is_visible) {
         return;
     }
     p->shot_projectile.is_visible = true;
     p->shot_projectile.velocity.x = calculate_vx(p, PROJECTILE_SPEED);
     p->shot_projectile.velocity.y = calculate_vy(p, PROJECTILE_SPEED);
-    p->shot_projectile.position.x = p->shot_projectile.velocity.x;
-    p->shot_projectile.position.y = p->shot_projectile.velocity.y;
+    p->shot_projectile.position.x = p->position.x + 0.5;
+    p->shot_projectile.position.y = p->position.y + 0.5;
 }
 
 float calculate_vx(player *p, float speed) {
@@ -73,7 +73,7 @@ void check_bounds_player(player *p) {
         p->position.x = 0;
     }
     if (p->position.y >= HEIGHT) {
-        p->position.x = HEIGHT;
+        p->position.y = HEIGHT;
     }
     if (p->position.y < 0) {
         p->position.y = 0;
@@ -90,16 +90,43 @@ int check_bounds_projectile(projectile *p) {
     return EXIT_SUCCESS;
 }
 
-bool check_circle_collision(player *player, projectile *projectile) {
-    if ((pow(player->position.x - projectile->position.x,
-            player->position.x - projectile->position.x)
-        + pow(player->position.y - projectile->position.y,
-            player->position.y - projectile->position.y))
-        < (pow(PLAYER_SPRITE_SIZE / 2 + PROJECTILE_SPRITE_SIZE / 2,
-            PLAYER_SPRITE_SIZE / 2 + PROJECTILE_SPRITE_SIZE / 2))
+bool check_circle_collision(vector2D pos1, float rad1,
+    vector2D pos2, float rad2) {
+    if (((pos1.x - pos2.x) * (pos1.x - pos2.x) +
+    (pos1.y - pos2.y) * (pos1.y - pos2.y))
+        < ((rad1 + rad2) * (rad1 + rad2))
     ) {
         return true;
     } else {
         return false;
     }
+}
+
+void generate_power_ups(power_up *power_up, player *player1, player *player2) {
+    if (power_up->is_visible) {
+        return;
+    }
+    
+    float safe_distance = 50.0;
+    vector2D generated_position;
+    bool safe_position = false;
+    power_up->type = rand() % (NUM_OF_POWER_UPS - 1) + 1;
+
+    while (!safe_position) {
+        //TODO: After adding obstacles/walls etc., edit while
+        generated_position.x = (float)(rand() % WIDTH);
+        generated_position.y = (float)(rand() % HEIGHT);
+
+        if (!check_circle_collision(generated_position, POWER_UP_SPRITE_SIZE / 2,
+            player1->position, safe_distance) &&
+            !check_circle_collision(generated_position, POWER_UP_SPRITE_SIZE / 2,
+            player2->position, safe_distance)) {
+                safe_position = true;
+        }
+    }
+
+    power_up->position.x = generated_position.x;
+    power_up->position.y = generated_position.y;
+
+    power_up->is_visible = true;   
 }

@@ -4,3 +4,5 @@ depend
 game
 .DS_Store
 emulator/depend
+emulator/emul
+
