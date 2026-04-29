@@ -44,15 +44,17 @@ void reset_player(player *p, player_color_type color)
     if (color == RED) {
         p->position = (vector2D){.x = WIDTH  * 1 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x = -PLAYER_SPEED,  .y = 0};
+        p->angle_index          = 28;
     } else {
         p->position = (vector2D){.x = WIDTH  * 2 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x =  PLAYER_SPEED,  .y = 0};
+        p->angle_index          = 10;
     }
-    p->angle_index          = 0;
     p->lives                = PLAYER_MAX_LIVES;
     p->activated_power_up   = false;
     p->has_power_up         = false;
     p->active_power_up_type = NONE;
+    // maybe add has_power_up type? muze sbirat powerupy kdyz ma powerupy aktivovany?
     p->power_up_timer       = 0;
     p->projectile_cooldown  = PROJECTILE_COOLDOWN;
     p->color                = color;
@@ -60,6 +62,7 @@ void reset_player(player *p, player_color_type color)
     p->sprite_count         = 0;
     p->sprites              = NULL;  // assigned by load_all()
 }
+    // projectile shot_projectile - what is this for? na co se to ma nastavit pri resetu?
 
 void reset_projectiles(projectile *p, player_color_type color)
 {
