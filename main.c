@@ -44,11 +44,11 @@ void reset_player(player *p, player_color_type color)
     if (color == RED) {
         p->position = (vector2D){.x = WIDTH  * 1 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x = -PLAYER_SPEED,  .y = 0};
-        p->angle_index          = 28;
+        p->angle          = 270;
     } else {
         p->position = (vector2D){.x = WIDTH  * 2 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x =  PLAYER_SPEED,  .y = 0};
-        p->angle_index          = 10;
+        p->angle          = 90;
     }
     p->lives                = PLAYER_MAX_LIVES;
     p->activated_power_up   = false;
@@ -62,7 +62,7 @@ void reset_player(player *p, player_color_type color)
     p->sprite_count         = 0;
     p->sprites              = NULL;  // assigned by load_all()
 }
-    // projectile shot_projectile - what is this for? na co se to ma nastavit pri resetu?
+    // p -> projectile shot_projectile - what is this for? na co se to ma nastavit pri resetu?
 
 void reset_projectiles(projectile *p, player_color_type color)
 {

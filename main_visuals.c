@@ -154,7 +154,8 @@ void render_player(player *p)
 {
     if (p->sprites == NULL || p->sprite_count == 0)
         return;
-    int idx = p->angle_index % p->sprite_count;
+    check_angle(p);
+    int idx = p->angle / (FULL_CIRCLE / p->sprite_count);
     uint16_t *frame = p->sprites + idx * p->sprite_size * p->sprite_size;
     render_sprite(frame, (int)p->position.x, (int)p->position.y, p->sprite_size);
 }
@@ -166,7 +167,6 @@ void render_projectiles(projectile *projectiles)
         projectile *p = &projectiles[i];
         if (!p->is_visible || p->sprites == NULL || p->sprite_count == 0)
             continue;
-        // single-frame projectile; extend with angle_index if you add rotation
         render_sprite(p->sprites, (int)p->position.x, (int)p->position.y, p->sprite_size);
     }
 }

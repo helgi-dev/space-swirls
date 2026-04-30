@@ -5,6 +5,24 @@
 
 #include "main_phys.h"
 
+const float cos_table[36] = {
+     1.0000f,  0.9848f,  0.9397f,  0.8660f,  0.7660f,  0.6428f,  //   0° -  50°
+     0.5000f,  0.3420f,  0.1736f,  0.0000f, -0.1736f, -0.3420f,  //  60° - 110°
+    -0.5000f, -0.6428f, -0.7660f, -0.8660f, -0.9397f, -0.9848f,  // 120° - 170°
+    -1.0000f, -0.9848f, -0.9397f, -0.8660f, -0.7660f, -0.6428f,  // 180° - 230°
+    -0.5000f, -0.3420f, -0.1736f,  0.0000f,  0.1736f,  0.3420f,  // 240° - 290°
+     0.5000f,  0.6428f,  0.7660f,  0.8660f,  0.9397f,  0.9848f   // 300° - 350°
+};
+
+const float sin_table[36] = {
+     0.0000f,  0.1736f,  0.3420f,  0.5000f,  0.6428f,  0.7660f,  //   0° -  50°
+     0.8660f,  0.9397f,  0.9848f,  1.0000f,  0.9848f,  0.9397f,  //  60° - 110°
+     0.8660f,  0.7660f,  0.6428f,  0.5000f,  0.3420f,  0.1736f,  // 120° - 170°
+     0.0000f, -0.1736f, -0.3420f, -0.5000f, -0.6428f, -0.7660f,  // 180° - 230°
+    -0.8660f, -0.9397f, -0.9848f, -1.0000f, -0.9848f, -0.9397f,  // 240° - 290°
+    -0.8660f, -0.7660f, -0.6428f, -0.5000f, -0.3420f, -0.1736f   // 300° - 350°
+};
+
 void update_player_physics(player *p) {
     float curr_thrust = THRUST;
 
@@ -46,23 +64,29 @@ void shoot_projectile(player *p) {
 }
 
 float calculate_vx(player *p, float speed) {
-    check_angle_index(p);
-    return speed * cos_table[p->angle_index];
+    check_angle(p);
+    return speed * cos_table[get_angle_index(p->angle)];
 }
 
 float calculate_vy(player *p, float speed) {
-    check_angle_index(p);
-    return speed * sin_table[p->angle_index];
+    check_angle(p);
+    return speed * sin_table[get_angle_index(p->angle)];
 }
 
-void check_angle_index(player *p) {
-    while (p->angle_index > 35) {
-        p->angle_index -= 36;
+void check_angle(player *p) {
+    while (p->angle >= FULL_CIRCLE) {
+        p->angle -= FULL_CIRCLE;
     }
 
-    while (p->angle_index < 0) {
-        p->angle_index += 36;
+    while (p->angle < 0) {
+        p->angle += FULL_CIRCLE;
     }
+}
+
+int get_angle_index(int angle)
+{
+    
+    return (angle / 36);
 }
 
 void check_bounds_player(player *p) {

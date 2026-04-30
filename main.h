@@ -82,7 +82,7 @@ typedef struct {
 typedef struct {
     vector2D position;
     vector2D velocity;
-    int  angle_index;
+    int  angle;
     int  lives;
     bool activated_power_up;
     bool has_power_up;

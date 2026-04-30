@@ -7,6 +7,7 @@
 #include <stdio.h>
 
 #include "main.h"
+#include "main_phys.h"
 #include "mzapo_parlcd.h"
 #include "mzapo_phys.h"
 #include "mzapo_regs.h"
