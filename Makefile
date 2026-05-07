@@ -23,7 +23,7 @@ else
 LDFLAGS += -static
 endif
 
-TARGET_IP ?= 192.168.223.164
+TARGET_IP ?= 192.168.223.210
 ifeq ($(TARGET_IP),)
 ifneq ($(filter debug run,$(MAKECMDGOALS)),)
 $(warning The target IP address is not set)
@@ -37,7 +37,7 @@ TARGET_USER ?= root
 #SSH_OPTIONS=-o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" -o "Port=2222"
 #SSH_GDB_TUNNEL_REQUIRED=y
 SSH_OPTIONS=-i /opt/zynq/ssh-connect/mzapo-root-key
-#SSH_OPTIONS=-o 'ProxyJump=ctu_login@postel.felk.cvut.cz'
+#SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
 
 OBJECTS += $(filter %.o,$(SOURCES:%.c=%.o))
 OBJECTS += $(filter %.o,$(SOURCES:%.cpp=%.o))
@@ -94,6 +94,7 @@ copy-executable: $(TARGET_EXE)
 	ssh $(SSH_OPTIONS) -t $(TARGET_USER)@$(TARGET_IP) killall gdbserver 1>/dev/null 2>/dev/null || true
 	ssh $(SSH_OPTIONS) $(TARGET_USER)@$(TARGET_IP) mkdir -p $(TARGET_DIR)
 	scp $(SSH_OPTIONS) $(TARGET_EXE) $(TARGET_USER)@$(TARGET_IP):$(TARGET_DIR)/$(TARGET_EXE)
+	scp -r $(SSH_OPTIONS) resources $(TARGET_USER)@$(TARGET_IP):$(TARGET_DIR)/
 
 run: copy-executable $(TARGET_EXE)
 	ssh $(SSH_OPTIONS) -t $(TARGET_USER)@$(TARGET_IP) $(TARGET_DIR)/$(TARGET_EXE)

@@ -130,3 +130,30 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
 
     power_up->is_visible = true;   
 }
+
+void process_player_input(game_context *gctx) {
+    
+    //BLUE PLAYER
+    player *blue_player = &gctx->players[BLUE];
+    blue_player->angle_index += gctx->inputs.blue_knob.delta_rotation;
+    check_angle_index(blue_player);
+
+    if (gctx->inputs.blue_knob.one_click) {
+        shoot_projectile(&blue_player);
+    }
+
+    //RED PLAYER
+    player *red_player = &gctx->players[RED];
+    red_player->angle_index += gctx->inputs.red_knob.delta_rotation;
+    check_angle_index(red_player);
+    
+    if (gctx->inputs.red_knob.one_click) {
+        shoot_projectile(&red_player);
+    }
+
+    //GREEN KNOB
+    knob_state green_knob = gctx->inputs.green_knob;
+    if (green_knob.one_click) {
+        gctx->state =PAUSE_MENU;
+    }
+}
