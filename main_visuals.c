@@ -10,6 +10,13 @@
 #include "mzapo_phys.h"
 #include "mzapo_regs.h"
 
+// (CHANGE) Included generated sprite headers
+#include "red_player.h"
+#include "blue_player.h"
+#include "red_projectiles.h"
+#include "blue_projectiles.h"
+#include "power_ups.h"
+
 unsigned char *mem_base;
 unsigned char *parlcd_mem_base;
 game_context *gctx;
@@ -37,16 +44,24 @@ void load_all()
 {
     sprite_store *s = &gctx->sprites;
 
-    s->red_player_count = load_sprites("resources/sprites/red_player",
-                                       PLAYER_SPRITE_SIZE, &s->red_player);
-    s->blue_player_count = load_sprites("resources/sprites/blue_player",
-                                        PLAYER_SPRITE_SIZE, &s->blue_player);
-    s->red_proj_count = load_sprites("resources/sprites/red_projectiles",
-                                     PROJECTILE_SPRITE_SIZE, &s->red_proj);
-    s->blue_proj_count = load_sprites("resources/sprites/blue_projectiles",
-                                      PROJECTILE_SPRITE_SIZE, &s->blue_proj);
-    s->power_up_count = load_sprites("resources/sprites/power_ups",
-                                     POWER_UP_SPRITE_SIZE, &s->power_up);
+    // (CHANGE) Assigned embedded arrays directly
+    s->red_player = (uint16_t*)red_player_array;
+    s->red_player_count = red_player_frame_count;
+
+    s->blue_player = (uint16_t*)blue_player_array;
+    s->blue_player_count = blue_player_frame_count;
+
+    s->red_proj = (uint16_t*)red_projectiles_array;
+    s->red_proj_count = red_projectiles_frame_count;
+
+    s->blue_proj = (uint16_t*)blue_projectiles_array;
+    s->blue_proj_count = blue_projectiles_frame_count;
+
+    s->power_up = (uint16_t*)power_ups_array;
+    s->power_up_count = power_ups_frame_count;
+
+    fprintf(stderr, "(DEBUG) Embedded sprites loaded successfully\n");
+
     gctx->players[0].sprites = s->red_player;
     gctx->players[0].sprite_count = s->red_player_count;
 
@@ -76,11 +91,7 @@ void assign_power_up_sprites(power_up *p)
 
 void free_sprites(sprite_store *s)
 {
-    free(s->red_player);
-    free(s->blue_player);
-    free(s->red_proj);
-    free(s->blue_proj);
-    free(s->power_up);
+    // (CHANGE) Removed free() calls since arrays are embedded statically
     memset(s, 0, sizeof(sprite_store));
 }
 
@@ -180,75 +191,4 @@ void render_power_ups(power_up *power_ups)
             continue;
         render_sprite(p->sprites, (int)p->position.x, (int)p->position.y, p->sprite_size);
     }
-}
-
-int load_sprites(const char *path, int size, uint16_t **out_sprites)
-{
-    char file_path[256];
-    int count = 0;
-
-    while (1)
-    {
-        snprintf(file_path, sizeof(file_path), "%s/%03d.bin", path, count);
-        FILE *f = fopen(file_path, "rb");
-        if (f == NULL)
-            break;
-        fclose(f);
-        count++;
-    }
-
-    if (count == 0)
-    {
-        fprintf(stderr, "(ERROR) No .bin sprite files found in: %s\n", path);
-        *out_sprites = NULL;
-        return 0;
-    }
-
-    uint16_t *sprites = malloc((size_t)count * size * size * sizeof(uint16_t));
-    if (sprites == NULL)
-    {
-        fprintf(stderr, "(ERROR) malloc failed for sprites in: %s\n", path);
-        *out_sprites = NULL;
-        return 0;
-    }
-
-    for (int i = 0; i < count; i++)
-    {
-        snprintf(file_path, sizeof(file_path), "%s/%03d.bin", path, i);
-        uint16_t *frame = sprites + i * size * size;
-        if (!load_sprite_from_file(file_path, size, frame))
-        {
-            free(sprites);
-            *out_sprites = NULL;
-            return 0;
-        }
-    }
-
-    fprintf(stderr, "(DEBUG) Loaded %d frame(s) (%dx%d) from: %s\n",
-            count, size, size, path);
-    *out_sprites = sprites;
-    return count;
-}
-
-int load_sprite_from_file(const char *path, int size, uint16_t *sprite)
-{
-    FILE *file = fopen(path, "rb");
-    if (file == NULL)
-    {
-        fprintf(stderr, "(ERROR) Could not open: %s\n", path);
-        return 0;
-    }
-
-    size_t expected = (size_t)(size * size);
-    size_t got = fread(sprite, sizeof(uint16_t), expected, file);
-    fclose(file);
-
-    if (got != expected)
-    {
-        fprintf(stderr, "(ERROR) Short read in %s: expected %zu pixels, got %zu\n",
-                path, expected, got);
-        return 0;
-    }
-
-    return 1;
 }
