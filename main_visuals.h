@@ -7,12 +7,13 @@
 #include <stdio.h>
 
 #include "main.h"
+#include "main_phys.h"
 #include "mzapo_parlcd.h"
 #include "mzapo_phys.h"
 #include "mzapo_regs.h"
 
 #define TRANSPARENT_COLOR 0xF81F
-#define BACKGROUND_COLOR  0x196b
+#define BACKGROUND_COLOR  0x0843
 
 extern unsigned char *mem_base;
 extern unsigned char *parlcd_mem_base;
@@ -37,8 +38,6 @@ void render_player(player *p);
 // Sprites
 void load_all();
 void free_sprites(sprite_store *s);
-int  load_sprites(const char *path, int size, uint16_t **out_sprites);
-int  load_sprite_from_file(const char *path, int size, uint16_t *sprite);
 
 void assign_projectile_sprites(projectile *p, player_color_type color);
 void assign_power_up_sprites(power_up *p);

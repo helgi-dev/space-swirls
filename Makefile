@@ -8,8 +8,7 @@ CXXFLAGS = -g -std=gnu++11 -O1 -Wall
 #LDLIBS += -lrt -lpthread
 LDLIBS += -lm
 
-SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c 
-#serialize_lock.c font_prop14x16.c change_me
+SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c red_player.c blue_player.c red_projectiles.c blue_projectiles.c power_ups.c #serialize_lock.c font_prop14x16.c change_me
 #SOURCES += font_rom8x16.c
 TARGET_EXE = game
 
@@ -20,10 +19,10 @@ CFLAGS += -DEMULATOR
 CXXFLAGS += -DEMULATOR
 EMUL_TARGET = ./emulator/emul
 else
-LDFLAGS += -static
+#LDFLAGS += -static
 endif
 
-TARGET_IP ?= 192.168.223.210
+TARGET_IP ?= 192.168.223.112
 ifeq ($(TARGET_IP),)
 ifneq ($(filter debug run,$(MAKECMDGOALS)),)
 $(warning The target IP address is not set)
@@ -33,11 +32,13 @@ endif
 endif
 TARGET_DIR ?= /tmp/$(shell whoami)
 TARGET_USER ?= root
+
 # for use from Eduroam network use TARGET_IP=localhost and enable next line
 #SSH_OPTIONS=-o "UserKnownHostsFile=/dev/null" -o "StrictHostKeyChecking=no" -o "Port=2222"
+SSH_OPTIONS=-o 'ProxyJump=harvaane@postel.felk.cvut.cz'
 #SSH_GDB_TUNNEL_REQUIRED=y
 SSH_OPTIONS=-i /opt/zynq/ssh-connect/mzapo-root-key
-#SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
+#SSH_OPTIONS=-o 'ProxyJump=ctu_login@postel.felk.cvut.cz'
 
 OBJECTS += $(filter %.o,$(SOURCES:%.c=%.o))
 OBJECTS += $(filter %.o,$(SOURCES:%.cpp=%.o))
