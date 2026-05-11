@@ -9,8 +9,8 @@
 #include "mzapo_parlcd.h"
 #include "mzapo_phys.h"
 #include "mzapo_regs.h"
+#include "menus_handling.h"
 
-// (CHANGE) Included generated sprite headers
 #include "red_player.h"
 #include "blue_player.h"
 #include "red_projectiles.h"
@@ -130,8 +130,15 @@ void render_game()
     render_player(&gctx->players[1]);
 }
 
-void render_pause_menu() { /* TODO */ }
-void render_main_menu() { /* TODO */ }
+void render_main_menu()
+{
+    render_main_menu_ui(gctx);
+}
+
+void render_pause_menu()
+{
+    render_pause_menu_ui(gctx);
+}
 
 void render_background()
 {
