@@ -13,7 +13,7 @@
 #include "mzapo_regs.h"
 
 #define TRANSPARENT_COLOR 0xF81F
-#define BACKGROUND_COLOR  0x0843
+#define BACKGROUND_COLOR  0x20e4
 
 extern unsigned char *mem_base;
 extern unsigned char *parlcd_mem_base;
