@@ -62,11 +62,11 @@ void load_all()
 
     fprintf(stderr, "(DEBUG) Embedded sprites loaded successfully\n");
 
-    gctx->players[0].sprites = s->red_player;
-    gctx->players[0].sprite_count = s->red_player_count;
+    gctx->players[RED].sprites = s->red_player;
+    gctx->players[RED].sprite_count = s->red_player_count;
 
-    gctx->players[1].sprites = s->blue_player;
-    gctx->players[1].sprite_count = s->blue_player_count;
+    gctx->players[BLUE].sprites = s->blue_player;
+    gctx->players[BLUE].sprite_count = s->blue_player_count;
 
     for (int i = 0; i < MAX_PROJECTILES; i++)
     {

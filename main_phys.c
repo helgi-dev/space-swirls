@@ -24,16 +24,14 @@ const float sin_table[36] = {
 };
 
 void update_player_physics(player *p) {
-    float curr_thrust = THRUST;
+    float speed = p->is_flying ? PLAYER_SPEED : 0.0f;
 
     if (p->activated_power_up && p->has_power_up && p->active_power_up_type == FASTER_MOVEMENT) {
-        curr_thrust *= 2.0f;
+        speed *= 2.0f;
     }
 
-    p->velocity.x += calculate_vx(p, curr_thrust);
-    p->velocity.y += calculate_vy(p, curr_thrust);
-    p->velocity.x *= FRICTION;
-    p->velocity.y *= FRICTION;
+    p->velocity.x = calculate_vx(p, speed);
+    p->velocity.y = calculate_vy(p, speed);
 
     p->position.x += p->velocity.x;
     p->position.y += p->velocity.y;
@@ -59,18 +57,20 @@ void shoot_projectile(player *p) {
     p->shot_projectile.is_visible = true;
     p->shot_projectile.velocity.x = calculate_vx(p, PROJECTILE_SPEED);
     p->shot_projectile.velocity.y = calculate_vy(p, PROJECTILE_SPEED);
-    p->shot_projectile.position.x = p->position.x + 0.5;
-    p->shot_projectile.position.y = p->position.y + 0.5;
+    p->shot_projectile.position.x = p->position.x + (p->sprite_size / 2);
+    p->shot_projectile.position.y = p->position.y + (p->sprite_size / 2);
 }
 
 float calculate_vx(player *p, float speed) {
-    check_angle(p);
-    return speed * cos_table[get_angle_index(p->angle)];
+    int phys_angle = p->angle - 90;
+    if (phys_angle < 0) phys_angle += FULL_CIRCLE;
+    return speed * cos_table[get_angle_index(phys_angle)];
 }
 
 float calculate_vy(player *p, float speed) {
-    check_angle(p);
-    return speed * sin_table[get_angle_index(p->angle)];
+    int phys_angle = p->angle - 90;
+    if (phys_angle < 0) phys_angle += FULL_CIRCLE;
+    return speed * sin_table[get_angle_index(phys_angle)];
 }
 
 void check_angle(player *p) {
@@ -85,19 +85,18 @@ void check_angle(player *p) {
 
 int get_angle_index(int angle)
 {
-    
-    return (angle / 36);
+    return (angle / 10);
 }
 
 void check_bounds_player(player *p) {
-    if (p->position.x >= WIDTH) {
-        p->position.x = WIDTH;
+    if (p->position.x >= WIDTH - p->sprite_size) {
+        p->position.x = WIDTH - p->sprite_size;
     }
     if (p->position.x < 0) {
         p->position.x = 0;
     }
-    if (p->position.y >= HEIGHT) {
-        p->position.y = HEIGHT;
+    if (p->position.y >= HEIGHT - p->sprite_size) {
+        p->position.y = HEIGHT - p->sprite_size;
     }
     if (p->position.y < 0) {
         p->position.y = 0;
@@ -159,20 +158,28 @@ void process_player_input(game_context *gctx) {
     
     //BLUE PLAYER
     player *blue_player = &gctx->players[BLUE];
-    blue_player->angle_index += gctx->inputs.blue_knob.delta_rotation;
-    check_angle_index(blue_player);
+    blue_player->angle += (gctx->inputs.blue_knob.delta_rotation * 10);
+    check_angle(blue_player);
 
     if (gctx->inputs.blue_knob.one_click) {
-        shoot_projectile(&blue_player);
+        if (!blue_player->is_flying) {
+            blue_player->is_flying = true;
+        } else {
+        shoot_projectile(blue_player);
+        }
     }
 
     //RED PLAYER
     player *red_player = &gctx->players[RED];
-    red_player->angle_index += gctx->inputs.red_knob.delta_rotation;
-    check_angle_index(red_player);
+    red_player->angle += (gctx->inputs.red_knob.delta_rotation * 10);
+    check_angle(red_player);
     
     if (gctx->inputs.red_knob.one_click) {
-        shoot_projectile(&red_player);
+        if (!red_player->is_flying) {
+            red_player->is_flying = true;
+        } else {
+        shoot_projectile(red_player);
+        }
     }
 
     //GREEN KNOB
@@ -180,4 +187,62 @@ void process_player_input(game_context *gctx) {
     if (green_knob.one_click) {
         gctx->state =PAUSE_MENU;
     }
+}
+
+void fetch_hardware_inputs(game_context *gctx) {
+    // 1. reading 32 bit register for knobs
+    uint32_t knobs = *(volatile uint32_t*)(mem_base + SPILED_REG_KNOBS_8BIT_o);
+
+    // 2. parsing register data
+    bool red_click  = (knobs >> 24) & 1;
+    bool green_click = (knobs >> 25) & 1;
+    bool blue_click   = (knobs >> 26) & 1;
+
+    int current_blue  = (knobs >> 0)  & 0xFF;
+    int current_green = (knobs >> 8)  & 0xFF;
+    int current_red   = (knobs >> 16) & 0xFF;
+
+    // 3. last frame
+    static int last_blue = -1, last_green = -1, last_red = -1;
+    static bool last_b_btn = false, last_g_btn = false, last_r_btn = false;
+
+    //INIT
+    if (last_blue == -1) {
+        last_blue = current_blue; last_green = current_green; last_red = current_red;
+    }
+
+    // 4. count delta rotation
+    int d_blue = current_blue - last_blue;
+    if (d_blue > 127) {
+        d_blue -= 256; 
+    } else if (d_blue < -128) {
+        d_blue += 256;
+    }
+
+    int d_green = current_green - last_green;
+    if (d_green > 127) {
+        d_green -= 256; 
+    } else if (d_green < -128) { 
+        d_green += 256;
+    }
+
+    int d_red = current_red - last_red;
+    if (d_red > 127) {
+        d_red -= 256; 
+    } else if (d_red < -128) {
+        d_red += 256;
+    }
+
+    gctx->inputs.blue_knob.delta_rotation  = d_blue;
+    gctx->inputs.green_knob.delta_rotation = d_green;
+    gctx->inputs.red_knob.delta_rotation   = d_red;
+
+    // 5. one click logic
+    gctx->inputs.blue_knob.one_click  = (blue_click && !last_b_btn);
+    gctx->inputs.green_knob.one_click = (green_click && !last_g_btn);
+    gctx->inputs.red_knob.one_click   = (red_click && !last_r_btn);
+
+    // 6. curr state
+    last_blue = current_blue; last_green = current_green; last_red = current_red;
+    last_b_btn = blue_click; last_g_btn = green_click; last_r_btn = red_click;
 }

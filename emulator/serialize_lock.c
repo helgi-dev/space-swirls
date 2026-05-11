@@ -9,7 +9,7 @@ int serialize_lock_fd = -1;
 
 
 int check_emulator_ready(){
-
+    return 1;
 }
 
 int serialize_lock(int no_wait)

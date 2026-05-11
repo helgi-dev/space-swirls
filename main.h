@@ -12,7 +12,7 @@
 #define NUM_OF_LEDS 32
 
 #define PLAYER_MAX_LIVES    8
-#define PLAYER_SPEED        5
+#define PLAYER_SPEED        2
 #define PLAYER_SPRITE_SIZE  32
 
 #define PROJECTILE_SPEED        5
@@ -84,6 +84,7 @@ typedef struct {
     vector2D velocity;
     int  angle;
     int  lives;
+    bool is_flying;
     bool activated_power_up;
     bool has_power_up;
     power_up_type active_power_up_type;

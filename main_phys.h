@@ -2,6 +2,8 @@
 #define MAIN_PHYS
 
 #include "main.h"
+#include "mzapo_regs.h"
+#include "main_visuals.h"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979323846
@@ -25,5 +27,7 @@ void check_bounds_player(player *p);
 int check_bounds_projectile(projectile *p);
 bool check_circle_collision(vector2D pos1, float rad1,
      vector2D pos2, float rad2);
+void process_player_input(game_context *gctx);
+void fetch_hardware_inputs(game_context *gctx);
 
 #endif

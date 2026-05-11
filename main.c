@@ -1,5 +1,7 @@
 #include "main.h"
 #include "main_visuals.h"
+#include "main_phys.h"
+#include "time.h"
 
 int main(int argc, char const *argv[])
 {
@@ -9,9 +11,30 @@ int main(int argc, char const *argv[])
     load_all(); 
     
     gctx.state = PLAYING;
-    render_and_draw_all();
+
+    //FPS settings
+    struct timespec loop_delay = {.tv_sec = 0, .tv_nsec = 33 * 1000 * 1000};
 
     // free_sprites(&gctx.sprites);  
+
+    while (gctx.state != GAME_OVER) {
+        fetch_hardware_inputs(&gctx);
+        if (gctx.state == PLAYING) {
+            
+            process_player_input(&gctx);
+
+            update_player_physics(&gctx.players[RED]);
+            update_player_physics(&gctx.players[BLUE]);
+            
+            update_shot_projectile_physics(&gctx.players[RED]);
+            update_shot_projectile_physics(&gctx.players[BLUE]);
+        }
+        else if (gctx.state == PAUSE_MENU) {
+            //todo: call pause menu logic
+        }
+        render_and_draw_all();
+        clock_nanosleep(CLOCK_MONOTONIC, 0, &loop_delay, NULL);
+    }
     return 0;
 }
 
@@ -21,8 +44,8 @@ void reset_game_context(game_context *gctx)
     gctx->display = NULL;
     memset(&gctx->sprites, 0, sizeof(sprite_store));
 
-    reset_player(&gctx->players[0], RED);
-    reset_player(&gctx->players[1], BLUE);
+    reset_player(&gctx->players[RED], RED);
+    reset_player(&gctx->players[BLUE], BLUE);
     reset_projectiles(gctx->blue_projectiles, BLUE);
     reset_projectiles(gctx->red_projectiles,  RED);
     reset_power_ups(gctx->power_ups);
@@ -51,6 +74,7 @@ void reset_player(player *p, player_color_type color)
         p->angle          = 90;
     }
     p->lives                = PLAYER_MAX_LIVES;
+    p->is_flying            = false;
     p->activated_power_up   = false;
     p->has_power_up         = false;
     p->active_power_up_type = NONE;
@@ -61,8 +85,8 @@ void reset_player(player *p, player_color_type color)
     p->sprite_size          = PLAYER_SPRITE_SIZE;
     p->sprite_count         = 0;
     p->sprites              = NULL;  // assigned by load_all()
+    p->shot_projectile.is_visible = false;
 }
-    // p -> projectile shot_projectile - what is this for? na co se to ma nastavit pri resetu?
 
 void reset_projectiles(projectile *p, player_color_type color)
 {

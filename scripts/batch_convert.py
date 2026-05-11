@@ -1,10 +1,3 @@
-##source scripts/venv/bin/activate
-##pip install Pillow
-##for folder in resources/sprites/*; do python3 scripts/batch_convert.py "$folder"; done
-##deactivate  
-##mv resources/sprites/*/*.c resources/sprites/*/*.h .
-
-
 import os
 import argparse
 import glob
@@ -17,7 +10,6 @@ def generate_c_array(folder_path):
     folder_name = os.path.basename(os.path.normpath(folder_path))
     array_name = folder_name.replace('-', '_').replace(' ', '_')
 
-    # Hledáme aktuální PNG soubory
     png_files = sorted(glob.glob(os.path.join(folder_path, "*.png")))
     
     if not png_files:
@@ -46,7 +38,19 @@ def generate_c_array(folder_path):
                 for x in range(width):
                     r, g, b, a = img.getpixel((x, y))
                     if a < 128:
-                        rgb565 = TRANSPARENT_COLOR
+                        # (CHANGE) Added 4-way neighborhood check for thin black outline
+                        is_outline = False
+                        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                            nx, ny = x + dx, y + dy
+                            if 0 <= nx < width and 0 <= ny < height:
+                                if img.getpixel((nx, ny))[3] >= 128:
+                                    is_outline = True
+                                    break
+                                    
+                        if is_outline:
+                            rgb565 = 0x0000
+                        else:
+                            rgb565 = TRANSPARENT_COLOR
                     else:
                         r5 = (r >> 3) & 0x1F
                         g6 = (g >> 2) & 0x3F
