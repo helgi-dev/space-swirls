@@ -138,11 +138,14 @@ void render_game()
 
 void render_main_menu()
 {
+    render_background();
     render_main_menu_ui(gctx);
 }
 
 void render_pause_menu()
+
 {
+    render_background();
     render_pause_menu_ui(gctx);
 }
 
