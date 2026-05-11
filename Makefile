@@ -5,12 +5,11 @@ CPPFLAGS = -I .
 CFLAGS =-g -std=gnu99 -O1 -Wall
 CXXFLAGS = -g -std=gnu++11 -O1 -Wall
 
-# Matematika a vlákna jsou pro hru nutná
+#LDLIBS += -lrt -lpthread
 LDLIBS += -lm -lrt -lpthread
 
-# Zde jsou tvoje reálné zdrojové soubory hry
-SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c red_player.c blue_player.c red_projectiles.c blue_projectiles.c power_ups.c
-
+SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c red_player.c blue_player.c red_projectiles.c blue_projectiles.c power_ups.c #serialize_lock.c font_prop14x16.c change_me
+#SOURCES += font_rom8x16.c
 TARGET_EXE = game
 
 # === PODPORA EMULÁTORU ===
