@@ -68,6 +68,12 @@ void load_all()
     gctx->players[BLUE].sprites = s->blue_player;
     gctx->players[BLUE].sprite_count = s->blue_player_count;
 
+    gctx->players[RED].shot_projectile.sprites = s->red_proj;
+    gctx->players[RED].shot_projectile.sprite_count = s->red_proj_count;
+    
+    gctx->players[BLUE].shot_projectile.sprites = s->blue_proj;
+    gctx->players[BLUE].shot_projectile.sprite_count = s->blue_proj_count;
+
     for (int i = 0; i < MAX_PROJECTILES; i++)
     {
         gctx->red_projectiles[i].sprites = s->red_proj;

@@ -26,8 +26,10 @@ int main(int argc, char const *argv[])
             update_player_physics(&gctx.players[RED]);
             update_player_physics(&gctx.players[BLUE]);
             
-            update_shot_projectile_physics(&gctx.players[RED]);
-            update_shot_projectile_physics(&gctx.players[BLUE]);
+            update_projectiles_physics(gctx.red_projectiles);
+            update_projectiles_physics(gctx.blue_projectiles);
+            
+            check_all_collisions(&gctx);
         }
         else if (gctx.state == PAUSE_MENU) {
             //todo: call pause menu logic
@@ -86,6 +88,7 @@ void reset_player(player *p, player_color_type color)
     p->sprite_count         = 0;
     p->sprites              = NULL;  // assigned by load_all()
     p->shot_projectile.is_visible = false;
+    p->shot_projectile.sprite_size = PROJECTILE_SPRITE_SIZE;
 }
 
 void reset_projectiles(projectile *p, player_color_type color)

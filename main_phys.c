@@ -37,28 +37,41 @@ void update_player_physics(player *p) {
     p->position.y += p->velocity.y;
 
     check_bounds_player(p);
-}
 
-void update_shot_projectile_physics(player *p) {
-    if (!p->shot_projectile.is_visible) {
-        return;
-    }
-    p->shot_projectile.position.x += p->shot_projectile.velocity.x;
-    p->shot_projectile.position.y += p->shot_projectile.velocity.y;
-    if (check_bounds_projectile(&p->shot_projectile) == EXIT_FAILURE) {
-        p->shot_projectile.is_visible = false;
+    if (p->projectile_cooldown > 0.0f) {
+        p->projectile_cooldown -= 0.033f;
     }
 }
 
-void shoot_projectile(player *p) {
-    if (p->shot_projectile.is_visible) {
+void update_projectiles_physics(projectile *proj_array) {
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (!proj_array[i].is_visible) continue;
+        
+        proj_array[i].position.x += proj_array[i].velocity.x;
+        proj_array[i].position.y += proj_array[i].velocity.y;
+        
+        if (check_bounds_projectile(&proj_array[i]) == EXIT_FAILURE) {
+            proj_array[i].is_visible = false;
+        }
+    }
+}
+
+void shoot_projectile(player *p, projectile *proj_array) {
+    if (p->projectile_cooldown > 0.0f) {
         return;
     }
-    p->shot_projectile.is_visible = true;
-    p->shot_projectile.velocity.x = calculate_vx(p, PROJECTILE_SPEED);
-    p->shot_projectile.velocity.y = calculate_vy(p, PROJECTILE_SPEED);
-    p->shot_projectile.position.x = p->position.x + (p->sprite_size / 2);
-    p->shot_projectile.position.y = p->position.y + (p->sprite_size / 2);
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (!proj_array[i].is_visible) {
+            proj_array[i].is_visible = true;
+            p->projectile_cooldown = PROJECTILE_COOLDOWN;
+            
+            proj_array[i].velocity.x = calculate_vx(p, PROJECTILE_SPEED);
+            proj_array[i].velocity.y = calculate_vy(p, PROJECTILE_SPEED);
+            proj_array[i].position.x = p->position.x + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
+            proj_array[i].position.y = p->position.y + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
+            break;
+        }
+    }
 }
 
 float calculate_vx(player *p, float speed) {
@@ -125,6 +138,39 @@ bool check_circle_collision(vector2D pos1, float rad1,
     }
 }
 
+void check_all_collisions(game_context *gctx) {
+    player *p_red = &gctx->players[RED];
+    player *p_blue = &gctx->players[BLUE];
+
+    // RED PROJECTILE
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (gctx->red_projectiles[i].is_visible) {
+            if (check_circle_collision(
+                    gctx->red_projectiles[i].position, gctx->red_projectiles[i].sprite_size / 2.0f,
+                    p_blue->position, p_blue->sprite_size / 2.0f)) 
+            {
+                gctx->red_projectiles[i].is_visible = false;
+                p_blue->lives--;
+                if (p_blue->lives <= 0) gctx->state = GAME_OVER;
+            }
+        }
+    }
+
+    // BLUE PROJECTILE
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (gctx->blue_projectiles[i].is_visible) {
+            if (check_circle_collision(
+                    gctx->blue_projectiles[i].position, gctx->blue_projectiles[i].sprite_size / 2.0f,
+                    p_red->position, p_red->sprite_size / 2.0f)) 
+            {
+                gctx->blue_projectiles[i].is_visible = false;
+                p_red->lives--;
+                if (p_red->lives <= 0) gctx->state = GAME_OVER;
+            }
+        }
+    }
+}
+
 void generate_power_ups(power_up *power_up, player *player1, player *player2) {
     if (power_up->is_visible) {
         return;
@@ -165,7 +211,7 @@ void process_player_input(game_context *gctx) {
         if (!blue_player->is_flying) {
             blue_player->is_flying = true;
         } else {
-        shoot_projectile(blue_player);
+        shoot_projectile(blue_player, gctx->blue_projectiles);
         }
     }
 
@@ -178,7 +224,7 @@ void process_player_input(game_context *gctx) {
         if (!red_player->is_flying) {
             red_player->is_flying = true;
         } else {
-        shoot_projectile(red_player);
+        shoot_projectile(red_player, gctx->red_projectiles);
         }
     }
 
