@@ -17,6 +17,15 @@
 #include "blue_projectiles.h"
 #include "power_ups.h"
 
+const char* power_up_names[] = {
+    "",               // NONE
+    "QUICK SHOOT",    // QUICKER_SHOOTING
+    "SPEED UP",       // FASTER_MOVEMENT
+    "SCATTER",        // SCATTER_SHOT
+    "EXTRA LIFE",     // ADD_LIVES
+    "SHIELD"          // SHIELD
+};
+
 unsigned char *mem_base;
 unsigned char *parlcd_mem_base;
 game_context *gctx;
@@ -136,6 +145,7 @@ void render_game()
     render_projectiles(gctx->blue_projectiles);
     render_player(&gctx->players[0]);
     render_player(&gctx->players[1]);
+    render_active_powerups(gctx);
 }
 
 void render_main_menu()
@@ -214,5 +224,27 @@ void render_power_ups(power_up *power_ups)
             continue;
         uint16_t *sprite_data = p->sprites;
         render_sprite(p->sprites, (int)p->position.x, (int)p->position.y, p->sprite_size);
+    }
+}
+
+void render_active_powerups(game_context *ctx) 
+{
+    font_descriptor_t *font = &font_winFreeSystem14x16;
+    
+    // RED player - on the left
+    player *p_red = &ctx->players[RED];
+    if (p_red->has_power_up) {
+        const char* name = power_up_names[p_red->active_power_up_type];
+        uint16_t color = p_red->activated_power_up ? 0xFFFF : 0xF800; 
+        draw_string(15, 10, name, color, font, ctx);
+    }
+
+    // BLUE player - on the right
+    player *p_blue = &ctx->players[BLUE];
+    if (p_blue->has_power_up) {
+        const char* name = power_up_names[p_blue->active_power_up_type];
+        uint16_t color = p_blue->activated_power_up ? 0xFFFF : 0x001F;
+        
+        draw_string(WIDTH - 100, 10, name, color, font, ctx);
     }
 }

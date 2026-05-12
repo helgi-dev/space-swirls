@@ -483,6 +483,4 @@ void fetch_hardware_inputs(game_context *gctx) {
 
     // 6. curr state
     last_blue = current_blue; last_green = current_green; last_red = current_red;
-    last_b_btn = blue_click; last_g_btn = green_click; last_r_btn = red_click;
-
 }

@@ -36,6 +36,8 @@
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
 #endif
 
+extern const char* power_up_names[];
+
 typedef enum {
     PAUSE_MENU,
     MAIN_MENU,
