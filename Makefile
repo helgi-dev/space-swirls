@@ -5,8 +5,7 @@ CPPFLAGS = -I .
 CFLAGS =-g -std=gnu99 -O1 -Wall
 CXXFLAGS = -g -std=gnu++11 -O1 -Wall
 
-#LDLIBS += -lrt -lpthread
-LDLIBS += -lm -lrt -lpthread
+LDLIBS += -lm -lpthread
 
 SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c red_player.c blue_player.c red_projectiles.c blue_projectiles.c power_ups.c menus_handling.c font_prop14x16.c font_rom8x16.c#serialize_lock.c font_prop14x16.c change_me
 #SOURCES += font_rom8x16.c
@@ -19,8 +18,14 @@ CXX = g++
 CFLAGS += -DEMULATOR
 CXXFLAGS += -DEMULATOR
 EMUL_TARGET = ./emulator/emul
+
+ifeq ($(shell uname -s),Linux)
+LDLIBS += -lrt
+endif
+
 else
 LDFLAGS += -static
+LDLIBS += -lrt
 endif
 # =========================
 
@@ -37,6 +42,8 @@ TARGET_USER ?= root
 
 # Nastavení tvého připojení k síti
 SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
+#SSH_OPTIONS=-o 'ProxyJump=harvaane@postel.felk.cvut.cz'
+
 
 OBJECTS += $(filter %.o,$(SOURCES:%.c=%.o))
 OBJECTS += $(filter %.o,$(SOURCES:%.cpp=%.o))
@@ -86,7 +93,8 @@ endif
 
 clean:
 	rm -f *.o *.a $(OBJECTS) $(TARGET_EXE) connect.gdb depend
-	rm -f emulator/*.o emulator/*.a emulator/emul
+	# (CHANGE) Added removal of generated dependency files in the emulator directory to prevent cross-platform build errors on macOS.
+	rm -f emulator/*.o emulator/*.a emulator/emul emulator/depend emulator/.depend
 
 copy-executable: $(TARGET_EXE)
 	ssh $(SSH_OPTIONS) -t $(TARGET_USER)@$(TARGET_IP) killall gdbserver 1>/dev/null 2>/dev/null || true

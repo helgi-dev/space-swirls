@@ -1,10 +1,11 @@
 *.o
 *.a
 depend
+.depend
 game
 .DS_Store
 emulator/depend
+emulator/.depend
 emulator/emul
-Makefile
 emulator/*.d
 emulator/*.o
