@@ -11,8 +11,9 @@ if (gctx.state == MAIN_MENU) {
 #include "menus_handling.h"
 #include "main_visuals.h" 
 
-static int main_menu_selection = 0;  // 0 = Play, 1 = Quit
+static int main_menu_selection = 0;  // 0 = New Game
 static int pause_menu_selection = 0; // 0 = Resume, 1 = Main Menu
+static int game_over_menu_selection = 0; // 0 = New Game, 1 = Main Menu
 
 int get_char_width(char ch, font_descriptor_t *fdes) 
 {
@@ -69,10 +70,8 @@ void handle_main_menu_input(hardware_input *input, game_context *ctx)
 
     if (input->green_knob.one_click) {
         if (main_menu_selection == 0) {
+            restart_game(ctx);
             ctx->state = PLAYING;
-        } else {
-            printf("(DEBUG) Quit selected in main menu\\n");
-            exit(0);
         }
     }
 }
@@ -94,6 +93,25 @@ void handle_pause_menu_input(hardware_input *input, game_context *ctx)
     }
 }
 
+void handle_game_over_menu_input(hardware_input *input, game_context *ctx) 
+{
+    if (input->green_knob.delta_rotation > 0) {
+        game_over_menu_selection = 1;
+    } else if (input->green_knob.delta_rotation < 0) {
+        game_over_menu_selection = 0;
+    }
+
+    if (input->green_knob.one_click) {
+        restart_game(ctx);
+
+        if (game_over_menu_selection == 0) {
+            ctx->state = PLAYING;
+        } else {
+            ctx->state = MAIN_MENU;
+        }
+    }
+}
+
 void render_main_menu_ui(game_context *ctx) 
 {
     font_descriptor_t *font = &font_winFreeSystem14x16;
@@ -101,11 +119,8 @@ void render_main_menu_ui(game_context *ctx)
     draw_string(200, 100, "MAIN MENU", WHITE, font, ctx);
     
     uint16_t play_color = (main_menu_selection == 0) ? 0x07E0 : WHITE; 
-    uint16_t quit_color = (main_menu_selection == 1) ? 0xF800 : WHITE; 
 
-    draw_string(210, 150, "Play", play_color, font, ctx);
-    draw_string(210, 180, "Quit", quit_color, font, ctx);
-}
+    draw_string(210, 150, "New Game", play_color, font, ctx);}
 
 void render_pause_menu_ui(game_context *ctx) 
 {
@@ -117,5 +132,18 @@ void render_pause_menu_ui(game_context *ctx)
     uint16_t menu_color   = (pause_menu_selection == 1) ? 0x07FF : WHITE; 
 
     draw_string(210, 150, "Resume", resume_color, font, ctx);
+    draw_string(190, 180, "Main Menu", menu_color, font, ctx);
+}
+
+void render_game_over_menu_ui(game_context *ctx) 
+{
+    font_descriptor_t *font = &font_winFreeSystem14x16;
+    
+    draw_string(200, 100, "GAME OVER", WHITE, font, ctx);
+    
+    uint16_t resume_color = (pause_menu_selection == 0) ? 0x07E0 : WHITE; 
+    uint16_t menu_color   = (pause_menu_selection == 1) ? 0x07FF : WHITE; 
+
+    draw_string(210, 150, "New Game", resume_color, font, ctx);
     draw_string(190, 180, "Main Menu", menu_color, font, ctx);
 }

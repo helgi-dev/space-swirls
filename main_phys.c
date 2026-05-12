@@ -205,8 +205,11 @@ void process_player_input(game_context *gctx) {
     // BLUE PLAYER
     player *blue_player = &gctx->players[BLUE];
     
-    int target_angle_blue = (gctx->inputs.blue_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
+    int target_angle_blue = blue_player->knob_offset + (gctx->inputs.blue_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
     
+    while (target_angle_blue >= FULL_CIRCLE) target_angle_blue -= FULL_CIRCLE;
+    while (target_angle_blue < 0) target_angle_blue += FULL_CIRCLE;
+
     int diff_blue = target_angle_blue - blue_player->angle;
     if (diff_blue < -180) diff_blue += FULL_CIRCLE;
     if (diff_blue > 180)  diff_blue -= FULL_CIRCLE;
@@ -234,8 +237,11 @@ void process_player_input(game_context *gctx) {
     // RED PLAYER
     player *red_player = &gctx->players[RED];
     
-    int target_angle_red = (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
+    int target_angle_red = red_player->knob_offset + (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
     
+    while (target_angle_red >= FULL_CIRCLE) target_angle_red -= FULL_CIRCLE;
+    while (target_angle_red < 0) target_angle_red += FULL_CIRCLE;
+
     int diff_red = target_angle_red - red_player->angle;
     if (diff_red < -180) diff_red += FULL_CIRCLE;
     if (diff_red > 180)  diff_red -= FULL_CIRCLE;

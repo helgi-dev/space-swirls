@@ -1,6 +1,7 @@
 #include "main.h"
 #include "main_visuals.h"
 #include "main_phys.h"
+#include "menus_handling.h"
 #include "time.h"
 
 int main(int argc, char const *argv[])
@@ -17,7 +18,7 @@ int main(int argc, char const *argv[])
 
     // free_sprites(&gctx.sprites);  
 
-    while (gctx.state != GAME_OVER) {
+    while (1) {
         fetch_hardware_inputs(&gctx);
         if (gctx.state == PLAYING) {
             
@@ -30,9 +31,10 @@ int main(int argc, char const *argv[])
             update_projectiles_physics(gctx.blue_projectiles);
             
             check_all_collisions(&gctx);
-        }
-        else if (gctx.state == PAUSE_MENU) {
-            //todo: call pause menu logic
+        } else if (gctx.state == PAUSE_MENU) {
+            handle_pause_menu_input(&gctx.inputs, &gctx);
+        } else if (gctx.state == MAIN_MENU) {
+            handle_main_menu_input(&gctx.inputs, &gctx);
         }
         render_and_draw_all();
         clock_nanosleep(CLOCK_MONOTONIC, 0, &loop_delay, NULL);
@@ -75,6 +77,7 @@ void reset_player(player *p, player_color_type color)
         p->velocity = (vector2D){.x =  PLAYER_SPEED,  .y = 0};
         p->angle          = 90;
     }
+    p->knob_offset = 0;
     p->lives                = PLAYER_MAX_LIVES;
     p->is_flying            = false;
     p->activated_power_up   = false;
@@ -85,8 +88,10 @@ void reset_player(player *p, player_color_type color)
     p->projectile_cooldown  = PROJECTILE_COOLDOWN;
     p->color                = color;
     p->sprite_size          = PLAYER_SPRITE_SIZE;
-    p->sprite_count         = 0;
-    p->sprites              = NULL;  // assigned by load_all()
+    if (p->sprites == NULL) {
+        p->sprite_count         = 0;
+        p->sprites              = NULL;  // assigned by load_all()
+    }
     p->shot_projectile.is_visible = false;
     p->shot_projectile.sprite_size = PROJECTILE_SPRITE_SIZE;
 }
@@ -99,8 +104,10 @@ void reset_projectiles(projectile *p, player_color_type color)
         p[i].position     = (vector2D){.x = 0, .y = 0};
         p[i].velocity     = (vector2D){.x = 0, .y = 0};
         p[i].sprite_size  = PROJECTILE_SPRITE_SIZE;
-        p[i].sprite_count = 0;
-        p[i].sprites      = NULL;  
+        if (p[i].sprites == NULL) {
+            p[i].sprite_count = 0;
+            p[i].sprites      = NULL;  
+        }  
     }
 }
 
@@ -110,8 +117,25 @@ void reset_power_ups(power_up *p)
         p[i].is_visible   = false;
         p[i].position     = (vector2D){.x = 0, .y = 0};
         p[i].sprite_size  = POWER_UP_SPRITE_SIZE;
-        p[i].sprite_count = 0;
-        p[i].sprites      = NULL;  
+        p[i].sprite_count = 0;  
         p[i].type         = NONE;
+        if (p[i].sprites == NULL) {
+            p[i].sprite_count = 0;
+            p[i].sprites      = NULL;  
+        }
     }
+}
+
+void restart_game(game_context *gctx) {
+    reset_player(&gctx->players[RED], RED);
+    reset_player(&gctx->players[BLUE], BLUE);
+    reset_projectiles(gctx->red_projectiles, RED);
+    reset_projectiles(gctx->blue_projectiles, BLUE);
+    reset_power_ups(gctx->power_ups);
+    
+    int current_blue_knob = (gctx->inputs.blue_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
+    gctx->players[BLUE].knob_offset = gctx->players[BLUE].angle - current_blue_knob;
+    int current_red_knob = (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
+    gctx->players[RED].knob_offset = gctx->players[RED].angle - current_red_knob;
+    gctx->state = PLAYING;
 }

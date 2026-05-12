@@ -6,10 +6,7 @@ CFLAGS =-g -std=gnu99 -O1 -Wall
 CXXFLAGS = -g -std=gnu++11 -O1 -Wall
 
 #LDLIBS += -lrt -lpthread
-LDLIBS += -lm -lpthread
-ifneq ($(shell uname -s),Darwin)
-LDLIBS += -lrt # (CHANGE) library rt is not available on macOS
-endif
+LDLIBS += -lm -lrt -lpthread
 
 SOURCES = main.c main_visuals.c main_phys.c mzapo_phys.c mzapo_parlcd.c red_player.c blue_player.c red_projectiles.c blue_projectiles.c power_ups.c menus_handling.c font_prop14x16.c font_rom8x16.c#serialize_lock.c font_prop14x16.c change_me
 #SOURCES += font_rom8x16.c
@@ -23,9 +20,7 @@ CFLAGS += -DEMULATOR
 CXXFLAGS += -DEMULATOR
 EMUL_TARGET = ./emulator/emul
 else
-ifneq ($(shell uname -s),Darwin)
-LDFLAGS += -static # (CHANGE) static linking is problematic on macOS
-endif
+LDFLAGS += -static
 endif
 # =========================
 
@@ -74,7 +69,7 @@ all: $(TARGET_EXE)
 $(TARGET_EXE): $(OBJECTS)
 	$(LINKER) $(LDFLAGS) -L. $^ -o $@ $(LDLIBS)
 
-.PHONY : dep all run copy-executable debug clean
+.PHONY : dep all run copy-executable debug
 
 dep: depend
 

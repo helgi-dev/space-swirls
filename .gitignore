@@ -6,4 +6,5 @@ game
 emulator/depend
 emulator/emul
 Makefile
-
+emulator/*.d
+emulator/*.o

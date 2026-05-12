@@ -83,6 +83,7 @@ typedef struct {
     vector2D position;
     vector2D velocity;
     int  angle;
+    int  knob_offset;
     int  lives;
     bool is_flying;
     bool activated_power_up;
@@ -134,5 +135,6 @@ void reset_game_context(game_context *gctx);
 void reset_player(player *p, player_color_type color);
 void reset_projectiles(projectile *p, player_color_type color);
 void reset_power_ups(power_up *p);
+void restart_game(game_context *gctx);
 
 #endif // MAIN_H
