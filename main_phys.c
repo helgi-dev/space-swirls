@@ -34,6 +34,9 @@ void update_player_physics(player *p) {
         p->power_up_timer -= 0.033f;
         
         if (p->power_up_timer <= 0.0f) {
+            if (p->active_power_up_type == ADD_LIVES) {
+                p->lives--;
+            }
             p->has_power_up = false;
             p->activated_power_up = false;
             p->active_power_up_type = NONE;
@@ -82,17 +85,43 @@ void shoot_projectile(player *p, projectile *proj_array) {
     if (p->projectile_cooldown > 0.0f) {
         return;
     }
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
-        if (!proj_array[i].is_visible) {
-            proj_array[i].is_visible = true;
-            p->projectile_cooldown = PROJECTILE_COOLDOWN;
-            
-            proj_array[i].velocity.x = calculate_vx(p, PROJECTILE_SPEED);
-            proj_array[i].velocity.y = calculate_vy(p, PROJECTILE_SPEED);
-            proj_array[i].position.x = p->position.x + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
-            proj_array[i].position.y = p->position.y + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
-            break;
+
+    int shots_to_fire = 1;
+    int angle_step = 0;
+
+    //scatter shot
+    if (p->activated_power_up && p->active_power_up_type == SCATTER_SHOT) {
+        shots_to_fire = 8;
+        angle_step = FULL_CIRCLE / 8;
+    }
+
+    int current_angle = p->angle;
+    int original_angle = p->angle; //ship angle
+
+    for (int s = 0; s < shots_to_fire; s++) {
+        for (int i = 0; i < MAX_PROJECTILES; i++) {
+            if (!proj_array[i].is_visible) {
+                proj_array[i].is_visible = true;
+
+                p->angle = current_angle;
+                check_angle(p);
+                
+                proj_array[i].velocity.x = calculate_vx(p, PROJECTILE_SPEED);
+                proj_array[i].velocity.y = calculate_vy(p, PROJECTILE_SPEED);
+                proj_array[i].position.x = p->position.x + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
+                proj_array[i].position.y = p->position.y + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
+
+                break;
+            }
         }
+        current_angle += angle_step;
+    }
+    p->angle = original_angle;
+    
+    if (p->activated_power_up && p->active_power_up_type == QUICKER_SHOOTING) {
+        p->projectile_cooldown = PROJECTILE_COOLDOWN_QUICKER;
+    } else {
+        p->projectile_cooldown = PROJECTILE_COOLDOWN;
     }
 }
 
@@ -181,8 +210,12 @@ void check_all_collisions(game_context *gctx) {
                     blue_center, p_blue->sprite_size / 2.0f)) 
             {
                 gctx->red_projectiles[i].is_visible = false;
-                p_blue->lives--;
-                if (p_blue->lives <= 0) gctx->state = GAME_OVER;
+
+                bool has_shield = (p_blue->activated_power_up && p_blue->active_power_up_type == SHIELD);
+                if (!has_shield) {
+                    p_blue->lives--;
+                    if (p_blue->lives <= 0) gctx->state = GAME_OVER;
+                }
             }
         }
     }
@@ -199,8 +232,12 @@ void check_all_collisions(game_context *gctx) {
                     red_center, p_red->sprite_size / 2.0f)) 
             {
                 gctx->blue_projectiles[i].is_visible = false;
-                p_red->lives--;
-                if (p_red->lives <= 0) gctx->state = GAME_OVER;
+
+                bool has_shield = (p_red->activated_power_up && p_red->active_power_up_type == SHIELD);
+                if (!has_shield) {
+                    p_red->lives--;
+                    if (p_red->lives <= 0) gctx->state = GAME_OVER;
+                }
             }
         }
     }
@@ -299,6 +336,7 @@ void process_player_input(game_context *gctx) {
         if (blue_player->has_power_up && !blue_player->activated_power_up) {
             blue_player->activated_power_up = true;
             blue_player->power_up_timer = POWER_UP_ACTIVATED_TIME;
+            if (blue_player->active_power_up_type == ADD_LIVES) blue_player->lives++;
         }
     }
 
@@ -338,6 +376,7 @@ void process_player_input(game_context *gctx) {
         if (red_player->has_power_up && !red_player->activated_power_up) {
             red_player->activated_power_up = true;
             red_player->power_up_timer = POWER_UP_ACTIVATED_TIME;
+            if (red_player->active_power_up_type == ADD_LIVES) red_player->lives++;
         }
     }
 
