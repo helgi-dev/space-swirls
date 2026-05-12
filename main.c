@@ -6,6 +6,7 @@
 
 int main(int argc, char const *argv[])
 {
+    srand(time(NULL));
     game_context gctx;
     reset_game_context(&gctx);
 

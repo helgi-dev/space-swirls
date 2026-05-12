@@ -237,6 +237,8 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
     bool safe_position = false;
     power_up->type = rand() % (NUM_OF_POWER_UPS - 1) + 1;
 
+    int emergency_break = 0;
+
     while (!safe_position) {
         generated_position.x = (float)(rand() % WIDTH);
         generated_position.y = (float)(rand() % HEIGHT);
@@ -247,6 +249,7 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
             player2->position, safe_distance)) {
                 safe_position = true;
         }
+        emergency_break++;
     }
 
     power_up->position.x = generated_position.x;
