@@ -18,12 +18,12 @@
 #include "power_ups.h"
 
 const char* power_up_names[] = {
-    "",               // NONE
-    "QUICK SHOOT",    // QUICKER_SHOOTING
-    "SPEED UP",       // FASTER_MOVEMENT
-    "SCATTER",        // SCATTER_SHOT
-    "EXTRA LIFE",     // ADD_LIVES
-    "SHIELD"          // SHIELD
+    "",               
+    "QUICK SHOOT",    
+    "SPEED UP",       
+    "SCATTER",        
+    "EXTRA LIFE",     
+    "SHIELD"          
 };
 
 unsigned char *mem_base;
@@ -53,7 +53,6 @@ void load_all()
 {
     sprite_store *s = &gctx->sprites;
 
-    // (CHANGE) Assigned embedded arrays directly
     s->red_player = (uint16_t*)red_player_array;
     s->red_player_count = red_player_frame_count;
 
@@ -106,7 +105,6 @@ void assign_power_up_sprites(power_up *p)
 
 void free_sprites(sprite_store *s)
 {
-    // (CHANGE) Removed free() calls since arrays are embedded statically
     memset(s, 0, sizeof(sprite_store));
 }
 
@@ -155,7 +153,6 @@ void render_main_menu()
 }
 
 void render_pause_menu()
-
 {
     render_background();
     render_pause_menu_ui(gctx);
@@ -194,6 +191,18 @@ void render_sprite(uint16_t *sprite, int px, int py, int size)
     }
 }
 
+uint16_t apply_hit_tint(uint16_t color) {
+    uint16_t r = (color & RGB565_RED_MASK) >> 11;
+    uint16_t g = (color & RGB565_GREEN_MASK) >> 5;
+    uint16_t b = (color & RGB565_BLUE_MASK);
+
+    r = (r + RED_TINT_ADD > 31) ? 31 : r + RED_TINT_ADD;
+    g = (g > GREEN_TINT_SUB) ? g - GREEN_TINT_SUB : 0;
+    b = (b > BLUE_TINT_SUB) ? b - BLUE_TINT_SUB : 0;
+
+    return (r << 11) | (g << 5) | b;
+}
+
 void render_player(player *p)
 {
     if (p->sprites == NULL || p->sprite_count == 0)
@@ -201,7 +210,23 @@ void render_player(player *p)
     check_angle(p);
     int idx = p->angle / (FULL_CIRCLE / p->sprite_count);
     uint16_t *frame = p->sprites + idx * p->sprite_size * p->sprite_size;
-    render_sprite(frame, (int)p->position.x, (int)p->position.y, p->sprite_size);
+
+    for (int row = 0; row < p->sprite_size; row++) {
+        for (int col = 0; col < p->sprite_size; col++) {
+            uint16_t color = frame[row * p->sprite_size + col];
+            if (color == TRANSPARENT_COLOR) continue;
+
+            if (p->hit_timer > 0.0f) {
+                color = apply_hit_tint(color);
+            }
+
+            int x = (int)p->position.x + col;
+            int y = (int)p->position.y + row;
+            if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
+                gctx->display[y * WIDTH + x] = color;
+            }
+        }
+    }
 }
 
 void render_projectiles(projectile *projectiles)
@@ -222,7 +247,6 @@ void render_power_ups(power_up *power_ups)
         power_up *p = &power_ups[i];
         if (!p->is_visible || p->sprites == NULL || p->sprite_count == 0)
             continue;
-        uint16_t *sprite_data = p->sprites;
         render_sprite(p->sprites, (int)p->position.x, (int)p->position.y, p->sprite_size);
     }
 }
@@ -231,7 +255,6 @@ void render_active_powerups(game_context *ctx)
 {
     font_descriptor_t *font = &font_winFreeSystem14x16;
     
-    // RED player - on the left
     player *p_red = &ctx->players[RED];
     if (p_red->has_power_up) {
         const char* name = power_up_names[p_red->active_power_up_type];
@@ -239,7 +262,6 @@ void render_active_powerups(game_context *ctx)
         draw_string(15, 10, name, color, font, ctx);
     }
 
-    // BLUE player - on the right
     player *p_blue = &ctx->players[BLUE];
     if (p_blue->has_power_up) {
         const char* name = power_up_names[p_blue->active_power_up_type];

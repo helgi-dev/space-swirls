@@ -31,7 +31,15 @@
 #define MAX_PROJECTILES 20
 #define MAX_POWER_UPS 3
 #define POWER_UP_SPRITE_SIZE 16
-#define NUM_OF_POWER_UPS 6 //edit if power up types change
+#define NUM_OF_POWER_UPS 6 
+
+#define HIT_EFFECT_DURATION 0.5f
+#define RGB565_RED_MASK     0xF800
+#define RGB565_GREEN_MASK   0x07E0
+#define RGB565_BLUE_MASK    0x001F
+#define RED_TINT_ADD        10
+#define GREEN_TINT_SUB      20
+#define BLUE_TINT_SUB       20
 
 #ifdef __APPLE__
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
@@ -95,6 +103,7 @@ typedef struct {
     power_up_type active_power_up_type;
     float power_up_timer;
     float projectile_cooldown;
+    float hit_timer;
     player_color_type color;
     projectile shot_projectile;
     int sprite_size;
@@ -113,7 +122,7 @@ typedef struct {
 
 typedef struct {
     int  delta_rotation;
-    int  absolute_position; // (CHANGE) added to track exact knob angle
+    int  absolute_position; 
     bool one_click;
     bool double_click;
 } knob_state;
@@ -132,7 +141,7 @@ typedef struct {
     projectile red_projectiles[MAX_PROJECTILES];
     hardware_input inputs;
     uint16_t  *display;
-    sprite_store sprites;   // owns all sprite memory
+    sprite_store sprites;   
     float power_up_spawn_timer;
 } game_context;
 
@@ -142,4 +151,4 @@ void reset_projectiles(projectile *p, player_color_type color);
 void reset_power_ups(power_up *p);
 void restart_game(game_context *gctx);
 
-#endif // MAIN_H
+#endif

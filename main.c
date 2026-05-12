@@ -14,10 +14,7 @@ int main(int argc, char const *argv[])
     
     gctx.state = PLAYING;
 
-    //FPS settings
     struct timespec loop_delay = {.tv_sec = 0, .tv_nsec = 33 * 1000 * 1000};
-
-    // free_sprites(&gctx.sprites);  
 
     while (1) {
         fetch_hardware_inputs(&gctx);
@@ -88,14 +85,14 @@ void reset_player(player *p, player_color_type color)
     p->activated_power_up   = false;
     p->has_power_up         = false;
     p->active_power_up_type = NONE;
-    // maybe add has_power_up type? muze sbirat powerupy kdyz ma powerupy aktivovany?
     p->power_up_timer       = 0;
     p->projectile_cooldown  = PROJECTILE_COOLDOWN;
+    p->hit_timer            = 0.0f;
     p->color                = color;
     p->sprite_size          = PLAYER_SPRITE_SIZE;
     if (p->sprites == NULL) {
         p->sprite_count         = 0;
-        p->sprites              = NULL;  // assigned by load_all()
+        p->sprites              = NULL;  
     }
     p->shot_projectile.is_visible = false;
     p->shot_projectile.sprite_size = PROJECTILE_SPRITE_SIZE;

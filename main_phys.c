@@ -6,21 +6,21 @@
 #include "main_phys.h"
 
 const float cos_table[36] = {
-     1.0000f,  0.9848f,  0.9397f,  0.8660f,  0.7660f,  0.6428f,  //   0° -  50°
-     0.5000f,  0.3420f,  0.1736f,  0.0000f, -0.1736f, -0.3420f,  //  60° - 110°
-    -0.5000f, -0.6428f, -0.7660f, -0.8660f, -0.9397f, -0.9848f,  // 120° - 170°
-    -1.0000f, -0.9848f, -0.9397f, -0.8660f, -0.7660f, -0.6428f,  // 180° - 230°
-    -0.5000f, -0.3420f, -0.1736f,  0.0000f,  0.1736f,  0.3420f,  // 240° - 290°
-     0.5000f,  0.6428f,  0.7660f,  0.8660f,  0.9397f,  0.9848f   // 300° - 350°
+     1.0000f,  0.9848f,  0.9397f,  0.8660f,  0.7660f,  0.6428f,  
+     0.5000f,  0.3420f,  0.1736f,  0.0000f, -0.1736f, -0.3420f,  
+    -0.5000f, -0.6428f, -0.7660f, -0.8660f, -0.9397f, -0.9848f,  
+    -1.0000f, -0.9848f, -0.9397f, -0.8660f, -0.7660f, -0.6428f,  
+    -0.5000f, -0.3420f, -0.1736f,  0.0000f,  0.1736f,  0.3420f,  
+     0.5000f,  0.6428f,  0.7660f,  0.8660f,  0.9397f,  0.9848f   
 };
 
 const float sin_table[36] = {
-     0.0000f,  0.1736f,  0.3420f,  0.5000f,  0.6428f,  0.7660f,  //   0° -  50°
-     0.8660f,  0.9397f,  0.9848f,  1.0000f,  0.9848f,  0.9397f,  //  60° - 110°
-     0.8660f,  0.7660f,  0.6428f,  0.5000f,  0.3420f,  0.1736f,  // 120° - 170°
-     0.0000f, -0.1736f, -0.3420f, -0.5000f, -0.6428f, -0.7660f,  // 180° - 230°
-    -0.8660f, -0.9397f, -0.9848f, -1.0000f, -0.9848f, -0.9397f,  // 240° - 290°
-    -0.8660f, -0.7660f, -0.6428f, -0.5000f, -0.3420f, -0.1736f   // 300° - 350°
+     0.0000f,  0.1736f,  0.3420f,  0.5000f,  0.6428f,  0.7660f,  
+     0.8660f,  0.9397f,  0.9848f,  1.0000f,  0.9848f,  0.9397f,  
+     0.8660f,  0.7660f,  0.6428f,  0.5000f,  0.3420f,  0.1736f,  
+     0.0000f, -0.1736f, -0.3420f, -0.5000f, -0.6428f, -0.7660f,  
+    -0.8660f, -0.9397f, -0.9848f, -1.0000f, -0.9848f, -0.9397f,  
+    -0.8660f, -0.7660f, -0.6428f, -0.5000f, -0.3420f, -0.1736f   
 };
 
 void update_player_physics(player *p) {
@@ -41,6 +41,10 @@ void update_player_physics(player *p) {
             p->activated_power_up = false;
             p->active_power_up_type = NONE;
         }
+    }
+
+    if (p->hit_timer > 0.0f) {
+        p->hit_timer -= 0.033f;
     }
 
     p->velocity.x = calculate_vx(p, speed);
@@ -89,14 +93,13 @@ void shoot_projectile(player *p, projectile *proj_array) {
     int shots_to_fire = 1;
     int angle_step = 0;
 
-    //scatter shot
     if (p->activated_power_up && p->active_power_up_type == SCATTER_SHOT) {
         shots_to_fire = 8;
         angle_step = FULL_CIRCLE / 8;
     }
 
     int current_angle = p->angle;
-    int original_angle = p->angle; //ship angle
+    int original_angle = p->angle; 
 
     for (int s = 0; s < shots_to_fire; s++) {
         for (int i = 0; i < MAX_PROJECTILES; i++) {
@@ -198,7 +201,6 @@ void check_all_collisions(game_context *gctx) {
     vector2D red_center  = {p_red->position.x + p_red->sprite_size / 2.0f, 
                             p_red->position.y + p_red->sprite_size / 2.0f};
 
-    // RED PROJECTILE
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         if (gctx->red_projectiles[i].is_visible) {
             vector2D proj_center = {
@@ -214,13 +216,13 @@ void check_all_collisions(game_context *gctx) {
                 bool has_shield = (p_blue->activated_power_up && p_blue->active_power_up_type == SHIELD);
                 if (!has_shield) {
                     p_blue->lives--;
+                    p_blue->hit_timer = HIT_EFFECT_DURATION;
                     if (p_blue->lives <= 0) gctx->state = GAME_OVER;
                 }
             }
         }
     }
 
-    // BLUE PROJECTILE
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         if (gctx->blue_projectiles[i].is_visible) {
             vector2D proj_center = {
@@ -236,13 +238,13 @@ void check_all_collisions(game_context *gctx) {
                 bool has_shield = (p_red->activated_power_up && p_red->active_power_up_type == SHIELD);
                 if (!has_shield) {
                     p_red->lives--;
+                    p_red->hit_timer = HIT_EFFECT_DURATION;
                     if (p_red->lives <= 0) gctx->state = GAME_OVER;
                 }
             }
         }
     }
 
-    //BLUE TAKES POWER-UP
     if (check_circle_collision(blue_center, p_blue->sprite_size / 2.0f, gctx->power_ups->position, gctx->power_ups->sprite_size / 2.0f)) {
             if (!p_blue->has_power_up) {
                 gctx->power_ups->is_visible = false;
@@ -300,7 +302,6 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
 
 void process_player_input(game_context *gctx) {
     
-    // BLUE PLAYER
     player *blue_player = &gctx->players[BLUE];
     
     int target_angle_blue = blue_player->knob_offset + (gctx->inputs.blue_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
@@ -340,7 +341,6 @@ void process_player_input(game_context *gctx) {
         }
     }
 
-    // RED PLAYER
     player *red_player = &gctx->players[RED];
     
     int target_angle_red = red_player->knob_offset + (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
@@ -380,7 +380,6 @@ void process_player_input(game_context *gctx) {
         }
     }
 
-    // GREEN KNOB
     knob_state green_knob = gctx->inputs.green_knob;
     if (green_knob.one_click) {
         gctx->state = PAUSE_MENU;
@@ -388,10 +387,8 @@ void process_player_input(game_context *gctx) {
 }
 
 void fetch_hardware_inputs(game_context *gctx) {
-    // 1. reading 32 bit register for knobs
     uint32_t knobs = *(volatile uint32_t*)(mem_base + SPILED_REG_KNOBS_8BIT_o);
 
-    // 2. parsing register data
     bool red_click   = (knobs >> 24) & 1;
     bool green_click = (knobs >> 25) & 1;
     bool blue_click  = (knobs >> 26) & 1;
@@ -400,16 +397,13 @@ void fetch_hardware_inputs(game_context *gctx) {
     int current_green = (knobs >> 8)  & 0xFF;
     int current_red   = (knobs >> 16) & 0xFF;
 
-    // 3. last frame
     static int last_blue = -1, last_green = -1, last_red = -1;
     static bool last_b_btn = false, last_g_btn = false, last_r_btn = false;
 
-    //INIT
     if (last_blue == -1) {
         last_blue = current_blue; last_green = current_green; last_red = current_red;
     }
 
-    // 4. count delta rotation
     int d_blue = current_blue - last_blue;
     if (d_blue > (KNOB_STEPS_PER_ROT / 2 - 1)) {
         d_blue -= KNOB_STEPS_PER_ROT; 
@@ -439,7 +433,6 @@ void fetch_hardware_inputs(game_context *gctx) {
     gctx->inputs.green_knob.absolute_position = current_green;
     gctx->inputs.red_knob.absolute_position   = current_red;
 
-    // 5. hardware debouncer
     static bool b_deb = false, r_deb = false, g_deb = false;
     static int b_deb_t = 0, r_deb_t = 0, g_deb_t = 0;
     static bool last_b_deb = false, last_r_deb = false, last_g_deb = false;
@@ -457,7 +450,6 @@ void fetch_hardware_inputs(game_context *gctx) {
     bool r_click_now = (r_deb && !last_r_deb);
     bool g_click_now = (g_deb && !last_g_deb);
 
-    //one and double click
     static int b_clicks = 0, r_clicks = 0;
     static int b_timer = 0, r_timer = 0;
 
@@ -466,7 +458,6 @@ void fetch_hardware_inputs(game_context *gctx) {
 
     bool b_has_powerup = gctx->players[BLUE].has_power_up && !gctx->players[BLUE].activated_power_up;
 
-    // BLUE CLICK
     if (b_click_now) {
         if (!b_has_powerup) {
             gctx->inputs.blue_knob.one_click = true;
@@ -490,7 +481,6 @@ void fetch_hardware_inputs(game_context *gctx) {
         }
     }
 
-    // RED CLICK
     gctx->inputs.red_knob.double_click = false;
     gctx->inputs.red_knob.one_click = false;
 
@@ -520,10 +510,8 @@ void fetch_hardware_inputs(game_context *gctx) {
         }
     }
 
-    // GREEN CLICK
     gctx->inputs.green_knob.one_click = g_click_now;
 
-    // 6. curr state
     last_blue = current_blue; last_green = current_green; last_red = current_red;
     
     last_b_deb = b_deb;
