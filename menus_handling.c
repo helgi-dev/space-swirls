@@ -9,7 +9,7 @@ if (gctx.state == MAIN_MENU) {
 */
 
 #include "menus_handling.h"
-#include "main_visuals.h" // (CHANGE) needed for WIDTH, HEIGHT
+#include "main_visuals.h" 
 
 static int main_menu_selection = 0;  // 0 = Play, 1 = Quit
 static int pause_menu_selection = 0; // 0 = Resume, 1 = Main Menu
@@ -61,13 +61,13 @@ void draw_string(int x, int y, const char *str, uint16_t color, font_descriptor_
 
 void handle_main_menu_input(hardware_input *input, game_context *ctx) 
 {
-    if (input->red_knob.delta_rotation > 0) {
-        main_menu_selection = (main_menu_selection + 1) % 2;
-    } else if (input->red_knob.delta_rotation < 0) {
-        main_menu_selection = (main_menu_selection - 1 + 2) % 2;
+    if (input->green_knob.delta_rotation > 0) {
+        main_menu_selection = 1;
+    } else if (input->green_knob.delta_rotation < 0) {
+        main_menu_selection = 0;
     }
 
-    if (input->red_knob.one_click) {
+    if (input->green_knob.one_click) {
         if (main_menu_selection == 0) {
             ctx->state = PLAYING;
         } else {
@@ -79,13 +79,13 @@ void handle_main_menu_input(hardware_input *input, game_context *ctx)
 
 void handle_pause_menu_input(hardware_input *input, game_context *ctx) 
 {
-    if (input->red_knob.delta_rotation > 0) {
-        pause_menu_selection = (pause_menu_selection + 1) % 2;
-    } else if (input->red_knob.delta_rotation < 0) {
-        pause_menu_selection = (pause_menu_selection - 1 + 2) % 2;
+    if (input->green_knob.delta_rotation > 0) {
+        pause_menu_selection = 1;
+    } else if (input->green_knob.delta_rotation < 0) {
+        pause_menu_selection = 0;
     }
 
-    if (input->red_knob.one_click) {
+    if (input->green_knob.one_click) {
         if (pause_menu_selection == 0) {
             ctx->state = PLAYING;
         } else {

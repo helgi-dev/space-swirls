@@ -202,36 +202,68 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
 
 void process_player_input(game_context *gctx) {
     
-    //BLUE PLAYER
+    // BLUE PLAYER
     player *blue_player = &gctx->players[BLUE];
-    blue_player->angle += (gctx->inputs.blue_knob.delta_rotation * 10);
-    check_angle(blue_player);
+    
+    int target_angle_blue = (gctx->inputs.blue_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
+    
+    int diff_blue = target_angle_blue - blue_player->angle;
+    if (diff_blue < -180) diff_blue += FULL_CIRCLE;
+    if (diff_blue > 180)  diff_blue -= FULL_CIRCLE;
+
+    if (diff_blue != 0) {
+        int step = diff_blue / TURN_SMOOTHING; 
+        
+        if (step > MAX_TURN_SPEED)  step = MAX_TURN_SPEED;
+        if (step < -MAX_TURN_SPEED) step = -MAX_TURN_SPEED;
+        
+        if (step == 0) step = (diff_blue > 0) ? 1 : -1; 
+        
+        blue_player->angle += step;
+        check_angle(blue_player);
+    }
 
     if (gctx->inputs.blue_knob.one_click) {
         if (!blue_player->is_flying) {
             blue_player->is_flying = true;
         } else {
-        shoot_projectile(blue_player, gctx->blue_projectiles);
+            shoot_projectile(blue_player, gctx->blue_projectiles);
         }
     }
 
-    //RED PLAYER
+    // RED PLAYER
     player *red_player = &gctx->players[RED];
-    red_player->angle += (gctx->inputs.red_knob.delta_rotation * 10);
-    check_angle(red_player);
+    
+    int target_angle_red = (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
+    
+    int diff_red = target_angle_red - red_player->angle;
+    if (diff_red < -180) diff_red += FULL_CIRCLE;
+    if (diff_red > 180)  diff_red -= FULL_CIRCLE;
+
+    if (diff_red != 0) {
+        int step = diff_red / TURN_SMOOTHING; 
+        
+        if (step > MAX_TURN_SPEED)  step = MAX_TURN_SPEED;
+        if (step < -MAX_TURN_SPEED) step = -MAX_TURN_SPEED;
+        
+        if (step == 0) step = (diff_red > 0) ? 1 : -1; 
+        
+        red_player->angle += step;
+        check_angle(red_player);
+    }
     
     if (gctx->inputs.red_knob.one_click) {
         if (!red_player->is_flying) {
             red_player->is_flying = true;
         } else {
-        shoot_projectile(red_player, gctx->red_projectiles);
+            shoot_projectile(red_player, gctx->red_projectiles);
         }
     }
 
-    //GREEN KNOB
+    // GREEN KNOB
     knob_state green_knob = gctx->inputs.green_knob;
     if (green_knob.one_click) {
-        gctx->state =PAUSE_MENU;
+        gctx->state = PAUSE_MENU;
     }
 }
 
@@ -240,9 +272,9 @@ void fetch_hardware_inputs(game_context *gctx) {
     uint32_t knobs = *(volatile uint32_t*)(mem_base + SPILED_REG_KNOBS_8BIT_o);
 
     // 2. parsing register data
-    bool red_click  = (knobs >> 24) & 1;
+    bool red_click   = (knobs >> 24) & 1;
     bool green_click = (knobs >> 25) & 1;
-    bool blue_click   = (knobs >> 26) & 1;
+    bool blue_click  = (knobs >> 26) & 1;
 
     int current_blue  = (knobs >> 0)  & 0xFF;
     int current_green = (knobs >> 8)  & 0xFF;
@@ -259,29 +291,33 @@ void fetch_hardware_inputs(game_context *gctx) {
 
     // 4. count delta rotation
     int d_blue = current_blue - last_blue;
-    if (d_blue > 127) {
-        d_blue -= 256; 
-    } else if (d_blue < -128) {
-        d_blue += 256;
+    if (d_blue > (KNOB_STEPS_PER_ROT / 2 - 1)) {
+        d_blue -= KNOB_STEPS_PER_ROT; 
+    } else if (d_blue < -(KNOB_STEPS_PER_ROT / 2)) {
+        d_blue += KNOB_STEPS_PER_ROT;
     }
 
     int d_green = current_green - last_green;
-    if (d_green > 127) {
-        d_green -= 256; 
-    } else if (d_green < -128) { 
-        d_green += 256;
+    if (d_green > (KNOB_STEPS_PER_ROT / 2 - 1)) {
+        d_green -= KNOB_STEPS_PER_ROT; 
+    } else if (d_green < -(KNOB_STEPS_PER_ROT / 2)) { 
+        d_green += KNOB_STEPS_PER_ROT;
     }
 
     int d_red = current_red - last_red;
-    if (d_red > 127) {
-        d_red -= 256; 
-    } else if (d_red < -128) {
-        d_red += 256;
+    if (d_red > (KNOB_STEPS_PER_ROT / 2 - 1)) {
+        d_red -= KNOB_STEPS_PER_ROT; 
+    } else if (d_red < -(KNOB_STEPS_PER_ROT / 2)) {
+        d_red += KNOB_STEPS_PER_ROT;
     }
 
     gctx->inputs.blue_knob.delta_rotation  = d_blue;
     gctx->inputs.green_knob.delta_rotation = d_green;
     gctx->inputs.red_knob.delta_rotation   = d_red;
+
+    gctx->inputs.blue_knob.absolute_position  = current_blue;
+    gctx->inputs.green_knob.absolute_position = current_green;
+    gctx->inputs.red_knob.absolute_position   = current_red;
 
     // 5. one click logic
     gctx->inputs.blue_knob.one_click  = (blue_click && !last_b_btn);

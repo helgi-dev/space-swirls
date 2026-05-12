@@ -12,6 +12,10 @@
 #define FRICTION 0.95
 #define FULL_CIRCLE 360
 
+#define MAX_TURN_SPEED     12
+#define TURN_SMOOTHING      2
+#define KNOB_STEPS_PER_ROT 256
+
 extern const float cos_table[36];
 extern const float sin_table[36];
 

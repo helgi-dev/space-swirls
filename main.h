@@ -108,6 +108,7 @@ typedef struct {
 
 typedef struct {
     int  delta_rotation;
+    int  absolute_position; // (CHANGE) added to track exact knob angle
     bool one_click;
     bool double_click;
 } knob_state;
