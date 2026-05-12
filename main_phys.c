@@ -142,12 +142,21 @@ void check_all_collisions(game_context *gctx) {
     player *p_red = &gctx->players[RED];
     player *p_blue = &gctx->players[BLUE];
 
+    vector2D blue_center = {p_blue->position.x + p_blue->sprite_size / 2.0f, 
+                            p_blue->position.y + p_blue->sprite_size / 2.0f};
+    vector2D red_center  = {p_red->position.x + p_red->sprite_size / 2.0f, 
+                            p_red->position.y + p_red->sprite_size / 2.0f};
+
     // RED PROJECTILE
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         if (gctx->red_projectiles[i].is_visible) {
+            vector2D proj_center = {
+                gctx->red_projectiles[i].position.x + gctx->red_projectiles[i].sprite_size / 2.0f,
+                gctx->red_projectiles[i].position.y + gctx->red_projectiles[i].sprite_size / 2.0f
+            };
             if (check_circle_collision(
-                    gctx->red_projectiles[i].position, gctx->red_projectiles[i].sprite_size / 2.0f,
-                    p_blue->position, p_blue->sprite_size / 2.0f)) 
+                    proj_center, gctx->red_projectiles[i].sprite_size / 2.0f,
+                    blue_center, p_blue->sprite_size / 2.0f)) 
             {
                 gctx->red_projectiles[i].is_visible = false;
                 p_blue->lives--;
@@ -159,9 +168,13 @@ void check_all_collisions(game_context *gctx) {
     // BLUE PROJECTILE
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         if (gctx->blue_projectiles[i].is_visible) {
+            vector2D proj_center = {
+                gctx->blue_projectiles[i].position.x + gctx->blue_projectiles[i].sprite_size / 2.0f,
+                gctx->blue_projectiles[i].position.y + gctx->blue_projectiles[i].sprite_size / 2.0f
+            };
             if (check_circle_collision(
-                    gctx->blue_projectiles[i].position, gctx->blue_projectiles[i].sprite_size / 2.0f,
-                    p_red->position, p_red->sprite_size / 2.0f)) 
+                    proj_center, gctx->blue_projectiles[i].sprite_size / 2.0f,
+                    red_center, p_red->sprite_size / 2.0f)) 
             {
                 gctx->blue_projectiles[i].is_visible = false;
                 p_red->lives--;

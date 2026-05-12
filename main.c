@@ -35,6 +35,8 @@ int main(int argc, char const *argv[])
             handle_pause_menu_input(&gctx.inputs, &gctx);
         } else if (gctx.state == MAIN_MENU) {
             handle_main_menu_input(&gctx.inputs, &gctx);
+        } else if (gctx.state == GAME_OVER) {
+            handle_game_over_menu_input(&gctx.inputs, &gctx);
         }
         render_and_draw_all();
         clock_nanosleep(CLOCK_MONOTONIC, 0, &loop_delay, NULL);
@@ -132,7 +134,7 @@ void restart_game(game_context *gctx) {
     reset_projectiles(gctx->red_projectiles, RED);
     reset_projectiles(gctx->blue_projectiles, BLUE);
     reset_power_ups(gctx->power_ups);
-    
+
     int current_blue_knob = (gctx->inputs.blue_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
     gctx->players[BLUE].knob_offset = gctx->players[BLUE].angle - current_blue_knob;
     int current_red_knob = (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;

@@ -141,9 +141,9 @@ void render_game_over_menu_ui(game_context *ctx)
     
     draw_string(200, 100, "GAME OVER", WHITE, font, ctx);
     
-    uint16_t resume_color = (pause_menu_selection == 0) ? 0x07E0 : WHITE; 
-    uint16_t menu_color   = (pause_menu_selection == 1) ? 0x07FF : WHITE; 
+    uint16_t new_game_color = (game_over_menu_selection == 0) ? 0x07E0 : WHITE; 
+    uint16_t menu_color   = (game_over_menu_selection == 1) ? 0x07FF : WHITE; 
 
-    draw_string(210, 150, "New Game", resume_color, font, ctx);
+    draw_string(210, 150, "New Game", new_game_color, font, ctx);
     draw_string(190, 180, "Main Menu", menu_color, font, ctx);
 }

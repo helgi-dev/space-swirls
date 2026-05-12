@@ -11,7 +11,7 @@
 
 #define NUM_OF_LEDS 32
 
-#define PLAYER_MAX_LIVES    8
+#define PLAYER_MAX_LIVES    1
 #define PLAYER_SPEED        2
 #define PLAYER_SPRITE_SIZE  32
 

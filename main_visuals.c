@@ -115,6 +115,8 @@ void render_all()
         render_pause_menu();
     else if (gctx->state == PLAYING)
         render_game();
+        else if (gctx->state == GAME_OVER)
+        render_game_over_menu();
 }
 
 void draw_all()
@@ -147,6 +149,11 @@ void render_pause_menu()
 {
     render_background();
     render_pause_menu_ui(gctx);
+}
+
+void render_game_over_menu() {
+    render_background();
+    render_game_over_menu_ui(gctx);
 }
 
 void render_background()
