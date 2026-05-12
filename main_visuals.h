@@ -29,12 +29,13 @@ void draw_all();
 void render_game();
 void render_pause_menu();
 void render_main_menu();
-void render_game_over_menu(); 
+void render_game_over_menu();
 void render_background();
 void render_sprite(uint16_t *sprite, int px, int py, int size);
 void render_projectiles(projectile *projectiles);
 void render_power_ups(power_up *power_ups);
 void render_player(player *p);
+void render_active_powerups(game_context *ctx);
 
 // Sprites
 void load_all();

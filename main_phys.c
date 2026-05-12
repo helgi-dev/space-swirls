@@ -30,6 +30,19 @@ void update_player_physics(player *p) {
         speed *= 2.0f;
     }
 
+    if (p->activated_power_up && p->power_up_timer > 0.0f) {
+        p->power_up_timer -= 0.033f;
+        
+        if (p->power_up_timer <= 0.0f) {
+            if (p->active_power_up_type == ADD_LIVES) {
+                p->lives--;
+            }
+            p->has_power_up = false;
+            p->activated_power_up = false;
+            p->active_power_up_type = NONE;
+        }
+    }
+
     p->velocity.x = calculate_vx(p, speed);
     p->velocity.y = calculate_vy(p, speed);
 
@@ -40,6 +53,18 @@ void update_player_physics(player *p) {
 
     if (p->projectile_cooldown > 0.0f) {
         p->projectile_cooldown -= 0.033f;
+    }
+}
+
+void update_power_ups(game_context *gctx) {
+    power_up *p_up = &gctx->power_ups[0];
+
+    if (!p_up->is_visible) {
+        if (gctx->power_up_spawn_timer > 0.0f) {
+            gctx->power_up_spawn_timer -= 0.033f;
+        } else {
+            generate_power_ups(p_up, &gctx->players[RED], &gctx->players[BLUE]);
+        }
     }
 }
 
@@ -60,17 +85,43 @@ void shoot_projectile(player *p, projectile *proj_array) {
     if (p->projectile_cooldown > 0.0f) {
         return;
     }
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
-        if (!proj_array[i].is_visible) {
-            proj_array[i].is_visible = true;
-            p->projectile_cooldown = PROJECTILE_COOLDOWN;
-            
-            proj_array[i].velocity.x = calculate_vx(p, PROJECTILE_SPEED);
-            proj_array[i].velocity.y = calculate_vy(p, PROJECTILE_SPEED);
-            proj_array[i].position.x = p->position.x + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
-            proj_array[i].position.y = p->position.y + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
-            break;
+
+    int shots_to_fire = 1;
+    int angle_step = 0;
+
+    //scatter shot
+    if (p->activated_power_up && p->active_power_up_type == SCATTER_SHOT) {
+        shots_to_fire = 8;
+        angle_step = FULL_CIRCLE / 8;
+    }
+
+    int current_angle = p->angle;
+    int original_angle = p->angle; //ship angle
+
+    for (int s = 0; s < shots_to_fire; s++) {
+        for (int i = 0; i < MAX_PROJECTILES; i++) {
+            if (!proj_array[i].is_visible) {
+                proj_array[i].is_visible = true;
+
+                p->angle = current_angle;
+                check_angle(p);
+                
+                proj_array[i].velocity.x = calculate_vx(p, PROJECTILE_SPEED);
+                proj_array[i].velocity.y = calculate_vy(p, PROJECTILE_SPEED);
+                proj_array[i].position.x = p->position.x + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
+                proj_array[i].position.y = p->position.y + (PLAYER_SPRITE_SIZE / 2 - PROJECTILE_SPRITE_SIZE / 2);
+
+                break;
+            }
         }
+        current_angle += angle_step;
+    }
+    p->angle = original_angle;
+    
+    if (p->activated_power_up && p->active_power_up_type == QUICKER_SHOOTING) {
+        p->projectile_cooldown = PROJECTILE_COOLDOWN_QUICKER;
+    } else {
+        p->projectile_cooldown = PROJECTILE_COOLDOWN;
     }
 }
 
@@ -159,8 +210,12 @@ void check_all_collisions(game_context *gctx) {
                     blue_center, p_blue->sprite_size / 2.0f)) 
             {
                 gctx->red_projectiles[i].is_visible = false;
-                p_blue->lives--;
-                if (p_blue->lives <= 0) gctx->state = GAME_OVER;
+
+                bool has_shield = (p_blue->activated_power_up && p_blue->active_power_up_type == SHIELD);
+                if (!has_shield) {
+                    p_blue->lives--;
+                    if (p_blue->lives <= 0) gctx->state = GAME_OVER;
+                }
             }
         }
     }
@@ -177,11 +232,36 @@ void check_all_collisions(game_context *gctx) {
                     red_center, p_red->sprite_size / 2.0f)) 
             {
                 gctx->blue_projectiles[i].is_visible = false;
-                p_red->lives--;
-                if (p_red->lives <= 0) gctx->state = GAME_OVER;
+
+                bool has_shield = (p_red->activated_power_up && p_red->active_power_up_type == SHIELD);
+                if (!has_shield) {
+                    p_red->lives--;
+                    if (p_red->lives <= 0) gctx->state = GAME_OVER;
+                }
             }
         }
     }
+
+    //BLUE TAKES POWER-UP
+    if (check_circle_collision(blue_center, p_blue->sprite_size / 2.0f, gctx->power_ups->position, gctx->power_ups->sprite_size / 2.0f)) {
+            if (!p_blue->has_power_up) {
+                gctx->power_ups->is_visible = false;
+                
+                p_blue->has_power_up = true;
+                p_blue->activated_power_up = false; 
+                p_blue->active_power_up_type = gctx->power_ups->type;
+                
+                gctx->power_up_spawn_timer = POWER_UP_SPAWN_TIME; 
+            }
+    } else if (check_circle_collision(red_center, p_red->sprite_size / 2.0f, gctx->power_ups->position, gctx->power_ups->sprite_size / 2.0f)) {
+            if (!p_red->has_power_up) {
+                gctx->power_ups->is_visible = false;
+                p_red->has_power_up = true;
+                p_red->activated_power_up = false;
+                p_red->active_power_up_type = gctx->power_ups->type;
+                gctx->power_up_spawn_timer = POWER_UP_SPAWN_TIME;
+            }
+        }
 }
 
 void generate_power_ups(power_up *power_up, player *player1, player *player2) {
@@ -194,8 +274,9 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
     bool safe_position = false;
     power_up->type = rand() % (NUM_OF_POWER_UPS - 1) + 1;
 
+    int emergency_break = 0;
+
     while (!safe_position) {
-        //TODO: After adding obstacles/walls etc., edit while
         generated_position.x = (float)(rand() % WIDTH);
         generated_position.y = (float)(rand() % HEIGHT);
 
@@ -205,10 +286,14 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
             player2->position, safe_distance)) {
                 safe_position = true;
         }
+        emergency_break++;
     }
 
     power_up->position.x = generated_position.x;
     power_up->position.y = generated_position.y;
+    power_up->sprites = gctx->sprites.power_up;
+    power_up->sprite_count = gctx->sprites.power_up_count;
+    power_up->sprite_size = POWER_UP_SPRITE_SIZE;
 
     power_up->is_visible = true;   
 }
@@ -247,6 +332,14 @@ void process_player_input(game_context *gctx) {
         }
     }
 
+    if (gctx->inputs.blue_knob.double_click) {
+        if (blue_player->has_power_up && !blue_player->activated_power_up) {
+            blue_player->activated_power_up = true;
+            blue_player->power_up_timer = POWER_UP_ACTIVATED_TIME;
+            if (blue_player->active_power_up_type == ADD_LIVES) blue_player->lives++;
+        }
+    }
+
     // RED PLAYER
     player *red_player = &gctx->players[RED];
     
@@ -276,6 +369,14 @@ void process_player_input(game_context *gctx) {
             red_player->is_flying = true;
         } else {
             shoot_projectile(red_player, gctx->red_projectiles);
+        }
+    }
+
+    if (gctx->inputs.red_knob.double_click) {
+        if (red_player->has_power_up && !red_player->activated_power_up) {
+            red_player->activated_power_up = true;
+            red_player->power_up_timer = POWER_UP_ACTIVATED_TIME;
+            if (red_player->active_power_up_type == ADD_LIVES) red_player->lives++;
         }
     }
 
@@ -338,12 +439,94 @@ void fetch_hardware_inputs(game_context *gctx) {
     gctx->inputs.green_knob.absolute_position = current_green;
     gctx->inputs.red_knob.absolute_position   = current_red;
 
-    // 5. one click logic
-    gctx->inputs.blue_knob.one_click  = (blue_click && !last_b_btn);
-    gctx->inputs.green_knob.one_click = (green_click && !last_g_btn);
-    gctx->inputs.red_knob.one_click   = (red_click && !last_r_btn);
+    // 5. hardware debouncer
+    static bool b_deb = false, r_deb = false, g_deb = false;
+    static int b_deb_t = 0, r_deb_t = 0, g_deb_t = 0;
+    static bool last_b_deb = false, last_r_deb = false, last_g_deb = false;
+
+    if (b_deb_t > 0) { b_deb_t--; }
+    else if (blue_click != b_deb) { b_deb = blue_click; b_deb_t = 3; }
+    
+    if (r_deb_t > 0) { r_deb_t--; }
+    else if (red_click != r_deb) { r_deb = red_click; r_deb_t = 3; }
+
+    if (g_deb_t > 0) { g_deb_t--; }
+    else if (green_click != g_deb) { g_deb = green_click; g_deb_t = 3; }
+
+    bool b_click_now = (b_deb && !last_b_deb);
+    bool r_click_now = (r_deb && !last_r_deb);
+    bool g_click_now = (g_deb && !last_g_deb);
+
+    //one and double click
+    static int b_clicks = 0, r_clicks = 0;
+    static int b_timer = 0, r_timer = 0;
+
+    gctx->inputs.blue_knob.double_click = false;
+    gctx->inputs.blue_knob.one_click = false;
+
+    bool b_has_powerup = gctx->players[BLUE].has_power_up && !gctx->players[BLUE].activated_power_up;
+
+    // BLUE CLICK
+    if (b_click_now) {
+        if (!b_has_powerup) {
+            gctx->inputs.blue_knob.one_click = true;
+            b_clicks = 0;
+        } else {
+            b_clicks++;
+            b_timer = 0;
+        }
+    }
+
+    if (b_clicks > 0) {
+        b_timer++;
+        if (b_clicks >= 2) {
+            gctx->inputs.blue_knob.double_click = true;
+            gctx->inputs.blue_knob.one_click = false;
+            b_clicks = 0;
+        } else if (b_timer > 30) {
+            gctx->inputs.blue_knob.one_click = true;
+            gctx->inputs.blue_knob.double_click = false;
+            b_clicks = 0;
+        }
+    }
+
+    // RED CLICK
+    gctx->inputs.red_knob.double_click = false;
+    gctx->inputs.red_knob.one_click = false;
+
+    bool r_has_powerup = gctx->players[RED].has_power_up && !gctx->players[RED].activated_power_up;
+
+    if (r_click_now) {
+        if (!r_has_powerup) {
+            gctx->inputs.red_knob.one_click = true;
+            r_clicks = 0;
+        } else {
+            r_clicks++;
+            r_timer = 0;
+        }
+    }
+
+    if (r_clicks > 0) {
+        r_timer++;
+        if (r_clicks >= 2) {
+            gctx->inputs.red_knob.double_click = true;
+            gctx->inputs.red_knob.one_click = false;
+            r_clicks = 0;
+        } else if (r_timer > 30) {
+            gctx->inputs.red_knob.one_click = true;
+            gctx->inputs.red_knob.double_click = false;
+
+            r_clicks = 0;
+        }
+    }
+
+    // GREEN CLICK
+    gctx->inputs.green_knob.one_click = g_click_now;
 
     // 6. curr state
     last_blue = current_blue; last_green = current_green; last_red = current_red;
-    last_b_btn = blue_click; last_g_btn = green_click; last_r_btn = red_click;
+    
+    last_b_deb = b_deb;
+    last_r_deb = r_deb;
+    last_g_deb = g_deb;
 }

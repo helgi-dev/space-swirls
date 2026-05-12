@@ -11,20 +11,22 @@
 
 #define NUM_OF_LEDS 32
 
-#define PLAYER_MAX_LIVES    1
+#define PLAYER_MAX_LIVES    5
 #define PLAYER_SPEED        2
 #define PLAYER_SPRITE_SIZE  32
 
 #define PROJECTILE_SPEED        5
 #define PROJECTILE_COOLDOWN     1.5
+#define PROJECTILE_COOLDOWN_QUICKER 0.5
 #define PROJECTILE_SPRITE_SIZE  8
 
 #define MAX_PROJECTILES    20
 #define MAX_POWER_UPS       3
 #define POWER_UP_SPRITE_SIZE 16
+#define POWER_UP_SPAWN_TIME 8
+#define POWER_UP_ACTIVATED_TIME 5
 
 #define WHITE 0xFFFF
-
 
 #define MAX_PROJECTILES 20
 #define MAX_POWER_UPS 3
@@ -34,6 +36,8 @@
 #ifdef __APPLE__
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
 #endif
+
+extern const char* power_up_names[];
 
 typedef enum {
     PAUSE_MENU,
@@ -129,6 +133,7 @@ typedef struct {
     hardware_input inputs;
     uint16_t  *display;
     sprite_store sprites;   // owns all sprite memory
+    float power_up_spawn_timer;
 } game_context;
 
 void reset_game_context(game_context *gctx);
