@@ -441,7 +441,7 @@ void fetch_hardware_inputs(game_context *gctx) {
             gctx->inputs.blue_knob.double_click = true;
             gctx->inputs.blue_knob.one_click = false;
             b_clicks = 0;
-        } else if (b_timer > 14) {
+        } else if (b_timer > 30) {
             gctx->inputs.blue_knob.one_click = true;
             gctx->inputs.blue_knob.double_click = false;
             b_clicks = 0;
@@ -470,7 +470,7 @@ void fetch_hardware_inputs(game_context *gctx) {
             gctx->inputs.red_knob.double_click = true;
             gctx->inputs.red_knob.one_click = false;
             r_clicks = 0;
-        } else if (r_timer > 14) {
+        } else if (r_timer > 30) {
             gctx->inputs.red_knob.one_click = true;
             gctx->inputs.red_knob.double_click = false;
 
@@ -483,4 +483,8 @@ void fetch_hardware_inputs(game_context *gctx) {
 
     // 6. curr state
     last_blue = current_blue; last_green = current_green; last_red = current_red;
+    
+    last_b_deb = b_deb;
+    last_r_deb = r_deb;
+    last_g_deb = g_deb;
 }
