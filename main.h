@@ -22,9 +22,10 @@
 #define MAX_PROJECTILES    20
 #define MAX_POWER_UPS       3
 #define POWER_UP_SPRITE_SIZE 16
+#define POWER_UP_SPAWN_TIME 3
+#define POWER_UP_ACTIVATED_TIME 1
 
 #define WHITE 0xFFFF
-
 
 #define MAX_PROJECTILES 20
 #define MAX_POWER_UPS 3
@@ -129,6 +130,7 @@ typedef struct {
     hardware_input inputs;
     uint16_t  *display;
     sprite_store sprites;   // owns all sprite memory
+    float power_up_spawn_timer;
 } game_context;
 
 void reset_game_context(game_context *gctx);

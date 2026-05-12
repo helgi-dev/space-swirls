@@ -29,6 +29,7 @@ int main(int argc, char const *argv[])
             
             update_projectiles_physics(gctx.red_projectiles);
             update_projectiles_physics(gctx.blue_projectiles);
+            update_power_ups(&gctx);
             
             check_all_collisions(&gctx);
         } else if (gctx.state == PAUSE_MENU) {
@@ -55,6 +56,7 @@ void reset_game_context(game_context *gctx)
     reset_projectiles(gctx->blue_projectiles, BLUE);
     reset_projectiles(gctx->red_projectiles,  RED);
     reset_power_ups(gctx->power_ups);
+    gctx->power_up_spawn_timer = 0;
 
     init_visuals(gctx);
 
@@ -139,5 +141,6 @@ void restart_game(game_context *gctx) {
     gctx->players[BLUE].knob_offset = gctx->players[BLUE].angle - current_blue_knob;
     int current_red_knob = (gctx->inputs.red_knob.absolute_position * FULL_CIRCLE) / KNOB_STEPS_PER_ROT;
     gctx->players[RED].knob_offset = gctx->players[RED].angle - current_red_knob;
+    gctx->power_up_spawn_timer = POWER_UP_SPAWN_TIME;
     gctx->state = PLAYING;
 }

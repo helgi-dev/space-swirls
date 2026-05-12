@@ -212,6 +212,7 @@ void render_power_ups(power_up *power_ups)
         power_up *p = &power_ups[i];
         if (!p->is_visible || p->sprites == NULL || p->sprite_count == 0)
             continue;
+        uint16_t *sprite_data = p->sprites;
         render_sprite(p->sprites, (int)p->position.x, (int)p->position.y, p->sprite_size);
     }
 }
