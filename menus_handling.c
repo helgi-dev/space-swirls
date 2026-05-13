@@ -1,13 +1,3 @@
-/*
-HOW TO USE
-if (gctx.state == MAIN_MENU) {
-    handle_main_menu_input(&current_hw_input, &gctx);
-} else if (gctx.state == PAUSE_MENU) {
-    handle_pause_menu_input(&current_hw_input, &gctx);
-}
-
-*/
-
 #include "menus_handling.h"
 #include "main_visuals.h" 
 
@@ -70,8 +60,8 @@ void handle_main_menu_input(hardware_input *input, game_context *ctx)
 
     if (input->green_knob.one_click) {
         if (main_menu_selection == 0) {
+            // (CHANGE) Removed redundant state assignment
             restart_game(ctx);
-            ctx->state = PLAYING;
         }
     }
 }
@@ -102,10 +92,9 @@ void handle_game_over_menu_input(hardware_input *input, game_context *ctx)
     }
 
     if (input->green_knob.one_click) {
-        restart_game(ctx);
-
         if (game_over_menu_selection == 0) {
-            ctx->state = PLAYING;
+            // (CHANGE) Moved restart_game to only trigger when starting a new game
+            restart_game(ctx);
         } else {
             ctx->state = MAIN_MENU;
         }
@@ -120,7 +109,8 @@ void render_main_menu_ui(game_context *ctx)
     
     uint16_t play_color = (main_menu_selection == 0) ? 0x07E0 : WHITE; 
 
-    draw_string(210, 150, "New Game", play_color, font, ctx);}
+    draw_string(210, 150, "New Game", play_color, font, ctx);
+}
 
 void render_pause_menu_ui(game_context *ctx) 
 {

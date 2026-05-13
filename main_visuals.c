@@ -211,7 +211,6 @@ void render_player(player *p)
     int idx = p->angle / (FULL_CIRCLE / p->sprite_count);
     uint16_t *frame = p->sprites + idx * p->sprite_size * p->sprite_size;
 
-    // (CHANGE) Check if shield is currently active
     bool has_shield = (p->activated_power_up && p->active_power_up_type == SHIELD);
 
     for (int row = 0; row < p->sprite_size; row++) {
@@ -220,7 +219,6 @@ void render_player(player *p)
             
             if (color == TRANSPARENT_COLOR) {
                 if (has_shield) {
-                    // (CHANGE) Draw thin outline if adjacent to a solid pixel
                     bool is_outline = false;
                     if (row > 0 && frame[(row - 1) * p->sprite_size + col] != TRANSPARENT_COLOR) is_outline = true;
                     else if (row < p->sprite_size - 1 && frame[(row + 1) * p->sprite_size + col] != TRANSPARENT_COLOR) is_outline = true;

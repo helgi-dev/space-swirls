@@ -17,6 +17,8 @@
 
 #define RED_COLOR  0xea24
 #define BLUE_COLOR  0x455e
+#define SHIELD_COLOR 0xc77d
+
 
 
 extern unsigned char *mem_base;

@@ -43,8 +43,6 @@
 
 #define POWER_UP_ANIM_SPEED 0.1f
 
-// (CHANGE) Defined color for the shield outline (Cyan)
-#define SHIELD_COLOR        0x07FF
 
 #ifdef __APPLE__
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)

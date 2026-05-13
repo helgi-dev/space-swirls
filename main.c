@@ -2,17 +2,32 @@
 #include "main_visuals.h"
 #include "main_phys.h"
 #include "menus_handling.h"
-#include "time.h"
+#include <time.h>
+#include <string.h> // (CHANGE) Added string.h for memset
+#include <unistd.h> // (CHANGE) Added unistd.h for sleep
 
 int main(int argc, char const *argv[])
 {
     srand(time(NULL));
+    
     game_context gctx;
+    // (CHANGE) Zero-initialize the entire context to prevent garbage pointers
+    memset(&gctx, 0, sizeof(game_context)); 
+    
     reset_game_context(&gctx);
 
     load_all(); 
+
+    // (CHANGE) Give the macOS emulator a brief moment to map shared memory before we read from it
+    #ifdef EMULATOR
+    sleep(1);
+    #endif
     
-    gctx.state = PLAYING;
+    fetch_hardware_inputs(&gctx);
+    restart_game(&gctx);
+    
+    // (CHANGE) Force state back to MAIN_MENU after restart_game sets it to PLAYING
+    gctx.state = MAIN_MENU; 
 
     struct timespec loop_delay = {.tv_sec = 0, .tv_nsec = 33 * 1000 * 1000};
 
@@ -87,7 +102,7 @@ void reset_player(player *p, player_color_type color)
     p->active_power_up_type = NONE;
     p->power_up_timer       = 0;
     p->projectile_cooldown  = PROJECTILE_COOLDOWN;
-    p->hit_timer            = 0.0f; 
+    p->hit_timer            = 0.0f;
     p->color                = color;
     p->sprite_size          = PLAYER_SPRITE_SIZE;
     if (p->sprites == NULL) {
