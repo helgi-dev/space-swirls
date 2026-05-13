@@ -2,23 +2,22 @@
 #include "main_visuals.h"
 #include "main_phys.h"
 #include "menus_handling.h"
+#include "led_handling.h" 
 #include <time.h>
-#include <string.h> // (CHANGE) Added string.h for memset
-#include <unistd.h> // (CHANGE) Added unistd.h for sleep
+#include <string.h> 
+#include <unistd.h> 
 
 int main(int argc, char const *argv[])
 {
     srand(time(NULL));
     
     game_context gctx;
-    // (CHANGE) Zero-initialize the entire context to prevent garbage pointers
     memset(&gctx, 0, sizeof(game_context)); 
     
     reset_game_context(&gctx);
 
     load_all(); 
 
-    // (CHANGE) Give the macOS emulator a brief moment to map shared memory before we read from it
     #ifdef EMULATOR
     sleep(1);
     #endif
@@ -26,7 +25,6 @@ int main(int argc, char const *argv[])
     fetch_hardware_inputs(&gctx);
     restart_game(&gctx);
     
-    // (CHANGE) Force state back to MAIN_MENU after restart_game sets it to PLAYING
     gctx.state = MAIN_MENU; 
 
     struct timespec loop_delay = {.tv_sec = 0, .tv_nsec = 33 * 1000 * 1000};
@@ -52,7 +50,10 @@ int main(int argc, char const *argv[])
         } else if (gctx.state == GAME_OVER) {
             handle_game_over_menu_input(&gctx.inputs, &gctx);
         }
+        
         render_and_draw_all();
+        update_leds(&gctx); 
+        
         clock_nanosleep(CLOCK_MONOTONIC, 0, &loop_delay, NULL);
     }
     return 0;
