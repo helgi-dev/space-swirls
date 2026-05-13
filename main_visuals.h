@@ -15,6 +15,10 @@
 #define TRANSPARENT_COLOR 0xF81F
 #define BACKGROUND_COLOR  0x20e4
 
+#define RED_COLOR  0xea24
+#define BLUE_COLOR  0x455e
+
+
 extern unsigned char *mem_base;
 extern unsigned char *parlcd_mem_base;
 extern game_context  *gctx;

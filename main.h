@@ -33,7 +33,6 @@
 #define POWER_UP_SPRITE_SIZE 16
 #define NUM_OF_POWER_UPS 6 
 
-// (CHANGE) Added constants for hit effect color manipulation
 #define HIT_EFFECT_DURATION 0.5f
 #define RGB565_RED_MASK     0xF800
 #define RGB565_GREEN_MASK   0x07E0
@@ -42,8 +41,10 @@
 #define GREEN_TINT_SUB      20
 #define BLUE_TINT_SUB       20
 
-// (CHANGE) Added animation speed for power-ups
 #define POWER_UP_ANIM_SPEED 0.1f
+
+// (CHANGE) Defined color for the shield outline (Cyan)
+#define SHIELD_COLOR        0x07FF
 
 #ifdef __APPLE__
 #define clock_nanosleep(clock_id, flags, req, rem) nanosleep(req, rem)
@@ -107,7 +108,7 @@ typedef struct {
     power_up_type active_power_up_type;
     float power_up_timer;
     float projectile_cooldown;
-    float hit_timer; // (CHANGE) Added timer to track hit effect duration
+    float hit_timer; 
     player_color_type color;
     projectile shot_projectile;
     int sprite_size;
@@ -122,8 +123,8 @@ typedef struct {
     int sprite_size;
     int sprite_count;
     uint16_t *sprites; 
-    int current_frame;     // (CHANGE) Added to track current animation frame
-    float animation_timer; // (CHANGE) Added to control animation speed
+    int current_frame;     
+    float animation_timer; 
 } power_up;
 
 typedef struct {

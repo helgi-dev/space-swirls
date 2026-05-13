@@ -191,7 +191,6 @@ void render_sprite(uint16_t *sprite, int px, int py, int size)
     }
 }
 
-// (CHANGE) Added helper for hit effect color transformation
 uint16_t apply_hit_tint(uint16_t color) {
     uint16_t r = (color & RGB565_RED_MASK) >> 11;
     uint16_t g = (color & RGB565_GREEN_MASK) >> 5;
@@ -212,11 +211,32 @@ void render_player(player *p)
     int idx = p->angle / (FULL_CIRCLE / p->sprite_count);
     uint16_t *frame = p->sprites + idx * p->sprite_size * p->sprite_size;
 
-    // (CHANGE) Custom rendering loop for player to apply hit tint
+    // (CHANGE) Check if shield is currently active
+    bool has_shield = (p->activated_power_up && p->active_power_up_type == SHIELD);
+
     for (int row = 0; row < p->sprite_size; row++) {
         for (int col = 0; col < p->sprite_size; col++) {
             uint16_t color = frame[row * p->sprite_size + col];
-            if (color == TRANSPARENT_COLOR) continue;
+            
+            if (color == TRANSPARENT_COLOR) {
+                if (has_shield) {
+                    // (CHANGE) Draw thin outline if adjacent to a solid pixel
+                    bool is_outline = false;
+                    if (row > 0 && frame[(row - 1) * p->sprite_size + col] != TRANSPARENT_COLOR) is_outline = true;
+                    else if (row < p->sprite_size - 1 && frame[(row + 1) * p->sprite_size + col] != TRANSPARENT_COLOR) is_outline = true;
+                    else if (col > 0 && frame[row * p->sprite_size + col - 1] != TRANSPARENT_COLOR) is_outline = true;
+                    else if (col < p->sprite_size - 1 && frame[row * p->sprite_size + col + 1] != TRANSPARENT_COLOR) is_outline = true;
+
+                    if (is_outline) {
+                        int x = (int)p->position.x + col;
+                        int y = (int)p->position.y + row;
+                        if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT) {
+                            gctx->display[y * WIDTH + x] = SHIELD_COLOR;
+                        }
+                    }
+                }
+                continue;
+            }
 
             if (p->hit_timer > 0.0f) {
                 color = apply_hit_tint(color);
@@ -250,7 +270,6 @@ void render_power_ups(power_up *power_ups)
         if (!p->is_visible || p->sprites == NULL || p->sprite_count == 0)
             continue;
         
-        // (CHANGE) Calculate pointer to the correct animation frame
         uint16_t *frame = p->sprites + (p->current_frame * p->sprite_size * p->sprite_size);
         render_sprite(frame, (int)p->position.x, (int)p->position.y, p->sprite_size);
     }
@@ -263,14 +282,14 @@ void render_active_powerups(game_context *ctx)
     player *p_red = &ctx->players[RED];
     if (p_red->has_power_up) {
         const char* name = power_up_names[p_red->active_power_up_type];
-        uint16_t color = p_red->activated_power_up ? 0xFFFF : 0xF800; 
+        uint16_t color = p_red->activated_power_up ? 0xFFFF : RED_COLOR; 
         draw_string(15, 10, name, color, font, ctx);
     }
 
     player *p_blue = &ctx->players[BLUE];
     if (p_blue->has_power_up) {
         const char* name = power_up_names[p_blue->active_power_up_type];
-        uint16_t color = p_blue->activated_power_up ? 0xFFFF : 0x001F;
+        uint16_t color = p_blue->activated_power_up ? 0xFFFF : BLUE_COLOR;
         
         draw_string(WIDTH - 100, 10, name, color, font, ctx);
     }
