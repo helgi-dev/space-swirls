@@ -191,6 +191,7 @@ void render_sprite(uint16_t *sprite, int px, int py, int size)
     }
 }
 
+// (CHANGE) Added helper for hit effect color transformation
 uint16_t apply_hit_tint(uint16_t color) {
     uint16_t r = (color & RGB565_RED_MASK) >> 11;
     uint16_t g = (color & RGB565_GREEN_MASK) >> 5;
@@ -211,6 +212,7 @@ void render_player(player *p)
     int idx = p->angle / (FULL_CIRCLE / p->sprite_count);
     uint16_t *frame = p->sprites + idx * p->sprite_size * p->sprite_size;
 
+    // (CHANGE) Custom rendering loop for player to apply hit tint
     for (int row = 0; row < p->sprite_size; row++) {
         for (int col = 0; col < p->sprite_size; col++) {
             uint16_t color = frame[row * p->sprite_size + col];
@@ -247,7 +249,10 @@ void render_power_ups(power_up *power_ups)
         power_up *p = &power_ups[i];
         if (!p->is_visible || p->sprites == NULL || p->sprite_count == 0)
             continue;
-        render_sprite(p->sprites, (int)p->position.x, (int)p->position.y, p->sprite_size);
+        
+        // (CHANGE) Calculate pointer to the correct animation frame
+        uint16_t *frame = p->sprites + (p->current_frame * p->sprite_size * p->sprite_size);
+        render_sprite(frame, (int)p->position.x, (int)p->position.y, p->sprite_size);
     }
 }
 

@@ -43,7 +43,7 @@ void update_player_physics(player *p) {
         }
     }
 
-    if (p->hit_timer > 0.0f) {
+    if (p->hit_timer > 0.0f) { // (CHANGE) Decrement hit timer
         p->hit_timer -= 0.033f;
     }
 
@@ -68,6 +68,15 @@ void update_power_ups(game_context *gctx) {
             gctx->power_up_spawn_timer -= 0.033f;
         } else {
             generate_power_ups(p_up, &gctx->players[RED], &gctx->players[BLUE]);
+        }
+    } else {
+        // (CHANGE) Animate the power-up when it is visible on screen
+        if (p_up->sprite_count > 0) {
+            p_up->animation_timer += 0.033f;
+            if (p_up->animation_timer >= POWER_UP_ANIM_SPEED) {
+                p_up->animation_timer = 0.0f;
+                p_up->current_frame = (p_up->current_frame + 1) % p_up->sprite_count;
+            }
         }
     }
 }
@@ -216,7 +225,7 @@ void check_all_collisions(game_context *gctx) {
                 bool has_shield = (p_blue->activated_power_up && p_blue->active_power_up_type == SHIELD);
                 if (!has_shield) {
                     p_blue->lives--;
-                    p_blue->hit_timer = HIT_EFFECT_DURATION;
+                    p_blue->hit_timer = HIT_EFFECT_DURATION; // (CHANGE) Trigger hit effect
                     if (p_blue->lives <= 0) gctx->state = GAME_OVER;
                 }
             }
@@ -238,7 +247,7 @@ void check_all_collisions(game_context *gctx) {
                 bool has_shield = (p_red->activated_power_up && p_red->active_power_up_type == SHIELD);
                 if (!has_shield) {
                     p_red->lives--;
-                    p_red->hit_timer = HIT_EFFECT_DURATION;
+                    p_red->hit_timer = HIT_EFFECT_DURATION; // (CHANGE) Trigger hit effect
                     if (p_red->lives <= 0) gctx->state = GAME_OVER;
                 }
             }
@@ -296,6 +305,9 @@ void generate_power_ups(power_up *power_up, player *player1, player *player2) {
     power_up->sprites = gctx->sprites.power_up;
     power_up->sprite_count = gctx->sprites.power_up_count;
     power_up->sprite_size = POWER_UP_SPRITE_SIZE;
+
+    power_up->current_frame = 0;      // (CHANGE) Start animation from the first frame
+    power_up->animation_timer = 0.0f; // (CHANGE) Reset timer
 
     power_up->is_visible = true;   
 }

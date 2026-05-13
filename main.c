@@ -87,7 +87,7 @@ void reset_player(player *p, player_color_type color)
     p->active_power_up_type = NONE;
     p->power_up_timer       = 0;
     p->projectile_cooldown  = PROJECTILE_COOLDOWN;
-    p->hit_timer            = 0.0f;
+    p->hit_timer            = 0.0f; // (CHANGE) Initialized hit timer
     p->color                = color;
     p->sprite_size          = PLAYER_SPRITE_SIZE;
     if (p->sprites == NULL) {
@@ -121,6 +121,8 @@ void reset_power_ups(power_up *p)
         p[i].sprite_size  = POWER_UP_SPRITE_SIZE;
         p[i].sprite_count = 0;  
         p[i].type         = NONE;
+        p[i].current_frame = 0;      // (CHANGE) Reset frame
+        p[i].animation_timer = 0.0f; // (CHANGE) Reset timer
         if (p[i].sprites == NULL) {
             p[i].sprite_count = 0;
             p[i].sprites      = NULL;  
