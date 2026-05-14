@@ -400,9 +400,9 @@ void process_player_input(game_context *gctx) {
 void fetch_hardware_inputs(game_context *gctx) {
     uint32_t knobs = *(volatile uint32_t*)(mem_base + SPILED_REG_KNOBS_8BIT_o);
 
-    bool red_click   = (knobs >> 24) & 1;
+    bool blue_click   = (knobs >> 24) & 1;
     bool green_click = (knobs >> 25) & 1;
-    bool blue_click  = (knobs >> 26) & 1;
+    bool red_click  = (knobs >> 26) & 1;
 
     int current_blue  = (knobs >> 0)  & 0xFF;
     int current_green = (knobs >> 8)  & 0xFF;
