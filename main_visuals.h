@@ -19,8 +19,6 @@
 #define BLUE_COLOR  0x455e
 #define SHIELD_COLOR 0xc77d
 
-
-
 extern unsigned char *mem_base;
 extern unsigned char *parlcd_mem_base;
 extern game_context  *gctx;

@@ -60,7 +60,6 @@ void handle_main_menu_input(hardware_input *input, game_context *ctx)
 
     if (input->green_knob.one_click) {
         if (main_menu_selection == 0) {
-            // (CHANGE) Removed redundant state assignment
             restart_game(ctx);
         }
     }
@@ -93,7 +92,6 @@ void handle_game_over_menu_input(hardware_input *input, game_context *ctx)
 
     if (input->green_knob.one_click) {
         if (game_over_menu_selection == 0) {
-            // (CHANGE) Moved restart_game to only trigger when starting a new game
             restart_game(ctx);
         } else {
             ctx->state = MAIN_MENU;

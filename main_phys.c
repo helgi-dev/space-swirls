@@ -409,7 +409,6 @@ void fetch_hardware_inputs(game_context *gctx) {
     int current_red   = (knobs >> 16) & 0xFF;
 
     static int last_blue = -1, last_green = -1, last_red = -1;
-    static bool last_b_btn = false, last_g_btn = false, last_r_btn = false;
 
     if (last_blue == -1) {
         last_blue = current_blue; last_green = current_green; last_red = current_red;

@@ -13,6 +13,7 @@ void handle_game_over_menu_input(hardware_input *input, game_context *ctx);
 void render_main_menu_ui(game_context *ctx);
 void render_pause_menu_ui(game_context *ctx);
 void render_game_over_menu_ui(game_context *ctx);
+
 // font rendering logic
 int get_char_width(char ch, font_descriptor_t *fdes);
 void draw_char(int x, int y, char ch, uint16_t color, font_descriptor_t *fdes, game_context *ctx);
