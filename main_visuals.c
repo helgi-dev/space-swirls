@@ -15,6 +15,7 @@
 #include "mzapo_phys.h"
 #include "mzapo_regs.h"
 #include "menus_handling.h"
+#include "bounds_check.h"
 
 #include "red_player.h"
 #include "blue_player.h"

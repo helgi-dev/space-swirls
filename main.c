@@ -8,6 +8,8 @@
 #include "main_phys.h"
 #include "menus_handling.h"
 #include "led_handling.h" 
+#include "input_processing.h"
+#include "collision_logic.h"
 #include <time.h>
 #include <string.h> 
 #include <unistd.h> 
@@ -19,8 +21,7 @@
  * @param argv Argument vector.
  * @return int Returns 0 on successful execution.
  */
-int main(int argc, char const *argv[])
-{
+int main(int argc, char const *argv[]) {
     srand(time(NULL));
     
     game_context gctx;
@@ -74,8 +75,7 @@ int main(int argc, char const *argv[])
 /**
  * @brief Fully zeroes out and re-initializes the game context safely, allocating display buffers.
  */
-void reset_game_context(game_context *gctx)
-{
+void reset_game_context(game_context *gctx) {
     gctx->state   = MAIN_MENU;
     gctx->display = NULL;
     memset(&gctx->sprites, 0, sizeof(sprite_store));
@@ -103,8 +103,7 @@ void reset_game_context(game_context *gctx)
 /**
  * @brief Resets a player's physics, position, and power-up states back to defaults.
  */
-void reset_player(player *p, player_color_type color)
-{
+void reset_player(player *p, player_color_type color) {
     if (color == RED) {
         p->position = (vector2D){.x = WIDTH  * 1 / 3, .y = HEIGHT * 1 / 2};
         p->velocity = (vector2D){.x = -PLAYER_SPEED,  .y = 0};
@@ -136,8 +135,7 @@ void reset_player(player *p, player_color_type color)
 /**
  * @brief Deactivates and hides all projectiles inside a player's projectile pool.
  */
-void reset_projectiles(projectile *p, player_color_type color)
-{
+void reset_projectiles(projectile *p, player_color_type color) {
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         p[i].aggressor    = color;
         p[i].is_visible   = false;
@@ -154,8 +152,7 @@ void reset_projectiles(projectile *p, player_color_type color)
 /**
  * @brief Deactivates and hides all game power-up entities.
  */
-void reset_power_ups(power_up *p)
-{
+void reset_power_ups(power_up *p) {
     for (int i = 0; i < MAX_POWER_UPS; i++) {
         p[i].is_visible   = false;
         p[i].position     = (vector2D){.x = 0, .y = 0};
