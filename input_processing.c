@@ -1,3 +1,8 @@
+/**
+ * @file input_processing.c
+ * @brief Implementation of hardware input fetching and processing.
+ */
+
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -6,6 +11,9 @@
 #include "bounds_check.h"
 #include "input_processing.h"
 
+/**
+ * @brief Processes interpreted inputs and updates player actions (movement, shooting, power-ups).
+ */
 void process_player_input(game_context *gctx) {
     player *blue_player = &gctx->players[BLUE];
     
@@ -85,12 +93,22 @@ void process_player_input(game_context *gctx) {
     }
 }
 
+/**
+ * @brief Fetches raw hardware inputs from knobs and interprets them into clicks, double clicks, and rotation.
+ */
 void fetch_hardware_inputs(game_context *gctx) {
     uint32_t knobs = *(volatile uint32_t*)(mem_base + SPILED_REG_KNOBS_8BIT_o);
 
-    bool blue_click   = (knobs >> 24) & 1;
+#ifdef EMULATOR
+    bool blue_click  = (knobs >> 26) & 1;
     bool green_click = (knobs >> 25) & 1;
-    bool red_click  = (knobs >> 26) & 1;
+    bool red_click   = (knobs >> 24) & 1;
+#else
+    bool blue_click  = (knobs >> 24) & 1;
+    bool green_click = (knobs >> 25) & 1;
+    bool red_click   = (knobs >> 26) & 1;
+#endif
+
     int current_blue  = (knobs >> 0)  & 0xFF;
     int current_green = (knobs >> 8)  & 0xFF;
     int current_red   = (knobs >> 16) & 0xFF;

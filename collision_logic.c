@@ -1,3 +1,8 @@
+/**
+ * @file collision_logic.c
+ * @brief Implementation of collision detection logic.
+ */
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -7,6 +12,9 @@
 #include "collision_logic.h"
 #include "main.h"
 
+/**
+ * @brief Checks if two circular areas overlap.
+ */
 bool check_circle_collision(vector2D pos1, float rad1,
     vector2D pos2, float rad2) {
     if (((pos1.x - pos2.x) * (pos1.x - pos2.x) +
@@ -19,6 +27,9 @@ bool check_circle_collision(vector2D pos1, float rad1,
     }
 }
 
+/**
+ * @brief Checks and resolves all game collisions (projectiles, power-ups, players).
+ */
 void check_all_collisions(game_context *gctx) {
     player *p_red = &gctx->players[RED];
     player *p_blue = &gctx->players[BLUE];

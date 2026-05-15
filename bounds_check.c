@@ -1,3 +1,8 @@
+/**
+ * @file bounds_check.c
+ * @brief Implementation of boundary checking and angle normalization.
+ */
+
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -7,6 +12,9 @@
 #include "bounds_check.h"
 #include "main.h"
 
+/**
+ * @brief Keeps the player within the screen boundaries.
+ */
 void check_bounds_player(player *p) {
     if (p->position.x >= WIDTH - p->sprite_size) {
         p->position.x = WIDTH - p->sprite_size;
@@ -22,6 +30,9 @@ void check_bounds_player(player *p) {
     }
 }
 
+/**
+ * @brief Checks if a projectile has flown out of bounds.
+ */
 int check_bounds_projectile(projectile *p) {
     if (p->position.x >= WIDTH || p->position.x <= 0) {
         return EXIT_FAILURE;
@@ -32,6 +43,9 @@ int check_bounds_projectile(projectile *p) {
     return EXIT_SUCCESS;
 }
 
+/**
+ * @brief Normalizes the player's angle to be strictly within 0-359 degrees.
+ */
 void check_angle(player *p) {
     while (p->angle >= FULL_CIRCLE) {
         p->angle -= FULL_CIRCLE;
