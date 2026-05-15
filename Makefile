@@ -38,14 +38,10 @@ endif
 TARGET_DIR ?= /tmp/$(shell whoami)
 TARGET_USER ?= root
 
-<<<<<<< HEAD
 # Nastavení tvého připojení k síti
 #SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
 SSH_OPTIONS=-o 'ProxyJump=harvaane@postel.felk.cvut.cz'
-=======
-SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
-#SSH_OPTIONS=-o 'ProxyJump=harvaane@postel.felk.cvut.cz'
->>>>>>> 60c100c09392b432ed6fcfd9ffb73ca953672596
+
 
 OBJECTS += $(filter %.o,$(SOURCES:%.c=%.o))
 OBJECTS += $(filter %.o,$(SOURCES:%.cpp=%.o))

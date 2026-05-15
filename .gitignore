@@ -1,11 +1,25 @@
+# Zkompilované objekty a knihovny
 *.o
 *.a
+*.d
+
+# Závislosti
 depend
 .depend
+
+# Spustitelné soubory
 game
+
+# Složka s dokumentací
+docs/
+
+# Soubory macOS
 .DS_Store
+
+# Emulátor
 emulator/depend
 emulator/.depend
 emulator/emul
-emulator/*.d
-emulator/*.o
+
+# Venv
+scripts/venv/
