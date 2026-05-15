@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['macos_20linux_0',['Running via Local Emulator (macOS/Linux)',['../index.html#autotoc_md3',1,'']]],
+  ['main_1',['main',['../main_8c.html#abf9e6b7e6f15df4b525a2e7705ba3089',1,'main.c']]],
+  ['main_2ec_2',['main.c',['../main_8c.html',1,'']]],
+  ['main_2eh_3',['main.h',['../main_8h.html',1,'']]],
+  ['main_5fmenu_4',['MAIN_MENU',['../main_8h.html#a862003a529d413396ef52e99d1dfffe7ac22743f1fc74de09544ecc9bab74a17b',1,'main.h']]],
+  ['main_5fphys_2ec_5',['main_phys.c',['../main__phys_8c.html',1,'']]],
+  ['main_5fphys_2eh_6',['main_phys.h',['../main__phys_8h.html',1,'']]],
+  ['main_5fvisuals_2ec_7',['main_visuals.c',['../main__visuals_8c.html',1,'']]],
+  ['main_5fvisuals_2eh_8',['main_visuals.h',['../main__visuals_8h.html',1,'']]],
+  ['map_5fphys_5faddress_9',['map_phys_address',['../mzapo__phys_8c.html#aac445a68fb584e6a2b0bc038d9eed8f6',1,'map_phys_address(off_t region_base, size_t region_size, int opt_cached):&#160;mzapo_phys.c'],['../mzapo__phys_8h.html#aac445a68fb584e6a2b0bc038d9eed8f6',1,'map_phys_address(off_t region_base, size_t region_size, int opt_cached):&#160;mzapo_phys.c']]],
+  ['map_5fphys_5fmemdev_10',['map_phys_memdev',['../mzapo__phys_8c.html#a817f2c47e0b9290c9d64751b49354c83',1,'mzapo_phys.c']]],
+  ['max_5fpower_5fups_11',['MAX_POWER_UPS',['../main_8h.html#a70aa8d759aa0f6860622e305ef087d0a',1,'MAX_POWER_UPS:&#160;main.h'],['../main_8h.html#a18aed621bc2b16e3c446d58c284d4189',1,'MAX_POWER_UPS:&#160;main.h']]],
+  ['max_5fprojectiles_12',['MAX_PROJECTILES',['../main_8h.html#adbc131e9b147b67d84003e054b355365',1,'MAX_PROJECTILES:&#160;main.h'],['../main_8h.html#aad3fa3a6b60643cdafc6009f28e10748',1,'MAX_PROJECTILES:&#160;main.h']]],
+  ['max_5fturn_5fspeed_13',['MAX_TURN_SPEED',['../main__phys_8h.html#a9a5f56ea1859531470557ab14a1ed6e7',1,'main_phys.h']]],
+  ['maxwidth_14',['maxwidth',['../structfont__descriptor__t.html#a8e21a73982523c96f1ca5f39487956a7',1,'font_descriptor_t']]],
+  ['mem_5fbase_15',['mem_base',['../main__visuals_8c.html#a5659a89e62d8a8d9ef859e40046ba0a3',1,'mem_base:&#160;main_visuals.c'],['../main__visuals_8h.html#a5659a89e62d8a8d9ef859e40046ba0a3',1,'mem_base:&#160;main_visuals.c']]],
+  ['menus_5fhandling_2ec_16',['menus_handling.c',['../menus__handling_8c.html',1,'']]],
+  ['menus_5fhandling_2eh_17',['menus_handling.h',['../menus__handling_8h.html',1,'']]],
+  ['mzapo_20board_18',['Running on the MZAPO Board',['../index.html#autotoc_md2',1,'']]],
+  ['mzapo_5fparlcd_2ec_19',['mzapo_parlcd.c',['../mzapo__parlcd_8c.html',1,'']]],
+  ['mzapo_5fparlcd_2eh_20',['mzapo_parlcd.h',['../mzapo__parlcd_8h.html',1,'']]],
+  ['mzapo_5fphys_2ec_21',['mzapo_phys.c',['../mzapo__phys_8c.html',1,'']]],
+  ['mzapo_5fphys_2eh_22',['mzapo_phys.h',['../mzapo__phys_8h.html',1,'']]],
+  ['mzapo_5fregs_2eh_23',['mzapo_regs.h',['../mzapo__regs_8h.html',1,'']]]
+];

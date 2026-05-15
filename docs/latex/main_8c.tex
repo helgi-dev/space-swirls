@@ -1,0 +1,159 @@
+\doxysection{main.\+c File Reference}
+\hypertarget{main_8c}{}\label{main_8c}\index{main.c@{main.c}}
+
+
+Entry point, main game loop, and memory initialization.  
+
+
+{\ttfamily \+\#include "{}main.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+visuals.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+phys.\+h"{}}\newline
+{\ttfamily \+\#include "{}menus\+\_\+handling.\+h"{}}\newline
+{\ttfamily \+\#include "{}led\+\_\+handling.\+h"{}}\newline
+{\ttfamily \+\#include $<$time.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{main_8c_abf9e6b7e6f15df4b525a2e7705ba3089}{main}} (int argc, char const \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
+\begin{DoxyCompactList}\small\item\em Main entry point of the game. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8c_aac754005fd8ff96b392bbf07676b1937}{reset\+\_\+game\+\_\+context}} (\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}gctx)
+\begin{DoxyCompactList}\small\item\em Fully zeroes out and re-\/initializes the game context safely, allocating display buffers. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8c_a39ea7f41ad9dc388037ba41d050f2228}{reset\+\_\+player}} (\doxymbox{\hyperlink{structplayer}{player}} \texorpdfstring{$\ast$}{*}p, \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}} color)
+\begin{DoxyCompactList}\small\item\em Resets a player\textquotesingle{}s physics, position, and power-\/up states back to defaults. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8c_a9f468342ebcdf0317f57a80ca3ca0294}{reset\+\_\+projectiles}} (\doxymbox{\hyperlink{structprojectile}{projectile}} \texorpdfstring{$\ast$}{*}p, \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}} color)
+\begin{DoxyCompactList}\small\item\em Deactivates and hides all projectiles inside a player\textquotesingle{}s projectile pool. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8c_ad4fab3d10931238e4646fbb9664a9e7e}{reset\+\_\+power\+\_\+ups}} (\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Deactivates and hides all game power-\/up entities. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main_8c_af802f8c185cb1485036b20afd11661fb}{restart\+\_\+game}} (\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}gctx)
+\begin{DoxyCompactList}\small\item\em Recalibrates input offsets and restarts a new game match, shifting state to PLAYING. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point, main game loop, and memory initialization. 
+
+
+
+\label{main_8c_doc-func-members}
+\Hypertarget{main_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8c_abf9e6b7e6f15df4b525a2e7705ba3089}\index{main.c@{main.c}!main@{main}}
+\index{main@{main}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8c_abf9e6b7e6f15df4b525a2e7705ba3089} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char const \texorpdfstring{$\ast$}{*}}]{argv}{\+[$\,$]\+}\end{DoxyParamCaption})}
+
+
+
+Main entry point of the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Argument count. \\
+\hline
+{\em argv} & Argument vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int Returns 0 on successful execution. 
+\end{DoxyReturn}
+\Hypertarget{main_8c_aac754005fd8ff96b392bbf07676b1937}\index{main.c@{main.c}!reset\_game\_context@{reset\_game\_context}}
+\index{reset\_game\_context@{reset\_game\_context}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{reset\_game\_context()}{reset\_game\_context()}}
+{\footnotesize\ttfamily \label{main_8c_aac754005fd8ff96b392bbf07676b1937} 
+void reset\+\_\+game\+\_\+context (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}}]{gctx}{}\end{DoxyParamCaption})}
+
+
+
+Fully zeroes out and re-\/initializes the game context safely, allocating display buffers. 
+
+Initializes the entire game context.
+
+Fully zeroes out and re-\/initializes the game context safely, allocating display buffers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em gctx} & Pointer to the context structure to reset. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8c_a39ea7f41ad9dc388037ba41d050f2228}\index{main.c@{main.c}!reset\_player@{reset\_player}}
+\index{reset\_player@{reset\_player}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{reset\_player()}{reset\_player()}}
+{\footnotesize\ttfamily \label{main_8c_a39ea7f41ad9dc388037ba41d050f2228} 
+void reset\+\_\+player (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structplayer}{player}} \texorpdfstring{$\ast$}{*}}]{p}{, }\item[{\doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}}}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Resets a player\textquotesingle{}s physics, position, and power-\/up states back to defaults. 
+
+Resets a player to initial position and stats.
+
+Resets a player\textquotesingle{}s physics, position, and power-\/up states back to defaults.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to player structure. \\
+\hline
+{\em color} & Assigned color for initialization. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8c_ad4fab3d10931238e4646fbb9664a9e7e}\index{main.c@{main.c}!reset\_power\_ups@{reset\_power\_ups}}
+\index{reset\_power\_ups@{reset\_power\_ups}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{reset\_power\_ups()}{reset\_power\_ups()}}
+{\footnotesize\ttfamily \label{main_8c_ad4fab3d10931238e4646fbb9664a9e7e} 
+void reset\+\_\+power\+\_\+ups (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \texorpdfstring{$\ast$}{*}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Deactivates and hides all game power-\/up entities. 
+
+Resets power-\/up entities to initial inactive state.
+
+Deactivates and hides all game power-\/up entities.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the power-\/up array. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8c_a9f468342ebcdf0317f57a80ca3ca0294}\index{main.c@{main.c}!reset\_projectiles@{reset\_projectiles}}
+\index{reset\_projectiles@{reset\_projectiles}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{reset\_projectiles()}{reset\_projectiles()}}
+{\footnotesize\ttfamily \label{main_8c_a9f468342ebcdf0317f57a80ca3ca0294} 
+void reset\+\_\+projectiles (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structprojectile}{projectile}} \texorpdfstring{$\ast$}{*}}]{p}{, }\item[{\doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}}}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Deactivates and hides all projectiles inside a player\textquotesingle{}s projectile pool. 
+
+Resets projectile pools to initial inactive state.
+
+Deactivates and hides all projectiles inside a player\textquotesingle{}s projectile pool.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to the array of projectiles. \\
+\hline
+{\em color} & Team color assigned to the projectiles. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8c_af802f8c185cb1485036b20afd11661fb}\index{main.c@{main.c}!restart\_game@{restart\_game}}
+\index{restart\_game@{restart\_game}!main.c@{main.c}}
+\doxysubsubsection{\texorpdfstring{restart\_game()}{restart\_game()}}
+{\footnotesize\ttfamily \label{main_8c_af802f8c185cb1485036b20afd11661fb} 
+void restart\+\_\+game (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}}]{gctx}{}\end{DoxyParamCaption})}
+
+
+
+Recalibrates input offsets and restarts a new game match, shifting state to PLAYING. 
+
+Soft-\/restarts the game, resetting positions and lives for a new match.
+
+Recalibrates input offsets and restarts a new game match, shifting state to PLAYING.
+
+
+\begin{DoxyParams}{Parameters}
+{\em gctx} & Global game context. \\
+\hline
+\end{DoxyParams}

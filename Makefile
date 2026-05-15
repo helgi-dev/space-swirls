@@ -29,7 +29,7 @@ LDLIBS += -lrt
 endif
 # =========================
 
-TARGET_IP ?= 192.168.223.140
+TARGET_IP ?= 192.168.223.122
 ifeq ($(TARGET_IP),)
 ifneq ($(filter debug run,$(MAKECMDGOALS)),)
 $(warning The target IP address is not set)
@@ -41,8 +41,8 @@ TARGET_DIR ?= /tmp/$(shell whoami)
 TARGET_USER ?= root
 
 # Nastavení tvého připojení k síti
-SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
-#SSH_OPTIONS=-o 'ProxyJump=harvaane@postel.felk.cvut.cz'
+#SSH_OPTIONS=-o 'ProxyJump=lokveolg@postel.felk.cvut.cz'
+SSH_OPTIONS=-o 'ProxyJump=harvaane@postel.felk.cvut.cz'
 
 
 OBJECTS += $(filter %.o,$(SOURCES:%.c=%.o))

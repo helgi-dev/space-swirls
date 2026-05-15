@@ -1,0 +1,163 @@
+\doxysection{player Struct Reference}
+\hypertarget{structplayer}{}\label{structplayer}\index{player@{player}}
+
+
+Comprehensive state of a player\textquotesingle{}s ship.  
+
+
+
+
+{\ttfamily \+\#include $<$main.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structvector2_d}{vector2D}} \doxymbox{\hyperlink{structplayer_a7e1f9543429f764d305c244eb34de355}{position}}
+\item 
+\doxymbox{\hyperlink{structvector2_d}{vector2D}} \doxymbox{\hyperlink{structplayer_a65d17339b006e63f095b10df272ca483}{velocity}}
+\item 
+int \doxymbox{\hyperlink{structplayer_a8140de8d35733df8164a9a89b06a53a3}{angle}}
+\item 
+int \doxymbox{\hyperlink{structplayer_a6d856a3f97634443bc2b46ae1809c688}{knob\+\_\+offset}}
+\item 
+int \doxymbox{\hyperlink{structplayer_a78df09b2954b172464a6e72caf53e9cb}{lives}}
+\item 
+bool \doxymbox{\hyperlink{structplayer_a35cac763386a854558b82f9d57fe3549}{is\+\_\+flying}}
+\item 
+bool \doxymbox{\hyperlink{structplayer_a1cb69f568d867c590f7dae11c2b8a9a4}{activated\+\_\+power\+\_\+up}}
+\item 
+bool \doxymbox{\hyperlink{structplayer_a1aaca3ac42cd8217c2695577f5c42e9a}{has\+\_\+power\+\_\+up}}
+\item 
+\doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8}{power\+\_\+up\+\_\+type}} \doxymbox{\hyperlink{structplayer_a114f0b6b31558faba187131be268331d}{active\+\_\+power\+\_\+up\+\_\+type}}
+\item 
+float \doxymbox{\hyperlink{structplayer_a4e03d58e6af0b7aaafea5df4cf1f97de}{power\+\_\+up\+\_\+timer}}
+\item 
+float \doxymbox{\hyperlink{structplayer_a925d0b755b6d7e5a34a2a673d10f6d29}{projectile\+\_\+cooldown}}
+\item 
+float \doxymbox{\hyperlink{structplayer_ab287dda3eccbead12ed86491945c6ef9}{hit\+\_\+timer}}
+\item 
+\doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}} \doxymbox{\hyperlink{structplayer_a6089927819abeef8142745d6ac53ea6b}{color}}
+\item 
+\doxymbox{\hyperlink{structprojectile}{projectile}} \doxymbox{\hyperlink{structplayer_a4020f2ad8da2be216118e5e3d61f6e13}{shot\+\_\+projectile}}
+\item 
+int \doxymbox{\hyperlink{structplayer_ad53494ab3efea3cf34344a07a37c5b10}{sprite\+\_\+size}}
+\item 
+int \doxymbox{\hyperlink{structplayer_a9ef19216ae7b95bd581151083924baea}{sprite\+\_\+count}}
+\item 
+uint16\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structplayer_a000f7375f55b223bd7bc1e3c900b2d8a}{sprites}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Comprehensive state of a player\textquotesingle{}s ship. 
+
+\label{structplayer_doc-variable-members}
+\Hypertarget{structplayer_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{structplayer_a1cb69f568d867c590f7dae11c2b8a9a4}\index{player@{player}!activated\_power\_up@{activated\_power\_up}}
+\index{activated\_power\_up@{activated\_power\_up}!player@{player}}
+\doxysubsubsection{\texorpdfstring{activated\_power\_up}{activated\_power\_up}}
+{\footnotesize\ttfamily \label{structplayer_a1cb69f568d867c590f7dae11c2b8a9a4} 
+bool player::\+activated\+\_\+power\+\_\+up}
+
+\Hypertarget{structplayer_a114f0b6b31558faba187131be268331d}\index{player@{player}!active\_power\_up\_type@{active\_power\_up\_type}}
+\index{active\_power\_up\_type@{active\_power\_up\_type}!player@{player}}
+\doxysubsubsection{\texorpdfstring{active\_power\_up\_type}{active\_power\_up\_type}}
+{\footnotesize\ttfamily \label{structplayer_a114f0b6b31558faba187131be268331d} 
+\doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8}{power\+\_\+up\+\_\+type}} player::\+active\+\_\+power\+\_\+up\+\_\+type}
+
+\Hypertarget{structplayer_a8140de8d35733df8164a9a89b06a53a3}\index{player@{player}!angle@{angle}}
+\index{angle@{angle}!player@{player}}
+\doxysubsubsection{\texorpdfstring{angle}{angle}}
+{\footnotesize\ttfamily \label{structplayer_a8140de8d35733df8164a9a89b06a53a3} 
+int player::\+angle}
+
+\Hypertarget{structplayer_a6089927819abeef8142745d6ac53ea6b}\index{player@{player}!color@{color}}
+\index{color@{color}!player@{player}}
+\doxysubsubsection{\texorpdfstring{color}{color}}
+{\footnotesize\ttfamily \label{structplayer_a6089927819abeef8142745d6ac53ea6b} 
+\doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}} player::\+color}
+
+\Hypertarget{structplayer_a1aaca3ac42cd8217c2695577f5c42e9a}\index{player@{player}!has\_power\_up@{has\_power\_up}}
+\index{has\_power\_up@{has\_power\_up}!player@{player}}
+\doxysubsubsection{\texorpdfstring{has\_power\_up}{has\_power\_up}}
+{\footnotesize\ttfamily \label{structplayer_a1aaca3ac42cd8217c2695577f5c42e9a} 
+bool player::\+has\+\_\+power\+\_\+up}
+
+\Hypertarget{structplayer_ab287dda3eccbead12ed86491945c6ef9}\index{player@{player}!hit\_timer@{hit\_timer}}
+\index{hit\_timer@{hit\_timer}!player@{player}}
+\doxysubsubsection{\texorpdfstring{hit\_timer}{hit\_timer}}
+{\footnotesize\ttfamily \label{structplayer_ab287dda3eccbead12ed86491945c6ef9} 
+float player::\+hit\+\_\+timer}
+
+\Hypertarget{structplayer_a35cac763386a854558b82f9d57fe3549}\index{player@{player}!is\_flying@{is\_flying}}
+\index{is\_flying@{is\_flying}!player@{player}}
+\doxysubsubsection{\texorpdfstring{is\_flying}{is\_flying}}
+{\footnotesize\ttfamily \label{structplayer_a35cac763386a854558b82f9d57fe3549} 
+bool player::\+is\+\_\+flying}
+
+\Hypertarget{structplayer_a6d856a3f97634443bc2b46ae1809c688}\index{player@{player}!knob\_offset@{knob\_offset}}
+\index{knob\_offset@{knob\_offset}!player@{player}}
+\doxysubsubsection{\texorpdfstring{knob\_offset}{knob\_offset}}
+{\footnotesize\ttfamily \label{structplayer_a6d856a3f97634443bc2b46ae1809c688} 
+int player::\+knob\+\_\+offset}
+
+\Hypertarget{structplayer_a78df09b2954b172464a6e72caf53e9cb}\index{player@{player}!lives@{lives}}
+\index{lives@{lives}!player@{player}}
+\doxysubsubsection{\texorpdfstring{lives}{lives}}
+{\footnotesize\ttfamily \label{structplayer_a78df09b2954b172464a6e72caf53e9cb} 
+int player::\+lives}
+
+\Hypertarget{structplayer_a7e1f9543429f764d305c244eb34de355}\index{player@{player}!position@{position}}
+\index{position@{position}!player@{player}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily \label{structplayer_a7e1f9543429f764d305c244eb34de355} 
+\doxymbox{\hyperlink{structvector2_d}{vector2D}} player::\+position}
+
+\Hypertarget{structplayer_a4e03d58e6af0b7aaafea5df4cf1f97de}\index{player@{player}!power\_up\_timer@{power\_up\_timer}}
+\index{power\_up\_timer@{power\_up\_timer}!player@{player}}
+\doxysubsubsection{\texorpdfstring{power\_up\_timer}{power\_up\_timer}}
+{\footnotesize\ttfamily \label{structplayer_a4e03d58e6af0b7aaafea5df4cf1f97de} 
+float player::\+power\+\_\+up\+\_\+timer}
+
+\Hypertarget{structplayer_a925d0b755b6d7e5a34a2a673d10f6d29}\index{player@{player}!projectile\_cooldown@{projectile\_cooldown}}
+\index{projectile\_cooldown@{projectile\_cooldown}!player@{player}}
+\doxysubsubsection{\texorpdfstring{projectile\_cooldown}{projectile\_cooldown}}
+{\footnotesize\ttfamily \label{structplayer_a925d0b755b6d7e5a34a2a673d10f6d29} 
+float player::\+projectile\+\_\+cooldown}
+
+\Hypertarget{structplayer_a4020f2ad8da2be216118e5e3d61f6e13}\index{player@{player}!shot\_projectile@{shot\_projectile}}
+\index{shot\_projectile@{shot\_projectile}!player@{player}}
+\doxysubsubsection{\texorpdfstring{shot\_projectile}{shot\_projectile}}
+{\footnotesize\ttfamily \label{structplayer_a4020f2ad8da2be216118e5e3d61f6e13} 
+\doxymbox{\hyperlink{structprojectile}{projectile}} player::\+shot\+\_\+projectile}
+
+\Hypertarget{structplayer_a9ef19216ae7b95bd581151083924baea}\index{player@{player}!sprite\_count@{sprite\_count}}
+\index{sprite\_count@{sprite\_count}!player@{player}}
+\doxysubsubsection{\texorpdfstring{sprite\_count}{sprite\_count}}
+{\footnotesize\ttfamily \label{structplayer_a9ef19216ae7b95bd581151083924baea} 
+int player::\+sprite\+\_\+count}
+
+\Hypertarget{structplayer_ad53494ab3efea3cf34344a07a37c5b10}\index{player@{player}!sprite\_size@{sprite\_size}}
+\index{sprite\_size@{sprite\_size}!player@{player}}
+\doxysubsubsection{\texorpdfstring{sprite\_size}{sprite\_size}}
+{\footnotesize\ttfamily \label{structplayer_ad53494ab3efea3cf34344a07a37c5b10} 
+int player::\+sprite\+\_\+size}
+
+\Hypertarget{structplayer_a000f7375f55b223bd7bc1e3c900b2d8a}\index{player@{player}!sprites@{sprites}}
+\index{sprites@{sprites}!player@{player}}
+\doxysubsubsection{\texorpdfstring{sprites}{sprites}}
+{\footnotesize\ttfamily \label{structplayer_a000f7375f55b223bd7bc1e3c900b2d8a} 
+uint16\+\_\+t\texorpdfstring{$\ast$}{*} player::\+sprites}
+
+\Hypertarget{structplayer_a65d17339b006e63f095b10df272ca483}\index{player@{player}!velocity@{velocity}}
+\index{velocity@{velocity}!player@{player}}
+\doxysubsubsection{\texorpdfstring{velocity}{velocity}}
+{\footnotesize\ttfamily \label{structplayer_a65d17339b006e63f095b10df272ca483} 
+\doxymbox{\hyperlink{structvector2_d}{vector2D}} player::\+velocity}
+
+
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8h}{main.\+h}}\end{DoxyCompactItemize}

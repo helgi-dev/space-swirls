@@ -1,0 +1,99 @@
+\doxysection{game\+\_\+context Struct Reference}
+\hypertarget{structgame__context}{}\label{structgame__context}\index{game\_context@{game\_context}}
+
+
+Global game context holding all runtime data.  
+
+
+
+
+{\ttfamily \+\#include $<$main.\+h$>$}
+
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7}{gamestate}} \doxymbox{\hyperlink{structgame__context_ad64e3d04d455baa751cb98b40a7a3674}{state}}
+\item 
+\doxymbox{\hyperlink{structplayer}{player}} \doxymbox{\hyperlink{structgame__context_aee0f98836fdaead027dc8d7f61935760}{players}} \+[2]\+
+\item 
+\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \doxymbox{\hyperlink{structgame__context_ac0d89dcdaab27395cd6ef5d12f5efef1}{power\+\_\+ups}} \+[\doxymbox{\hyperlink{main_8h_a70aa8d759aa0f6860622e305ef087d0a}{MAX\+\_\+\+POWER\+\_\+\+UPS}}]\+
+\item 
+\doxymbox{\hyperlink{structprojectile}{projectile}} \doxymbox{\hyperlink{structgame__context_ab596a80bd062a1b7b890108c1e5a10de}{blue\+\_\+projectiles}} \+[\doxymbox{\hyperlink{main_8h_adbc131e9b147b67d84003e054b355365}{MAX\+\_\+\+PROJECTILES}}]\+
+\item 
+\doxymbox{\hyperlink{structprojectile}{projectile}} \doxymbox{\hyperlink{structgame__context_a69ec2cd3d16e66054d091fddb70ef377}{red\+\_\+projectiles}} \+[\doxymbox{\hyperlink{main_8h_adbc131e9b147b67d84003e054b355365}{MAX\+\_\+\+PROJECTILES}}]\+
+\item 
+\doxymbox{\hyperlink{structhardware__input}{hardware\+\_\+input}} \doxymbox{\hyperlink{structgame__context_a888768bfd477e47e4a29e5e7a2760b19}{inputs}}
+\item 
+uint16\+\_\+t \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structgame__context_a0d41cde219156d7cdb7f32c39420c7e4}{display}}
+\item 
+\doxymbox{\hyperlink{structsprite__store}{sprite\+\_\+store}} \doxymbox{\hyperlink{structgame__context_ae76535c3988b7e33d74885be61967bc6}{sprites}}
+\item 
+float \doxymbox{\hyperlink{structgame__context_a85f30012c4570e6695569abb48fa600d}{power\+\_\+up\+\_\+spawn\+\_\+timer}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Global game context holding all runtime data. 
+
+\label{structgame__context_doc-variable-members}
+\Hypertarget{structgame__context_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{structgame__context_ab596a80bd062a1b7b890108c1e5a10de}\index{game\_context@{game\_context}!blue\_projectiles@{blue\_projectiles}}
+\index{blue\_projectiles@{blue\_projectiles}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{blue\_projectiles}{blue\_projectiles}}
+{\footnotesize\ttfamily \label{structgame__context_ab596a80bd062a1b7b890108c1e5a10de} 
+\doxymbox{\hyperlink{structprojectile}{projectile}} game\+\_\+context::\+blue\+\_\+projectiles\+[\doxymbox{\hyperlink{main_8h_adbc131e9b147b67d84003e054b355365}{MAX\+\_\+\+PROJECTILES}}]\+}
+
+\Hypertarget{structgame__context_a0d41cde219156d7cdb7f32c39420c7e4}\index{game\_context@{game\_context}!display@{display}}
+\index{display@{display}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{display}{display}}
+{\footnotesize\ttfamily \label{structgame__context_a0d41cde219156d7cdb7f32c39420c7e4} 
+uint16\+\_\+t\texorpdfstring{$\ast$}{*} game\+\_\+context::\+display}
+
+\Hypertarget{structgame__context_a888768bfd477e47e4a29e5e7a2760b19}\index{game\_context@{game\_context}!inputs@{inputs}}
+\index{inputs@{inputs}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{inputs}{inputs}}
+{\footnotesize\ttfamily \label{structgame__context_a888768bfd477e47e4a29e5e7a2760b19} 
+\doxymbox{\hyperlink{structhardware__input}{hardware\+\_\+input}} game\+\_\+context::\+inputs}
+
+\Hypertarget{structgame__context_aee0f98836fdaead027dc8d7f61935760}\index{game\_context@{game\_context}!players@{players}}
+\index{players@{players}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{players}{players}}
+{\footnotesize\ttfamily \label{structgame__context_aee0f98836fdaead027dc8d7f61935760} 
+\doxymbox{\hyperlink{structplayer}{player}} game\+\_\+context::\+players\+[2]\+}
+
+\Hypertarget{structgame__context_a85f30012c4570e6695569abb48fa600d}\index{game\_context@{game\_context}!power\_up\_spawn\_timer@{power\_up\_spawn\_timer}}
+\index{power\_up\_spawn\_timer@{power\_up\_spawn\_timer}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{power\_up\_spawn\_timer}{power\_up\_spawn\_timer}}
+{\footnotesize\ttfamily \label{structgame__context_a85f30012c4570e6695569abb48fa600d} 
+float game\+\_\+context::\+power\+\_\+up\+\_\+spawn\+\_\+timer}
+
+\Hypertarget{structgame__context_ac0d89dcdaab27395cd6ef5d12f5efef1}\index{game\_context@{game\_context}!power\_ups@{power\_ups}}
+\index{power\_ups@{power\_ups}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{power\_ups}{power\_ups}}
+{\footnotesize\ttfamily \label{structgame__context_ac0d89dcdaab27395cd6ef5d12f5efef1} 
+\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} game\+\_\+context::\+power\+\_\+ups\+[\doxymbox{\hyperlink{main_8h_a70aa8d759aa0f6860622e305ef087d0a}{MAX\+\_\+\+POWER\+\_\+\+UPS}}]\+}
+
+\Hypertarget{structgame__context_a69ec2cd3d16e66054d091fddb70ef377}\index{game\_context@{game\_context}!red\_projectiles@{red\_projectiles}}
+\index{red\_projectiles@{red\_projectiles}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{red\_projectiles}{red\_projectiles}}
+{\footnotesize\ttfamily \label{structgame__context_a69ec2cd3d16e66054d091fddb70ef377} 
+\doxymbox{\hyperlink{structprojectile}{projectile}} game\+\_\+context::\+red\+\_\+projectiles\+[\doxymbox{\hyperlink{main_8h_adbc131e9b147b67d84003e054b355365}{MAX\+\_\+\+PROJECTILES}}]\+}
+
+\Hypertarget{structgame__context_ae76535c3988b7e33d74885be61967bc6}\index{game\_context@{game\_context}!sprites@{sprites}}
+\index{sprites@{sprites}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{sprites}{sprites}}
+{\footnotesize\ttfamily \label{structgame__context_ae76535c3988b7e33d74885be61967bc6} 
+\doxymbox{\hyperlink{structsprite__store}{sprite\+\_\+store}} game\+\_\+context::\+sprites}
+
+\Hypertarget{structgame__context_ad64e3d04d455baa751cb98b40a7a3674}\index{game\_context@{game\_context}!state@{state}}
+\index{state@{state}!game\_context@{game\_context}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \label{structgame__context_ad64e3d04d455baa751cb98b40a7a3674} 
+\doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7}{gamestate}} game\+\_\+context::\+state}
+
+
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8h}{main.\+h}}\end{DoxyCompactItemize}

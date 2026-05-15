@@ -1,3 +1,8 @@
+/**
+ * @file main_visuals.c
+ * @brief Implementation of sprite rendering and color manipulation effects.
+ */
+
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -30,6 +35,9 @@ unsigned char *mem_base;
 unsigned char *parlcd_mem_base;
 game_context *gctx;
 
+/**
+ * @brief Initializes peripheral memory mapping for SPILED and PARLCD.
+ */
 void init_visuals(game_context *new_gctx)
 {
     mem_base = map_phys_address(SPILED_REG_BASE_PHYS, SPILED_REG_SIZE, 0);
@@ -49,6 +57,9 @@ void init_visuals(game_context *new_gctx)
     gctx = new_gctx;
 }
 
+/**
+ * @brief Loads embedded sprite arrays into the sprite store and assigns them.
+ */
 void load_all()
 {
     sprite_store *s = &gctx->sprites;
@@ -97,23 +108,35 @@ void load_all()
     }
 }
 
+/**
+ * @brief Assigns the base power-up sprites from the store to a power-up entity.
+ */
 void assign_power_up_sprites(power_up *p)
 {
     p->sprites = gctx->sprites.power_up;
     p->sprite_count = gctx->sprites.power_up_count;
 }
 
+/**
+ * @brief Zeroes out the sprite storage, clearing pointers.
+ */
 void free_sprites(sprite_store *s)
 {
     memset(s, 0, sizeof(sprite_store));
 }
 
+/**
+ * @brief Helper that groups together the logic rendering and the physical screen draw.
+ */
 void render_and_draw_all()
 {
     render_all();
     draw_all();
 }
 
+/**
+ * @brief Selects the correct rendering routine based on the current game state.
+ */
 void render_all()
 {
     if (gctx->state == MAIN_MENU)
@@ -126,6 +149,9 @@ void render_all()
         render_game_over_menu();
 }
 
+/**
+ * @brief Flushes the internal display buffer to the physical PARLCD memory.
+ */
 void draw_all()
 {
     parlcd_write_cmd(parlcd_mem_base, 0x2c);
@@ -135,6 +161,9 @@ void draw_all()
     }
 }
 
+/**
+ * @brief Renders the active gameplay elements: background, entities, and UI text.
+ */
 void render_game()
 {
     render_background();
@@ -146,23 +175,35 @@ void render_game()
     render_active_powerups(gctx);
 }
 
+/**
+ * @brief Renders the main menu background and user interface elements.
+ */
 void render_main_menu()
 {
     render_background();
     render_main_menu_ui(gctx);
 }
 
+/**
+ * @brief Renders the pause menu background and user interface elements.
+ */
 void render_pause_menu()
 {
     render_background();
     render_pause_menu_ui(gctx);
 }
 
+/**
+ * @brief Renders the game over screen background and user interface elements.
+ */
 void render_game_over_menu() {
     render_background();
     render_game_over_menu_ui(gctx);
 }
 
+/**
+ * @brief Fills the entire display buffer with the defined BACKGROUND_COLOR.
+ */
 void render_background()
 {
     for (int i = 0; i < WIDTH * HEIGHT; i++)
@@ -171,6 +212,9 @@ void render_background()
     }
 }
 
+/**
+ * @brief Core function to blit a raw 2D sprite array onto the display buffer.
+ */
 void render_sprite(uint16_t *sprite, int px, int py, int size)
 {
     for (int row = 0; row < size; row++)
@@ -191,6 +235,11 @@ void render_sprite(uint16_t *sprite, int px, int py, int size)
     }
 }
 
+/**
+ * @brief Helper function to apply hit damage tint.
+ * @param color The original pixel in RGB565.
+ * @return uint16_t The tinted pixel.
+ */
 uint16_t apply_hit_tint(uint16_t color) {
     uint16_t r = (color & RGB565_RED_MASK) >> 11;
     uint16_t g = (color & RGB565_GREEN_MASK) >> 5;
@@ -203,6 +252,9 @@ uint16_t apply_hit_tint(uint16_t color) {
     return (r << 11) | (g << 5) | b;
 }
 
+/**
+ * @brief Renders the player sprite, applying transformations like rotation, shield outlines, and damage tint.
+ */
 void render_player(player *p)
 {
     if (p->sprites == NULL || p->sprite_count == 0)
@@ -249,6 +301,9 @@ void render_player(player *p)
     }
 }
 
+/**
+ * @brief Iterates over the projectile array and renders those that are currently visible.
+ */
 void render_projectiles(projectile *projectiles)
 {
     for (int i = 0; i < MAX_PROJECTILES; i++)
@@ -260,6 +315,9 @@ void render_projectiles(projectile *projectiles)
     }
 }
 
+/**
+ * @brief Renders visible power-up drops in the playing area.
+ */
 void render_power_ups(power_up *power_ups)
 {
     for (int i = 0; i < MAX_POWER_UPS; i++)
@@ -273,6 +331,9 @@ void render_power_ups(power_up *power_ups)
     }
 }
 
+/**
+ * @brief Draws the text identifiers of currently held/active power-ups for both players.
+ */
 void render_active_powerups(game_context *ctx) 
 {
     font_descriptor_t *font = &font_winFreeSystem14x16;

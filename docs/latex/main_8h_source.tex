@@ -1,0 +1,170 @@
+\doxysection{main.\+h}
+\hypertarget{main_8h_source}{}\label{main_8h_source}\doxymbox{\hyperlink{main_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ MAIN\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ MAIN\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ HEIGHT\ 320}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ WIDTH\ \ 480}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ NUM\_OF\_LEDS\ 32}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ PLAYER\_MAX\_LIVES\ \ \ \ 5}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ PLAYER\_SPEED\ \ \ \ \ \ \ \ 2}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ PLAYER\_SPRITE\_SIZE\ \ 32}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ PROJECTILE\_SPEED\ \ \ \ \ \ \ \ 5}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ PROJECTILE\_COOLDOWN\ \ \ \ \ 1.5}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ PROJECTILE\_COOLDOWN\_QUICKER\ 0.5}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ PROJECTILE\_SPRITE\_SIZE\ \ 8}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ MAX\_PROJECTILES\ \ \ \ 20}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ MAX\_POWER\_UPS\ \ \ \ \ \ \ 3}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ POWER\_UP\_SPRITE\_SIZE\ 16}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ POWER\_UP\_SPAWN\_TIME\ 8}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ POWER\_UP\_ACTIVATED\_TIME\ 5}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ WHITE\ 0xFFFF}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ MAX\_PROJECTILES\ 20}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ MAX\_POWER\_UPS\ 3}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ POWER\_UP\_SPRITE\_SIZE\ 16}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ NUM\_OF\_POWER\_UPS\ 6\ }}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ HIT\_EFFECT\_DURATION\ 0.5f}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ RGB565\_RED\_MASK\ \ \ \ \ 0xF800}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ RGB565\_GREEN\_MASK\ \ \ 0x07E0}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ RGB565\_BLUE\_MASK\ \ \ \ 0x001F}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ RED\_TINT\_ADD\ \ \ \ \ \ \ \ 10}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ GREEN\_TINT\_SUB\ \ \ \ \ \ 20}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ BLUE\_TINT\_SUB\ \ \ \ \ \ \ 20}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ POWER\_UP\_ANIM\_SPEED\ 0.1f}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifdef\ \_\_APPLE\_\_}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ clock\_nanosleep(clock\_id,\ flags,\ req,\ rem)\ nanosleep(req,\ rem)}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \doxymbox{\hyperlink{main_8h_a4c930e32e78d7c59bef963351bfb1c4c}{power\_up\_names}}[];}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00061\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7a24915ae526675a41cfb378d20b1513f6}{PAUSE\_MENU}},}
+\DoxyCodeLine{00063\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7ac22743f1fc74de09544ecc9bab74a17b}{MAIN\_MENU}},}
+\DoxyCodeLine{00064\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7af095245f5cebc27a97a124345269fed8}{PLAYING}},}
+\DoxyCodeLine{00065\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7a871723195985a4ae22d7e10d99bf8a00}{GAME\_OVER}}}
+\DoxyCodeLine{00066\ \}\ \doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7}{gamestate}};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8ac157bdf0b85a40d2619cbc8bc1ae5fe2}{NONE}},}
+\DoxyCodeLine{00073\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8a4444b01cef1ba6f18957f6e2335ca139}{QUICKER\_SHOOTING}},}
+\DoxyCodeLine{00074\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8a78287404341f32bf4b1c21a293b2a0a4}{FASTER\_MOVEMENT}},}
+\DoxyCodeLine{00075\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8adf6a01855afa192174b964c5f863709e}{SCATTER\_SHOT}},}
+\DoxyCodeLine{00076\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8a39ce0ad2ab7e3d753d352e43e11e21fb}{ADD\_LIVES}},}
+\DoxyCodeLine{00077\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8affdd98146fb0c71b3381f94b036a100f}{SHIELD}}}
+\DoxyCodeLine{00078\ \}\ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8}{power\_up\_type}};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2ba35d6719cb4d7577c031b3d79057a1b79}{BLUE}},}
+\DoxyCodeLine{00085\ \ \ \ \ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2baf80f9a890089d211842d59625e561f88}{RED}}}
+\DoxyCodeLine{00086\ \}\ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\_color\_type}};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00091\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structvector2_d_ad273d9b7803ec7cdad07a6dd39c8d069}{x}};}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structvector2_d_abfc68543c9717e69b5a437d56c429832}{y}};}
+\DoxyCodeLine{00094\ \}\ \doxymbox{\hyperlink{structvector2_d}{vector2D}};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00100\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structsprite__store_aa3dfb288a096c23b5faefb36a17e5d7c}{red\_player}};\ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structsprite__store_a7222bbc3614f7b149d8a732dcc3ed4d6}{red\_player\_count}};}
+\DoxyCodeLine{00101\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structsprite__store_a2d97cbe9b904366f2f63ae59765d40e4}{blue\_player}};\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structsprite__store_a736897c239a9db7575d80b31570283f4}{blue\_player\_count}};}
+\DoxyCodeLine{00102\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structsprite__store_a7019c21cc438e775abadd2b24e62a547}{red\_proj}};\ \ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structsprite__store_ae545389c314a33cb16e763115ba8f1ce}{red\_proj\_count}};}
+\DoxyCodeLine{00103\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structsprite__store_a0d63555a54aa034fe004d3d89634e4ec}{blue\_proj}};\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structsprite__store_a93a6374b5b81405137da3494ef49c519}{blue\_proj\_count}};}
+\DoxyCodeLine{00104\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structsprite__store_a8fc0a6682ad6e790b42c9b8e46032995}{power\_up}};\ \ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structsprite__store_a7e9b91f29e679f2220c92cd8da7adeec}{power\_up\_count}};}
+\DoxyCodeLine{00105\ \}\ \doxymbox{\hyperlink{structsprite__store}{sprite\_store}};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00110\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00111\ \ \ \ \ \doxymbox{\hyperlink{structvector2_d}{vector2D}}\ \doxymbox{\hyperlink{structprojectile_a2c34631cba45ce927f7f5da04b450b56}{position}};}
+\DoxyCodeLine{00112\ \ \ \ \ \doxymbox{\hyperlink{structvector2_d}{vector2D}}\ \doxymbox{\hyperlink{structprojectile_aaf7b396209b0046cf420b137f2477fc8}{velocity}};}
+\DoxyCodeLine{00113\ \ \ \ \ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\_color\_type}}\ \doxymbox{\hyperlink{structprojectile_a7a16e0f62c8dd946ddc1910f5aa83895}{aggressor}};}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structprojectile_aa4da89b3b6416edb1f7ff528aea88dab}{is\_visible}};}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structprojectile_abf93e97b2f86acd1395ab8c99c5ff681}{sprite\_size}};}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structprojectile_a3d933893505cd6db8fe63630161cae04}{sprite\_count}};}
+\DoxyCodeLine{00117\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structprojectile_acba73f36a3245b630abb47ddb02881fe}{sprites}};}
+\DoxyCodeLine{00118\ \}\ \doxymbox{\hyperlink{structprojectile}{projectile}};}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00123\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00124\ \ \ \ \ \doxymbox{\hyperlink{structvector2_d}{vector2D}}\ \doxymbox{\hyperlink{structplayer_a7e1f9543429f764d305c244eb34de355}{position}};}
+\DoxyCodeLine{00125\ \ \ \ \ \doxymbox{\hyperlink{structvector2_d}{vector2D}}\ \doxymbox{\hyperlink{structplayer_a65d17339b006e63f095b10df272ca483}{velocity}};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{structplayer_a8140de8d35733df8164a9a89b06a53a3}{angle}};}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{structplayer_a6d856a3f97634443bc2b46ae1809c688}{knob\_offset}};}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{structplayer_a78df09b2954b172464a6e72caf53e9cb}{lives}};}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structplayer_a35cac763386a854558b82f9d57fe3549}{is\_flying}};}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structplayer_a1cb69f568d867c590f7dae11c2b8a9a4}{activated\_power\_up}};}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structplayer_a1aaca3ac42cd8217c2695577f5c42e9a}{has\_power\_up}};}
+\DoxyCodeLine{00132\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8}{power\_up\_type}}\ \doxymbox{\hyperlink{structplayer_a114f0b6b31558faba187131be268331d}{active\_power\_up\_type}};}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structplayer_a4e03d58e6af0b7aaafea5df4cf1f97de}{power\_up\_timer}};}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structplayer_a925d0b755b6d7e5a34a2a673d10f6d29}{projectile\_cooldown}};}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structplayer_ab287dda3eccbead12ed86491945c6ef9}{hit\_timer}};\ }
+\DoxyCodeLine{00136\ \ \ \ \ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\_color\_type}}\ \doxymbox{\hyperlink{structplayer_a6089927819abeef8142745d6ac53ea6b}{color}};}
+\DoxyCodeLine{00137\ \ \ \ \ \doxymbox{\hyperlink{structprojectile}{projectile}}\ \doxymbox{\hyperlink{structplayer_a4020f2ad8da2be216118e5e3d61f6e13}{shot\_projectile}};}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structplayer_ad53494ab3efea3cf34344a07a37c5b10}{sprite\_size}};}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structplayer_a9ef19216ae7b95bd581151083924baea}{sprite\_count}};}
+\DoxyCodeLine{00140\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structplayer_a000f7375f55b223bd7bc1e3c900b2d8a}{sprites}};\ }
+\DoxyCodeLine{00141\ \}\ \doxymbox{\hyperlink{structplayer}{player}};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00146\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00147\ \ \ \ \ \doxymbox{\hyperlink{structvector2_d}{vector2D}}\ \doxymbox{\hyperlink{structpower__up_a34685e4a8efb81baa62c21c4bc081cd1}{position}};}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structpower__up_a8ff44d1618ef863e19c1b95bff89c5b8}{is\_visible}};}
+\DoxyCodeLine{00149\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a49c6a9ebdc383784d252a1a74667f6d8}{power\_up\_type}}\ \doxymbox{\hyperlink{structpower__up_a8001988ade2fd90f7963dfdfed6108ab}{type}};}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpower__up_ac98699c696e688ce665ddd033a14a68f}{sprite\_size}};}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpower__up_a34dfb3542a5e9371facd32a70e12d95e}{sprite\_count}};}
+\DoxyCodeLine{00152\ \ \ \ \ uint16\_t\ *\doxymbox{\hyperlink{structpower__up_a38e091f6f98da6df80f103d950b818eb}{sprites}};\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structpower__up_afc2637261a6a89bdd4229780f72657df}{current\_frame}};\ \ \ \ \ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structpower__up_a06e5fd607f5acaddc03371c06badeb6a}{animation\_timer}};\ }
+\DoxyCodeLine{00155\ \}\ \doxymbox{\hyperlink{structpower__up}{power\_up}};}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00160\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{structknob__state_a13efb57aaefba83ff56cae8e4e2d6a06}{delta\_rotation}};}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{int}\ \ \doxymbox{\hyperlink{structknob__state_aa53badc145faa3f6516d6430da971e59}{absolute\_position}};\ }
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structknob__state_a06805b40f84330f7ce8eaeb5b90f5b48}{one\_click}};}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structknob__state_a5bfbb863319c8c14b615733741939a18}{double\_click}};}
+\DoxyCodeLine{00165\ \}\ \doxymbox{\hyperlink{structknob__state}{knob\_state}};}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00170\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00171\ \ \ \ \ \doxymbox{\hyperlink{structknob__state}{knob\_state}}\ \doxymbox{\hyperlink{structhardware__input_a4837cd8b1e334b2ccd8bea97313903f3}{blue\_knob}};}
+\DoxyCodeLine{00172\ \ \ \ \ \doxymbox{\hyperlink{structknob__state}{knob\_state}}\ \doxymbox{\hyperlink{structhardware__input_a5fe73f7d3ee43337a589f44bba90cd1d}{green\_knob}};}
+\DoxyCodeLine{00173\ \ \ \ \ \doxymbox{\hyperlink{structknob__state}{knob\_state}}\ \doxymbox{\hyperlink{structhardware__input_afbb530b54d7d346c891e3ec2a315fa3f}{red\_knob}};}
+\DoxyCodeLine{00174\ \}\ \doxymbox{\hyperlink{structhardware__input}{hardware\_input}};}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00179\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00180\ \ \ \ \ \doxymbox{\hyperlink{main_8h_a862003a529d413396ef52e99d1dfffe7}{gamestate}}\ \ \doxymbox{\hyperlink{structgame__context_ad64e3d04d455baa751cb98b40a7a3674}{state}};}
+\DoxyCodeLine{00181\ \ \ \ \ \doxymbox{\hyperlink{structplayer}{player}}\ \ \ \ \ \doxymbox{\hyperlink{structgame__context_aee0f98836fdaead027dc8d7f61935760}{players}}[2];}
+\DoxyCodeLine{00182\ \ \ \ \ \doxymbox{\hyperlink{structpower__up}{power\_up}}\ \ \ \doxymbox{\hyperlink{structgame__context_ac0d89dcdaab27395cd6ef5d12f5efef1}{power\_ups}}[\doxymbox{\hyperlink{main_8h_a70aa8d759aa0f6860622e305ef087d0a}{MAX\_POWER\_UPS}}];}
+\DoxyCodeLine{00183\ \ \ \ \ \doxymbox{\hyperlink{structprojectile}{projectile}}\ \doxymbox{\hyperlink{structgame__context_ab596a80bd062a1b7b890108c1e5a10de}{blue\_projectiles}}[\doxymbox{\hyperlink{main_8h_adbc131e9b147b67d84003e054b355365}{MAX\_PROJECTILES}}];}
+\DoxyCodeLine{00184\ \ \ \ \ \doxymbox{\hyperlink{structprojectile}{projectile}}\ \doxymbox{\hyperlink{structgame__context_a69ec2cd3d16e66054d091fddb70ef377}{red\_projectiles}}[\doxymbox{\hyperlink{main_8h_adbc131e9b147b67d84003e054b355365}{MAX\_PROJECTILES}}];}
+\DoxyCodeLine{00185\ \ \ \ \ \doxymbox{\hyperlink{structhardware__input}{hardware\_input}}\ \doxymbox{\hyperlink{structgame__context_a888768bfd477e47e4a29e5e7a2760b19}{inputs}};}
+\DoxyCodeLine{00186\ \ \ \ \ uint16\_t\ \ *\doxymbox{\hyperlink{structgame__context_a0d41cde219156d7cdb7f32c39420c7e4}{display}};}
+\DoxyCodeLine{00187\ \ \ \ \ \doxymbox{\hyperlink{structsprite__store}{sprite\_store}}\ \doxymbox{\hyperlink{structgame__context_ae76535c3988b7e33d74885be61967bc6}{sprites}};\ \ \ }
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{structgame__context_a85f30012c4570e6695569abb48fa600d}{power\_up\_spawn\_timer}};}
+\DoxyCodeLine{00189\ \}\ \doxymbox{\hyperlink{structgame__context}{game\_context}};}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00195\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main_8h_aac754005fd8ff96b392bbf07676b1937}{reset\_game\_context}}(\doxymbox{\hyperlink{structgame__context}{game\_context}}\ *\doxymbox{\hyperlink{main__visuals_8c_ad06f26e327c1c00b35bb08a9403b5cb5}{gctx}});}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00202\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main_8h_a39ea7f41ad9dc388037ba41d050f2228}{reset\_player}}(\doxymbox{\hyperlink{structplayer}{player}}\ *p,\ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\_color\_type}}\ color);}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00209\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main_8h_a9f468342ebcdf0317f57a80ca3ca0294}{reset\_projectiles}}(\doxymbox{\hyperlink{structprojectile}{projectile}}\ *p,\ \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\_color\_type}}\ color);}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00215\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main_8h_ad4fab3d10931238e4646fbb9664a9e7e}{reset\_power\_ups}}(\doxymbox{\hyperlink{structpower__up}{power\_up}}\ *p);}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00221\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{main_8h_af802f8c185cb1485036b20afd11661fb}{restart\_game}}(\doxymbox{\hyperlink{structgame__context}{game\_context}}\ *\doxymbox{\hyperlink{main__visuals_8c_ad06f26e327c1c00b35bb08a9403b5cb5}{gctx}});}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

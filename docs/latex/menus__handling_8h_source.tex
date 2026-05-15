@@ -1,0 +1,38 @@
+\doxysection{menus\+\_\+handling.\+h}
+\hypertarget{menus__handling_8h_source}{}\label{menus__handling_8h_source}\doxymbox{\hyperlink{menus__handling_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ MENUS\_HANDLING\_H}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ MENUS\_HANDLING\_H}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{main_8h}{main.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{font__types_8h}{font\_types.h}}"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ menu\ input\ handling}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00019\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_aeccc7f844db71082c99a0cfdc3f58142}{handle\_main\_menu\_input}}(\doxymbox{\hyperlink{structhardware__input}{hardware\_input}}\ *input,\ \doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_afc36b5de4f5dafa36bec1dc4e068d389}{handle\_pause\_menu\_input}}(\doxymbox{\hyperlink{structhardware__input}{hardware\_input}}\ *input,\ \doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00033\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_a6afb4681c04c02a230b73cf5c2919fb3}{handle\_game\_over\_menu\_input}}(\doxymbox{\hyperlink{structhardware__input}{hardware\_input}}\ *input,\ \doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ Menu\ rendering}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00041\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_a516871311976b73b2b792f6f3a128db4}{render\_main\_menu\_ui}}(\doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_aba52f7760dd711c85872787cceced211}{render\_pause\_menu\_ui}}(\doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_ab1ef72d173043f887598692e6749e428}{render\_game\_over\_menu\_ui}}(\doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ font\ rendering\ logic}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00063\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{menus__handling_8h_a1b871a521c873eba4db040f96eaed47d}{get\_char\_width}}(\textcolor{keywordtype}{char}\ ch,\ \doxymbox{\hyperlink{structfont__descriptor__t}{font\_descriptor\_t}}\ *fdes);}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00074\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_afc6d55205386d35b9cf5b421f18d03b9}{draw\_char}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keywordtype}{char}\ ch,\ uint16\_t\ color,\ \doxymbox{\hyperlink{structfont__descriptor__t}{font\_descriptor\_t}}\ *fdes,\ \doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00085\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menus__handling_8h_aaad0e683b630c0cca6f4d1777e730d19}{draw\_string}}(\textcolor{keywordtype}{int}\ x,\ \textcolor{keywordtype}{int}\ y,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *str,\ uint16\_t\ color,\ \doxymbox{\hyperlink{structfont__descriptor__t}{font\_descriptor\_t}}\ *fdes,\ \doxymbox{\hyperlink{structgame__context}{game\_context}}\ *ctx);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MENUS\_HANDLING\_H}}
+
+\end{DoxyCode}

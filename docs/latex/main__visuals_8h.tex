@@ -1,0 +1,384 @@
+\doxysection{main\+\_\+visuals.\+h File Reference}
+\hypertarget{main__visuals_8h}{}\label{main__visuals_8h}\index{main\_visuals.h@{main\_visuals.h}}
+
+
+Visual rendering engine and sprite management.  
+
+
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$time.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include "{}main.\+h"{}}\newline
+{\ttfamily \+\#include "{}main\+\_\+phys.\+h"{}}\newline
+{\ttfamily \+\#include "{}mzapo\+\_\+parlcd.\+h"{}}\newline
+{\ttfamily \+\#include "{}mzapo\+\_\+phys.\+h"{}}\newline
+{\ttfamily \+\#include "{}mzapo\+\_\+regs.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{main__visuals_8h_a66653ee4d333c6e625b19ecdee6cb9ac}{TRANSPARENT\+\_\+\+COLOR}}~0x\+F81F
+\begin{DoxyCompactList}\small\item\em Defined transparent color constant. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{main__visuals_8h_a61ae6f1ae401c962137f2ae1d2a158df}{BACKGROUND\+\_\+\+COLOR}}~0x20e4
+\begin{DoxyCompactList}\small\item\em Default background fill color. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{main__visuals_8h_a683cdc96b34c5ddea1306e8e9f9ec438}{RED\+\_\+\+COLOR}}~0xea24
+\begin{DoxyCompactList}\small\item\em Custom color definition for the RED player. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{main__visuals_8h_a3b34b50ba4e25c630328a194f773372b}{BLUE\+\_\+\+COLOR}}~0x455e
+\begin{DoxyCompactList}\small\item\em Custom color definition for the BLUE player. \end{DoxyCompactList}\item 
+\+\#define \doxymbox{\hyperlink{main__visuals_8h_a196786e5291d3dbe9fb7adf633cf215c}{SHIELD\+\_\+\+COLOR}}~0xc77d
+\begin{DoxyCompactList}\small\item\em Custom color definition for the active shield outline. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a52c91fe6454abce32c531688e6935320}{init\+\_\+visuals}} (\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}new\+\_\+gctx)
+\begin{DoxyCompactList}\small\item\em Initializes visual display mapping. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a6d2faee6129761195cd07b7adb9a5991}{render\+\_\+and\+\_\+draw\+\_\+all}} ()
+\begin{DoxyCompactList}\small\item\em Renders the current frame and writes it to the physical LCD. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_ae96f7417d1411e424832d63e67515739}{render\+\_\+all}} ()
+\begin{DoxyCompactList}\small\item\em Logic for rendering based on current game state. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a9292c0e57a105c44224efad47f1c93f8}{draw\+\_\+all}} ()
+\begin{DoxyCompactList}\small\item\em Physical transfer of buffer to LCD memory. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_abdc3df9fe09178938e408348ed2645d9}{render\+\_\+game}} ()
+\begin{DoxyCompactList}\small\item\em Rendering logic for active gameplay. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a343fb0e32cdc41fc44f54194a24f0cdd}{render\+\_\+pause\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Renders pause menu elements. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_ae4255fa27e7c15ff45b6bf5cda72961b}{render\+\_\+main\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Renders main menu elements. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_aa9d4f489d9997dd4c6f5be50717858db}{render\+\_\+game\+\_\+over\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Renders game over screen elements. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_ab5c71966f598be816222a72e8f05a099}{render\+\_\+background}} ()
+\begin{DoxyCompactList}\small\item\em Overwrites display buffer with background color. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a1dc96240578665e657bc98c90de58eeb}{render\+\_\+sprite}} (uint16\+\_\+t \texorpdfstring{$\ast$}{*}sprite, int px, int py, int size)
+\begin{DoxyCompactList}\small\item\em Draws a specific sprite frame at given coordinates. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a39bdf6f29c2e368635f9e01678e60c4e}{render\+\_\+projectiles}} (\doxymbox{\hyperlink{structprojectile}{projectile}} \texorpdfstring{$\ast$}{*}projectiles)
+\begin{DoxyCompactList}\small\item\em Renders active projectiles to the frame buffer. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_af880de0a911230f3447b703355fdc2c6}{render\+\_\+power\+\_\+ups}} (\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \texorpdfstring{$\ast$}{*}power\+\_\+ups)
+\begin{DoxyCompactList}\small\item\em Renders active power-\/ups to the frame buffer. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_ab32103f91b39d405c295352a336b1964}{render\+\_\+player}} (\doxymbox{\hyperlink{structplayer}{player}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Specialized player rendering including hit effects and shield outlines. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a42af39a5b760d1f48a2e5161f34bd1f3}{render\+\_\+active\+\_\+powerups}} (\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}ctx)
+\begin{DoxyCompactList}\small\item\em Displays names of picked-\/up power-\/ups in screen corners. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_ae724aa66f22d9c4096e3eadd28c1e863}{load\+\_\+all}} ()
+\begin{DoxyCompactList}\small\item\em Links embedded static sprite arrays to the game context. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a33825f7dc33590692f21ea3cbee8259c}{free\+\_\+sprites}} (\doxymbox{\hyperlink{structsprite__store}{sprite\+\_\+store}} \texorpdfstring{$\ast$}{*}s)
+\begin{DoxyCompactList}\small\item\em Frees loaded sprite data from memory. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a913648c4980c9bdf2a6a4c86687677f5}{assign\+\_\+projectile\+\_\+sprites}} (\doxymbox{\hyperlink{structprojectile}{projectile}} \texorpdfstring{$\ast$}{*}p, \doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}} color)
+\begin{DoxyCompactList}\small\item\em Assigns correct visual sprite to a projectile. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{main__visuals_8h_a348744127bae3861eb6ae64bdc6da465}{assign\+\_\+power\+\_\+up\+\_\+sprites}} (\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Assigns correct visual sprite sequence to a power-\/up. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+unsigned char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__visuals_8h_a5659a89e62d8a8d9ef859e40046ba0a3}{mem\+\_\+base}}
+\item 
+unsigned char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__visuals_8h_a79b2eaca416ac4746810024efc3bf3f8}{parlcd\+\_\+mem\+\_\+base}}
+\item 
+\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{main__visuals_8h_ad06f26e327c1c00b35bb08a9403b5cb5}{gctx}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Visual rendering engine and sprite management. 
+
+
+
+\label{main__visuals_8h_doc-define-members}
+\Hypertarget{main__visuals_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main__visuals_8h_a61ae6f1ae401c962137f2ae1d2a158df}\index{main\_visuals.h@{main\_visuals.h}!BACKGROUND\_COLOR@{BACKGROUND\_COLOR}}
+\index{BACKGROUND\_COLOR@{BACKGROUND\_COLOR}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{BACKGROUND\_COLOR}{BACKGROUND\_COLOR}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a61ae6f1ae401c962137f2ae1d2a158df} 
+\+\#define BACKGROUND\+\_\+\+COLOR~0x20e4}
+
+
+
+Default background fill color. 
+
+\Hypertarget{main__visuals_8h_a3b34b50ba4e25c630328a194f773372b}\index{main\_visuals.h@{main\_visuals.h}!BLUE\_COLOR@{BLUE\_COLOR}}
+\index{BLUE\_COLOR@{BLUE\_COLOR}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{BLUE\_COLOR}{BLUE\_COLOR}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a3b34b50ba4e25c630328a194f773372b} 
+\+\#define BLUE\+\_\+\+COLOR~0x455e}
+
+
+
+Custom color definition for the BLUE player. 
+
+\Hypertarget{main__visuals_8h_a683cdc96b34c5ddea1306e8e9f9ec438}\index{main\_visuals.h@{main\_visuals.h}!RED\_COLOR@{RED\_COLOR}}
+\index{RED\_COLOR@{RED\_COLOR}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{RED\_COLOR}{RED\_COLOR}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a683cdc96b34c5ddea1306e8e9f9ec438} 
+\+\#define RED\+\_\+\+COLOR~0xea24}
+
+
+
+Custom color definition for the RED player. 
+
+\Hypertarget{main__visuals_8h_a196786e5291d3dbe9fb7adf633cf215c}\index{main\_visuals.h@{main\_visuals.h}!SHIELD\_COLOR@{SHIELD\_COLOR}}
+\index{SHIELD\_COLOR@{SHIELD\_COLOR}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{SHIELD\_COLOR}{SHIELD\_COLOR}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a196786e5291d3dbe9fb7adf633cf215c} 
+\+\#define SHIELD\+\_\+\+COLOR~0xc77d}
+
+
+
+Custom color definition for the active shield outline. 
+
+\Hypertarget{main__visuals_8h_a66653ee4d333c6e625b19ecdee6cb9ac}\index{main\_visuals.h@{main\_visuals.h}!TRANSPARENT\_COLOR@{TRANSPARENT\_COLOR}}
+\index{TRANSPARENT\_COLOR@{TRANSPARENT\_COLOR}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{TRANSPARENT\_COLOR}{TRANSPARENT\_COLOR}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a66653ee4d333c6e625b19ecdee6cb9ac} 
+\+\#define TRANSPARENT\+\_\+\+COLOR~0x\+F81F}
+
+
+
+Defined transparent color constant. 
+
+
+
+\label{main__visuals_8h_doc-func-members}
+\Hypertarget{main__visuals_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main__visuals_8h_a348744127bae3861eb6ae64bdc6da465}\index{main\_visuals.h@{main\_visuals.h}!assign\_power\_up\_sprites@{assign\_power\_up\_sprites}}
+\index{assign\_power\_up\_sprites@{assign\_power\_up\_sprites}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{assign\_power\_up\_sprites()}{assign\_power\_up\_sprites()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a348744127bae3861eb6ae64bdc6da465} 
+void assign\+\_\+power\+\_\+up\+\_\+sprites (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \texorpdfstring{$\ast$}{*}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Assigns correct visual sprite sequence to a power-\/up. 
+
+Assigns the base power-\/up sprites from the store to a power-\/up entity.
+
+Assigns correct visual sprite sequence to a power-\/up. \Hypertarget{main__visuals_8h_a913648c4980c9bdf2a6a4c86687677f5}\index{main\_visuals.h@{main\_visuals.h}!assign\_projectile\_sprites@{assign\_projectile\_sprites}}
+\index{assign\_projectile\_sprites@{assign\_projectile\_sprites}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{assign\_projectile\_sprites()}{assign\_projectile\_sprites()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a913648c4980c9bdf2a6a4c86687677f5} 
+void assign\+\_\+projectile\+\_\+sprites (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structprojectile}{projectile}} \texorpdfstring{$\ast$}{*}}]{p}{, }\item[{\doxymbox{\hyperlink{main_8h_ac83ed9bb2f9a62b7bcde8069b688df2b}{player\+\_\+color\+\_\+type}}}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Assigns correct visual sprite to a projectile. 
+
+\Hypertarget{main__visuals_8h_a9292c0e57a105c44224efad47f1c93f8}\index{main\_visuals.h@{main\_visuals.h}!draw\_all@{draw\_all}}
+\index{draw\_all@{draw\_all}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{draw\_all()}{draw\_all()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a9292c0e57a105c44224efad47f1c93f8} 
+void draw\+\_\+all (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Physical transfer of buffer to LCD memory. 
+
+Flushes the internal display buffer to the physical PARLCD memory.
+
+Physical transfer of buffer to LCD memory. \Hypertarget{main__visuals_8h_a33825f7dc33590692f21ea3cbee8259c}\index{main\_visuals.h@{main\_visuals.h}!free\_sprites@{free\_sprites}}
+\index{free\_sprites@{free\_sprites}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{free\_sprites()}{free\_sprites()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a33825f7dc33590692f21ea3cbee8259c} 
+void free\+\_\+sprites (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structsprite__store}{sprite\+\_\+store}} \texorpdfstring{$\ast$}{*}}]{s}{}\end{DoxyParamCaption})}
+
+
+
+Frees loaded sprite data from memory. 
+
+Zeroes out the sprite storage, clearing pointers.
+
+Frees loaded sprite data from memory. \Hypertarget{main__visuals_8h_a52c91fe6454abce32c531688e6935320}\index{main\_visuals.h@{main\_visuals.h}!init\_visuals@{init\_visuals}}
+\index{init\_visuals@{init\_visuals}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{init\_visuals()}{init\_visuals()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a52c91fe6454abce32c531688e6935320} 
+void init\+\_\+visuals (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}}]{new\+\_\+gctx}{}\end{DoxyParamCaption})}
+
+
+
+Initializes visual display mapping. 
+
+Initializes peripheral memory mapping for SPILED and PARLCD.
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+\_\+gctx} & Pointer to the global context.\\
+\hline
+\end{DoxyParams}
+Initializes visual display mapping. \Hypertarget{main__visuals_8h_ae724aa66f22d9c4096e3eadd28c1e863}\index{main\_visuals.h@{main\_visuals.h}!load\_all@{load\_all}}
+\index{load\_all@{load\_all}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{load\_all()}{load\_all()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_ae724aa66f22d9c4096e3eadd28c1e863} 
+void load\+\_\+all (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Links embedded static sprite arrays to the game context. 
+
+Loads embedded sprite arrays into the sprite store and assigns them.
+
+Links embedded static sprite arrays to the game context. \Hypertarget{main__visuals_8h_a42af39a5b760d1f48a2e5161f34bd1f3}\index{main\_visuals.h@{main\_visuals.h}!render\_active\_powerups@{render\_active\_powerups}}
+\index{render\_active\_powerups@{render\_active\_powerups}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_active\_powerups()}{render\_active\_powerups()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a42af39a5b760d1f48a2e5161f34bd1f3} 
+void render\+\_\+active\+\_\+powerups (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}} \texorpdfstring{$\ast$}{*}}]{ctx}{}\end{DoxyParamCaption})}
+
+
+
+Displays names of picked-\/up power-\/ups in screen corners. 
+
+Draws the text identifiers of currently held/\+active power-\/ups for both players.
+
+Displays names of picked-\/up power-\/ups in screen corners. \Hypertarget{main__visuals_8h_ae96f7417d1411e424832d63e67515739}\index{main\_visuals.h@{main\_visuals.h}!render\_all@{render\_all}}
+\index{render\_all@{render\_all}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_all()}{render\_all()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_ae96f7417d1411e424832d63e67515739} 
+void render\+\_\+all (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Logic for rendering based on current game state. 
+
+Selects the correct rendering routine based on the current game state.
+
+Logic for rendering based on current game state. \Hypertarget{main__visuals_8h_a6d2faee6129761195cd07b7adb9a5991}\index{main\_visuals.h@{main\_visuals.h}!render\_and\_draw\_all@{render\_and\_draw\_all}}
+\index{render\_and\_draw\_all@{render\_and\_draw\_all}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_and\_draw\_all()}{render\_and\_draw\_all()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a6d2faee6129761195cd07b7adb9a5991} 
+void render\+\_\+and\+\_\+draw\+\_\+all (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Renders the current frame and writes it to the physical LCD. 
+
+Helper that groups together the logic rendering and the physical screen draw.
+
+Renders the current frame and writes it to the physical LCD. \Hypertarget{main__visuals_8h_ab5c71966f598be816222a72e8f05a099}\index{main\_visuals.h@{main\_visuals.h}!render\_background@{render\_background}}
+\index{render\_background@{render\_background}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_background()}{render\_background()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_ab5c71966f598be816222a72e8f05a099} 
+void render\+\_\+background (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Overwrites display buffer with background color. 
+
+Fills the entire display buffer with the defined BACKGROUND\+\_\+\+COLOR.
+
+Overwrites display buffer with background color. \Hypertarget{main__visuals_8h_abdc3df9fe09178938e408348ed2645d9}\index{main\_visuals.h@{main\_visuals.h}!render\_game@{render\_game}}
+\index{render\_game@{render\_game}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_game()}{render\_game()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_abdc3df9fe09178938e408348ed2645d9} 
+void render\+\_\+game (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Rendering logic for active gameplay. 
+
+Renders the active gameplay elements:\+ background, entities, and UI text.
+
+Rendering logic for active gameplay. \Hypertarget{main__visuals_8h_aa9d4f489d9997dd4c6f5be50717858db}\index{main\_visuals.h@{main\_visuals.h}!render\_game\_over\_menu@{render\_game\_over\_menu}}
+\index{render\_game\_over\_menu@{render\_game\_over\_menu}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_game\_over\_menu()}{render\_game\_over\_menu()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_aa9d4f489d9997dd4c6f5be50717858db} 
+void render\+\_\+game\+\_\+over\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Renders game over screen elements. 
+
+Renders the game over screen background and user interface elements.
+
+Renders game over screen elements. \Hypertarget{main__visuals_8h_ae4255fa27e7c15ff45b6bf5cda72961b}\index{main\_visuals.h@{main\_visuals.h}!render\_main\_menu@{render\_main\_menu}}
+\index{render\_main\_menu@{render\_main\_menu}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_main\_menu()}{render\_main\_menu()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_ae4255fa27e7c15ff45b6bf5cda72961b} 
+void render\+\_\+main\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Renders main menu elements. 
+
+Renders the main menu background and user interface elements.
+
+Renders main menu elements. \Hypertarget{main__visuals_8h_a343fb0e32cdc41fc44f54194a24f0cdd}\index{main\_visuals.h@{main\_visuals.h}!render\_pause\_menu@{render\_pause\_menu}}
+\index{render\_pause\_menu@{render\_pause\_menu}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_pause\_menu()}{render\_pause\_menu()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a343fb0e32cdc41fc44f54194a24f0cdd} 
+void render\+\_\+pause\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Renders pause menu elements. 
+
+Renders the pause menu background and user interface elements.
+
+Renders pause menu elements. \Hypertarget{main__visuals_8h_ab32103f91b39d405c295352a336b1964}\index{main\_visuals.h@{main\_visuals.h}!render\_player@{render\_player}}
+\index{render\_player@{render\_player}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_player()}{render\_player()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_ab32103f91b39d405c295352a336b1964} 
+void render\+\_\+player (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structplayer}{player}} \texorpdfstring{$\ast$}{*}}]{p}{}\end{DoxyParamCaption})}
+
+
+
+Specialized player rendering including hit effects and shield outlines. 
+
+Renders the player sprite, applying transformations like rotation, shield outlines, and damage tint.
+
+Specialized player rendering including hit effects and shield outlines. \Hypertarget{main__visuals_8h_af880de0a911230f3447b703355fdc2c6}\index{main\_visuals.h@{main\_visuals.h}!render\_power\_ups@{render\_power\_ups}}
+\index{render\_power\_ups@{render\_power\_ups}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_power\_ups()}{render\_power\_ups()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_af880de0a911230f3447b703355fdc2c6} 
+void render\+\_\+power\+\_\+ups (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structpower__up}{power\+\_\+up}} \texorpdfstring{$\ast$}{*}}]{power\+\_\+ups}{}\end{DoxyParamCaption})}
+
+
+
+Renders active power-\/ups to the frame buffer. 
+
+Renders visible power-\/up drops in the playing area.
+
+Renders active power-\/ups to the frame buffer. \Hypertarget{main__visuals_8h_a39bdf6f29c2e368635f9e01678e60c4e}\index{main\_visuals.h@{main\_visuals.h}!render\_projectiles@{render\_projectiles}}
+\index{render\_projectiles@{render\_projectiles}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_projectiles()}{render\_projectiles()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a39bdf6f29c2e368635f9e01678e60c4e} 
+void render\+\_\+projectiles (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structprojectile}{projectile}} \texorpdfstring{$\ast$}{*}}]{projectiles}{}\end{DoxyParamCaption})}
+
+
+
+Renders active projectiles to the frame buffer. 
+
+Iterates over the projectile array and renders those that are currently visible.
+
+Renders active projectiles to the frame buffer. \Hypertarget{main__visuals_8h_a1dc96240578665e657bc98c90de58eeb}\index{main\_visuals.h@{main\_visuals.h}!render\_sprite@{render\_sprite}}
+\index{render\_sprite@{render\_sprite}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{render\_sprite()}{render\_sprite()}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a1dc96240578665e657bc98c90de58eeb} 
+void render\+\_\+sprite (\begin{DoxyParamCaption}\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{sprite}{, }\item[{int}]{px}{, }\item[{int}]{py}{, }\item[{int}]{size}{}\end{DoxyParamCaption})}
+
+
+
+Draws a specific sprite frame at given coordinates. 
+
+Core function to blit a raw 2D sprite array onto the display buffer.
+
+Draws a specific sprite frame at given coordinates. 
+
+\label{main__visuals_8h_doc-var-members}
+\Hypertarget{main__visuals_8h_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main__visuals_8h_ad06f26e327c1c00b35bb08a9403b5cb5}\index{main\_visuals.h@{main\_visuals.h}!gctx@{gctx}}
+\index{gctx@{gctx}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{gctx}{gctx}}
+{\footnotesize\ttfamily \label{main__visuals_8h_ad06f26e327c1c00b35bb08a9403b5cb5} 
+\doxymbox{\hyperlink{structgame__context}{game\+\_\+context}}\texorpdfstring{$\ast$}{*} gctx\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{main__visuals_8h_a5659a89e62d8a8d9ef859e40046ba0a3}\index{main\_visuals.h@{main\_visuals.h}!mem\_base@{mem\_base}}
+\index{mem\_base@{mem\_base}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{mem\_base}{mem\_base}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a5659a89e62d8a8d9ef859e40046ba0a3} 
+unsigned char\texorpdfstring{$\ast$}{*} mem\+\_\+base\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{main__visuals_8h_a79b2eaca416ac4746810024efc3bf3f8}\index{main\_visuals.h@{main\_visuals.h}!parlcd\_mem\_base@{parlcd\_mem\_base}}
+\index{parlcd\_mem\_base@{parlcd\_mem\_base}!main\_visuals.h@{main\_visuals.h}}
+\doxysubsubsection{\texorpdfstring{parlcd\_mem\_base}{parlcd\_mem\_base}}
+{\footnotesize\ttfamily \label{main__visuals_8h_a79b2eaca416ac4746810024efc3bf3f8} 
+unsigned char\texorpdfstring{$\ast$}{*} parlcd\+\_\+mem\+\_\+base\hspace{0.3cm}{\ttfamily [extern]}}
+

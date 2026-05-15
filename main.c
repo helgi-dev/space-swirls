@@ -1,3 +1,8 @@
+/**
+ * @file main.c
+ * @brief Entry point, main game loop, and memory initialization.
+ */
+
 #include "main.h"
 #include "main_visuals.h"
 #include "main_phys.h"
@@ -7,6 +12,13 @@
 #include <string.h> 
 #include <unistd.h> 
 
+/**
+ * @brief Main entry point of the game.
+ *
+ * @param argc Argument count.
+ * @param argv Argument vector.
+ * @return int Returns 0 on successful execution.
+ */
 int main(int argc, char const *argv[])
 {
     srand(time(NULL));
@@ -59,6 +71,9 @@ int main(int argc, char const *argv[])
     return 0;
 }
 
+/**
+ * @brief Fully zeroes out and re-initializes the game context safely, allocating display buffers.
+ */
 void reset_game_context(game_context *gctx)
 {
     gctx->state   = MAIN_MENU;
@@ -67,6 +82,7 @@ void reset_game_context(game_context *gctx)
 
     reset_player(&gctx->players[RED], RED);
     reset_player(&gctx->players[BLUE], BLUE);
+    reset_projectiles(gctx->blue_projectiles, BLUE);
     reset_projectiles(gctx->blue_projectiles, BLUE);
     reset_projectiles(gctx->red_projectiles,  RED);
     reset_power_ups(gctx->power_ups);
@@ -84,6 +100,9 @@ void reset_game_context(game_context *gctx)
     }
 }
 
+/**
+ * @brief Resets a player's physics, position, and power-up states back to defaults.
+ */
 void reset_player(player *p, player_color_type color)
 {
     if (color == RED) {
@@ -114,6 +133,9 @@ void reset_player(player *p, player_color_type color)
     p->shot_projectile.sprite_size = PROJECTILE_SPRITE_SIZE;
 }
 
+/**
+ * @brief Deactivates and hides all projectiles inside a player's projectile pool.
+ */
 void reset_projectiles(projectile *p, player_color_type color)
 {
     for (int i = 0; i < MAX_PROJECTILES; i++) {
@@ -129,6 +151,9 @@ void reset_projectiles(projectile *p, player_color_type color)
     }
 }
 
+/**
+ * @brief Deactivates and hides all game power-up entities.
+ */
 void reset_power_ups(power_up *p)
 {
     for (int i = 0; i < MAX_POWER_UPS; i++) {
@@ -146,6 +171,9 @@ void reset_power_ups(power_up *p)
     }
 }
 
+/**
+ * @brief Recalibrates input offsets and restarts a new game match, shifting state to PLAYING.
+ */
 void restart_game(game_context *gctx) {
     reset_player(&gctx->players[RED], RED);
     reset_player(&gctx->players[BLUE], BLUE);

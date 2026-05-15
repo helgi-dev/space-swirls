@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "main_phys.h"
+#include "main.h"
 
 const float cos_table[36] = {
      1.0000f,  0.9848f,  0.9397f,  0.8660f,  0.7660f,  0.6428f,  
