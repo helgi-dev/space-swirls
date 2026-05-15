@@ -2,6 +2,10 @@
 
 Space Swirls is an interactive multiplayer space shooter game designed for the MZAPO educational board. Players navigate spaceships through space and battle each other by firing projectiles and utilizing randomly generated power-ups.
 
+## User Manual
+
+[📄 Click here to see User Manual](space_swirls_user_manual.pdf)
+
 ## Compilation, Installation, and Execution
 
 This project is built to run directly on the physical MZAPO board or locally via an emulator.
@@ -29,7 +33,10 @@ To remove all compiled object files and executables, run:
 The application is modularized into several key components to separate game logic from hardware interactions and visual rendering:
 
 * **`main.c` / `main.h`:** The core engine. Contains the primary game loop (`while(1)`), context initialization, and state machine transitions (Menus vs. Playing state).
-* **`main_phys.c` / `main_phys.h`:** The physics and collision engine. Handles vector mathematics, circular collision detection between ships and projectiles, boundaries, and input processing from hardware knobs.
+* **`main_phys.c` / `main_phys.h`:** The physics and collision engine. Handles vector mathematics.
 * **`main_visuals.c` / `main_visuals.h`:** The rendering engine. Maps game objects to the PARLCD display buffer. Responsible for drawing 2D sprites, applying hit-effect color filters, and rendering text fonts.
 * **`menus_handling.c` / `menus_handling.h`:** The UI layer. Manages the rendering and logic of the Main Menu, Pause Menu, and Game Over screens.
 * **`led_handling.c` / `led_handling.h`:** The peripheral controller. Translates the players' remaining lives to the 32-bit LED strip and assigns power-up statuses to the side RGB LEDs.
+* **`bounds_check.c` / `bounds_check.h`:** Checking player, projectile and ship angle bounds.
+* **`input_processing.c` / `input_processing.h`:** Fetching and processing hardware input.
+* **`collision_logic.c` / `collision_logic.h`:** Handles circular collision detection between ships and projectiles.
